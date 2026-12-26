@@ -1,8 +1,8 @@
 """Chat calls to general models: at most 2 at once, starts 1 s apart, hard stop on 403 or repeated 429."""
-import json, pathlib, re, threading, time, urllib.error, urllib.request
+import json, os, pathlib, re, threading, time, urllib.error, urllib.request
 
 HOME = pathlib.Path.home()
-KEY = (HOME / "secrets" / "fireworks_api.key").read_text().strip()
+KEY = os.environ.get("FIREWORKS_INFERENCE_KEY") or (HOME / "secrets" / "fireworks_api.key").read_text().strip()
 MODELS = {
     "deepseek-flash": "accounts/fireworks/models/deepseek-v4p1-flash",
     "glm-5.3-flash": "accounts/fireworks/models/glm-5p3-flash",

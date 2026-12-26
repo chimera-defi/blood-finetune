@@ -2,7 +2,7 @@
 import json, os, pathlib, sys, urllib.request
 
 KEY_FILE = pathlib.Path.home() / "secrets" / "fireworks_platform.key"
-os.environ["FIREWORKS_API_KEY"] = KEY_FILE.read_text().strip()
+os.environ["FIREWORKS_API_KEY"] = os.environ.get("FIREWORKS_TRAINING_KEY") or KEY_FILE.read_text().strip()
 os.environ["FIREWORKS_TRAINING_TIER"] = "free"
 
 MODELS = {

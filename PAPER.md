@@ -1,6 +1,6 @@
 # Teaching small open models a language they have barely seen: supervised and reinforcement learning on Blood
 
-Working draft. Numbers come only from RESULTS.md; a section marked **open** waits for a run.
+Working draft. Numbers come only from SCORES.md; a section marked **open** waits for a run.
 
 **Claim to test.** For a new language with little training data, a few hundred compiler-checked examples plus reinforcement learning on tests gives a small open model that beats larger general models given the language guide, at lower cost per working program.
 

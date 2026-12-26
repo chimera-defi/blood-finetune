@@ -5,15 +5,15 @@
 3. **Overlap.** A training task is dropped if it shares a name, or more than 20% of its 8-word runs, with any test task. Public code gets its own check.
 4. **Supervised training.** Tasks with passing answers, broken-to-fixed pairs, and documented functions from public code.
 5. **Reinforcement learning.** Starts from the best supervised checkpoint. Reward is 1 when every test passes, otherwise 0.
-6. **Scoring.** Before training, after each pass, and after reinforcement learning; with and without the language guide.
+6. **Scoring.** Before training, after each pass, and after reinforcement learning. Untrained models are scored with and without the language guide; trained models so far without it.
 
-## Runs, per model
-| Run | Checked tasks | Public code | Reinforcement learning |
-|---|---|---|---|
-| Base | | | |
-| A | yes | | |
-| B | yes | yes | |
-| C | yes | best of A and B | yes |
+Steps 1 to 4 are done for two rounds. Step 5 has not run yet.
+
+## Runs so far
+| Round | Checked tasks | Failed-answer fixes | Public functions | Learning rate | Passes |
+|---|---|---|---|---|---|
+| 1 | 18 | 0 | 300 | 1e-4 | 3 |
+| 2, continued from round 1 | 302 | 96 | 300 others | 5e-5 | 2, second one running |
 
 ## Prior work this builds on
 - MultiPL-T, arXiv 2308.09895: translate Python functions, keep those that pass tests.
