@@ -1,6 +1,6 @@
 # Scores
 
-129 held-out tasks, one try each. Solved means it compiled with Blood 0.0.22 and passed every hidden test. Made by `release/preview.py` from the answers in results/.
+129 held-out tasks, one try each. Solved means it compiled with Blood 0.0.22 and passed every hidden test. Made by `release/preview.py` from the answers in results/. Intervals are 95% Wilson score intervals.
 
 | Model | Stage | Guide in prompt | Solved | 95% interval | Compiled | Answers |
 |---|---|---|---|---|---|---|
