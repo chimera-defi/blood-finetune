@@ -9,13 +9,21 @@ OUT = DATA / "corpus"
 MAX_FILE = 400_000
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    repos = list(csv.DictReader((DATA / "refs/blood-watch/repos.csv").open()))
+def listed():
+    """The repos to fetch: Blood Watch's csv, else the committed data/repos.tsv (same columns, three of them), for boxes."""
+    full = DATA / "refs/blood-watch/repos.csv"
+    rows = csv.DictReader(full.open()) if full.exists() else csv.DictReader((DATA / "repos.tsv").open(), delimiter="\t")
+    return [r for r in rows if r["repository"] != "jkindrix/blood"]
+
+
+def main(only=None):
+    """only: set of OWNER__REPO names to fetch; default all."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    repos = [r for r in listed() if only is None or r["repository"].replace("/", "__") in only]
     failed = 0
     for i, r in enumerate(repos):
         name, commit = r["repository"], r["commit"]
-        if name == "jkindrix/blood" or not re.fullmatch(r"[\w.-]+/[\w.-]+", name) or not re.fullmatch(r"[0-9a-f]{7,40}", commit):
+        if not re.fullmatch(r"[\w.-]+/[\w.-]+", name) or not re.fullmatch(r"[0-9a-f]{7,40}", commit):
             print("skip", name, flush=True)
             continue
         dest = OUT / (name.replace("/", "__") + ".jsonl.gz")
