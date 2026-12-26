@@ -43,6 +43,9 @@ Here is one of the 129, with Bloodling's own passing answer.
 <!-- blood-finetune held-out tasks, do not train on this file. canary 6f0b6d1e-3c55-4c0e-9a53-blood-heldout-2026 -->
 
 > Given an integer n, return its representation as a Roman numeral using the standard symbols I, V, X, L, C, D, M. Use the subtractive notation for 4, 9, 40, 90, 400, and 900. If n is less than 1 or greater than 3999, return an empty string. The result is always uppercase.
+>
+> Write exactly this function:
+> `pub fn int_to_roman(n: i64) -> str`
 
 ```rust
 pub fn int_to_roman(n: i64) -> str {
@@ -81,7 +84,7 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/how-dark.svg">
-  <img src="img/how-light.svg" alt="How Bloodling was trained: write tasks, check the answers with the Blood compiler and tests, train on the ones that pass, then score the model on held-out tasks." width="100%">
+  <img src="img/how-light.svg" alt="How Bloodling was trained: set 302 small tasks with tests, let the Blood compiler and tests mark the answers, train on the passes plus public code, test on 129 new tasks, then go again." width="100%">
 </picture>
 
 It learned from 302 small tasks with checked answers, 96 fix-the-error examples and 600 functions from public Blood code. Then we tested it on tasks it had never seen.
