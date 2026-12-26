@@ -1,51 +1,189 @@
-# Teaching small open models to write Blood
+# Bloodling
 
-[Blood](https://github.com/anomalyco/blood) is a new programming language, so AI models hardly know it. We trained two small open models on it and tested them on 129 tasks they had never seen.
+**A small open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 97 of 129 test tasks solved, one try each.**
 
-**Preview, 26 December 2026. A trained Inkling 2 Small solves 97 of 129 tasks on the first try, up from 9 before training. Untrained, it reaches 85 with a 47,000-character [language guide](GUIDE.md) in every prompt. The trained model needs no guide, so it uses about 97% fewer tokens per answer, prompt included.**
+[Scores](#scores) · [Tokens](#tokens) · [One real task](#one-real-task) · [Where it wins](#where-it-wins-and-where-it-doesnt) · [How](#how-it-was-made) · [Next](#whats-next) · [Try it](#try-it-and-tell-us-what-you-need) · [Details](#details)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/hero-dark.svg">
+  <img src="img/hero-light.svg" alt="Bloodling, a small drop-shaped character. Tasks solved out of 129: 9 before training, 97 after." width="100%">
+</picture>
+
+Bloodling is the open model Inkling 2 Small after extra training. Preview, 26 December 2026.
+
+## Scores
+
+With a 47,000-character [language guide](GUIDE.md) in every prompt, the untrained model solves 85. Bloodling needs no guide.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/scores-dark.svg">
+  <img src="img/scores-light.svg" alt="Bar chart of tasks solved out of 129, one try each. Bloodling, no guide: 97. GLM 5.3 Flash, trained, no guide: 91. Inkling 2 Small, untrained, with the guide: 85. DeepSeek V4.1 Flash, untrained, with the guide: 75. GLM 5.3 Flash, untrained, with the guide: 28. Inkling 2 Small, untrained, no guide: 9." width="100%">
+</picture>
+
+Each dot is one task. It counts only if the answer compiles and passes every hidden test.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/grid-dark.svg">
+  <img src="img/grid-light.svg" alt="Three grids of 129 dots, one dot per task, filled when solved. Before training: 9. Untrained with the guide: 85. Bloodling, no guide: 97." width="100%">
+</picture>
+
+## Tokens
+
+With no guide to read, each answer takes 97% fewer tokens, prompt and reply together.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/tokens-dark.svg">
+  <img src="img/tokens-light.svg" alt="Tokens per answer, prompt plus reply, drawn to scale. Untrained with the guide: 21,013. Bloodling: 588." width="100%">
+</picture>
+
+## One real task
+
+Here is one of the 129, with Bloodling's own passing answer.
+
+<!-- blood-finetune held-out tasks, do not train on this file. canary 6f0b6d1e-3c55-4c0e-9a53-blood-heldout-2026 -->
+
+> Given an integer n, return its representation as a Roman numeral using the standard symbols I, V, X, L, C, D, M. Use the subtractive notation for 4, 9, 40, 90, 400, and 900. If n is less than 1 or greater than 3999, return an empty string. The result is always uppercase.
+
+```rust
+pub fn int_to_roman(n: i64) -> str {
+    if n < 1 || n > 3999 { return "" }
+    let vals: [i64; 13] = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
+    let syms: [str; 13] = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
+    let out = ""
+    let rem = n
+    for i in 0..13 {
+        while rem >= vals[i] {
+            out.push(syms[i])
+            rem -= vals[i]
+        }
+    }
+    out
+}
+```
+
+Before training, the model wrote `let mut` here. Blood has removed that, so it did not compile.
+
+## Where it wins, and where it doesn't
+
+Bloodling's lead comes from general algorithm tasks. On Blood's own features, the guide does as well.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/kinds-dark.svg">
+  <img src="img/kinds-light.svg" alt="Tasks solved by kind, Bloodling against the untrained model with the guide. 92 general algorithm tasks: 68 against 57. 37 tasks on Blood features: 29 against 28, level." width="100%">
+</picture>
+
+- Against the guide, Bloodling won 22 tasks and lost 10. That is borderline (sign test, p = 0.05).
+- These are single functions, not whole programs.
+- DeepSeek V4.1 Flash wrote the tasks and the training answers. Outside tasks may be harder.
+- We have not tested the largest commercial models.
+
+## How it was made
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/how-dark.svg">
+  <img src="img/how-light.svg" alt="How Bloodling was trained: write tasks, check the answers with the Blood compiler and tests, train on the ones that pass, then score the model on held-out tasks." width="100%">
+</picture>
+
+It learned from 302 small tasks with checked answers, 96 fix-the-error examples and 600 functions from public Blood code. Then we tested it on tasks it had never seen.
+
+## What's next
+
+Next we want it to write whole programs, not just single functions.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
+  <img src="img/next-light.svg" alt="The road ahead: whole programs, repair after compiler errors, existing Blood packages, fast code, fewer tokens, and reinforcement learning on whole programs." width="100%">
+</picture>
+
+## Try it, and tell us what you need
+
+The weights are not released yet. You can read [every score and answer](SCORES.md) and rerun the tests.
+
+**Would you use a Blood model? Open an issue and say what for.** Real Blood tasks that models get wrong help most. Interest decides how far we go: more rounds, model weights, or the same recipe for another language.
+
+**Please do not train on `heldout.jsonl`, or on the task shown above.** The file carries a canary string so copies can be found.
+
+## Details
+
+<details>
+<summary><b>Every model we compared</b></summary>
 
 | Model | Guide in prompt | Solved, one try |
 |---|---|---|
-| **Inkling 2 Small, trained** | no | **97 of 129 (75%)** |
-| **GLM 5.3 Flash, trained** | no | **91 (71%)** |
+| **Bloodling (Inkling 2 Small, trained)** | no | **97 of 129 (75%)** |
+| GLM 5.3 Flash, trained | no | 91 (71%) |
 | Inkling 2 Small, untrained | yes | 85 (66%) |
 | DeepSeek V4.1 Flash, untrained | yes | 75 (58%) |
 | GLM 5.3, untrained | yes | 42 (33%) |
 | GLM 5.3 Flash, untrained | yes | 28 (22%) |
 | All four, untrained | no | 4 to 12 (3 to 9%), depending on the setup |
 
-The trained scores are from the last training pass, not the best one: Inkling had 100 a pass earlier, which is within the noise. DeepSeek ran out of its 64,000 tokens on 8 tasks, so its score could be at most 83. The 9 is Inkling answering at once, the way the trained models are tested. Every score, with intervals and the answers behind it, is in [SCORES.md](SCORES.md).
+- The 9 before training is Inkling answering at once, the way the trained models are tested. GLM 5.3 Flash scored 4 that way.
+- DeepSeek ran out of its 64,000 tokens on 8 tasks, so its score could be at most 83.
+- [SCORES.md](SCORES.md) has every score, with intervals and the answers behind it.
 
-## How
-- **Data:** 302 small tasks with answers that compile and pass tests, 96 examples of fixing a failed answer, and 600 functions from public Blood code.
-- **Training:** LoRA adapters on two open models, in two rounds.
-- **What seems to matter:** more checked tasks. Round 1 had 18 and Inkling peaked at 68 solved; round 2 had 302 and reached 97 to 100. Round 2 also added the fixes, new functions and more training, so the tasks don't get all the credit. A third pass over the small round 1 set helped neither model.
+| Tokens per answer | Prompt | Reply | Total |
+|---|---|---|---|
+| Untrained, with the guide | 18,928 | 2,085 | 21,013 |
+| Bloodling | 272 | 316 | 588 |
 
-## What this does not show yet
-- The training and test tasks came from the same generator. Topics were kept apart, but outside tasks may be harder. One of the 600 public training functions, `lower_bound`, shares its name with a test task, which could affect one result.
-- The tasks are single functions, not whole programs.
-- We have not tested the largest commercial models.
-- Against untrained Inkling with the guide, trained Inkling won 22 tasks and lost 10. That is borderline (sign test, p = 0.05). GLM's 91 against 85 is a tie.
-- The whole gain over the guide is on the 92 general algorithm tasks (68 against 57). On the 37 tasks about Blood's own features the scores are level (29 against 28).
-- DeepSeek V4.1 Flash wrote the tasks and the training answers, with the guide and several tries. The trained models learned from those answers.
-- The untrained models that think first were stopped at 12,000 tokens, which cut off 10 of Inkling's 129 answers.
+</details>
 
-## Next
-- **Whole small tools.** Not solved yet. In a first test, trained GLM 5.3 Flash had no working build after about 30 tries on each of two attempts. Our test also left out library details the tool needed, so we have fixed it and are running it again.
-- **Round 3**, on Inkling only: whole programs, repair after compiler errors, existing Blood packages, and more checked tasks. Then reinforcement learning on whole programs.
+<details>
+<summary><b>How the training went</b></summary>
+
+- **Method:** LoRA adapters, which are small add-ons to a model's weights. We trained two open models this way, in two rounds.
+- **Test:** Blood 0.0.22 compiles each answer and runs the hidden tests.
+- **What seems to matter:** more checked tasks. Round 1 had 18 and Inkling peaked at 68 solved. Round 2 had 302 and reached 97 to 100.
+- Round 2 also added the fixes, new functions and more training, so the tasks don't get all the credit.
+- A third pass over the small round 1 set helped neither model.
+- DeepSeek V4.1 Flash wrote the answers with the guide in its prompt and several tries at each task.
+
+More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
+
+</details>
+
+<details>
+<summary><b>Limits, in full</b></summary>
+
+- The trained scores are from the last training pass, not the best one. Inkling had 100 a pass earlier, which is within the noise.
+- The training and test tasks came from the same generator. Topics were kept apart, but outside tasks may be harder.
+- One of the 600 public training functions, `lower_bound`, shares its name with a test task. That could affect one result.
+- GLM's 91 against untrained Inkling's 85 is a tie.
+- The untrained models that think first were stopped at 12,000 tokens. That cut off 10 of Inkling's 129 answers.
+
+</details>
+
+<details>
+<summary><b>The next round</b></summary>
+
+- **Whole small tools are not solved yet.** In a first test, trained GLM 5.3 Flash had no working build after about 30 tries on each of two attempts. Our test also left out library details the tool needed, so we have fixed it and are running it again.
+- **Round 3** is on Inkling only: whole programs, repair after compiler errors, existing Blood packages and more checked tasks. Then reinforcement learning on whole programs.
 - **Four goals:** right on the first try, fast programs, existing packages instead of rewritten code, and few tokens per working result. [EVAL.md](EVAL.md) says how we score them.
 
-## Tell us if you want this
-Open an issue if you would use a Blood model, and say what for. Real Blood tasks that models get wrong are the most useful thing you can send. Interest decides how far we take this: more rounds, model weights, or the same recipe for another language.
+</details>
 
-## What is here
+<details>
+<summary><b>What is in this repo, and how to check a score</b></summary>
+
 | Path | Holds |
 |---|---|
-| [SCORES.md](SCORES.md), results/ | every score and every answer |
-| heldout.jsonl | the 129 tasks and their tests. Please do not train on them |
+| [SCORES.md](SCORES.md), [results/](results/) | every score and every answer |
+| [heldout.jsonl](heldout.jsonl) | the 129 tasks and their tests. Please do not train on them |
 | [METHOD.md](METHOD.md), [DATA.md](DATA.md) | how it was done and where the data came from |
 | [PAPER.md](PAPER.md) | outline of the write-up |
-| code/ | the scripts. `python3 code/rescore.py results/FILE.jsonl` checks any score again. It needs Linux, bubblewrap and Blood 0.0.22 in `~/.blood/bin`, or its path in `BLOOD_BIN` |
-| GUIDE.md | the guide used in the prompts, taken from Blood 0.0.22. © 2026 Anomaly, MIT, licence in GUIDE-LICENSE |
+| [EVAL.md](EVAL.md) | what we score next, and how |
+| [code/](code/) | the scripts |
+| [GUIDE.md](GUIDE.md) | the guide used in the prompts, taken from Blood 0.0.22 |
 
-The model weights are not here yet. Code is under the MIT licence; tasks and results are under CC BY 4.0.
+To check any score again:
+
+```sh
+python3 code/rescore.py results/FILE.jsonl
+```
+
+It needs Linux, bubblewrap and Blood 0.0.22 in `~/.blood/bin`, or its path in `BLOOD_BIN`.
+
+</details>
+
+**Licences:** code is [MIT](LICENSE); tasks and results are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The guide is © 2026 Anomaly, MIT, licence in [GUIDE-LICENSE](GUIDE-LICENSE). Blood is made by [Anomaly](https://github.com/anomalyco/blood).

@@ -13,7 +13,7 @@ Steps 1 to 4 are done for two rounds. Step 5 has not run yet.
 | Round | Checked tasks | Failed-answer fixes | Public functions | Learning rate | Passes |
 |---|---|---|---|---|---|
 | 1 | 18 | 0 | 300 | 1e-4 | 3 |
-| 2, continued from round 1 | 302 | 96 | 300 others | 5e-5 | 2, second one running |
+| 2, continued from round 1 | 302 | 96 | 300 others | 5e-5 | 2 |
 
 ## Prior work this builds on
 - MultiPL-T, arXiv 2308.09895: translate Python functions, keep those that pass tests.

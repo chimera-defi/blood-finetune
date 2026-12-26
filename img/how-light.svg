@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-label="How Bloodling was trained" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.0" y="10.0" width="336.0" height="146.0" rx="16" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="2"/>
+<circle cx="38" cy="52" r="22" fill="#cf222e"/>
+<text x="38" y="61" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<text x="20" y="108" font-size="28" font-weight="700" fill="#1f2328" text-anchor="start">Set small tasks</text>
+<text x="20" y="139" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">302, each with tests</text>
+<rect x="384.0" y="10.0" width="336.0" height="146.0" rx="16" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="2"/>
+<circle cx="422" cy="52" r="22" fill="#cf222e"/>
+<text x="422" y="61" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<text x="404" y="108" font-size="28" font-weight="700" fill="#1f2328" text-anchor="start">Let Blood mark it</text>
+<text x="404" y="139" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">compiler, then tests</text>
+<rect x="384.0" y="214.0" width="336.0" height="146.0" rx="16" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="2"/>
+<circle cx="422" cy="256" r="22" fill="#cf222e"/>
+<text x="422" y="265" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+<text x="404" y="312" font-size="28" font-weight="700" fill="#1f2328" text-anchor="start">Train on passes</text>
+<text x="404" y="343" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">plus public code</text>
+<rect x="0.0" y="214.0" width="336.0" height="146.0" rx="16" fill="#f6f8fa" stroke="#cf222e" stroke-width="3"/>
+<circle cx="38" cy="256" r="22" fill="#cf222e"/>
+<text x="38" y="265" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+<text x="20" y="312" font-size="28" font-weight="700" fill="#1f2328" text-anchor="start">Test on new tasks</text>
+<text x="20" y="343" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">129 it never saw</text>
+<path d="M344 83 H374 M364 73 L375 83 L364 93" fill="none" stroke="#cf222e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M552 164 V204 M542 194 L552 205 L562 194" fill="none" stroke="#cf222e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M376 287 H346 M356 277 L345 287 L356 297" fill="none" stroke="#cf222e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 206 V166 M158 176 L168 165 L178 176" fill="none" stroke="#cf222e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" opacity=".55"/>
+<text x="188" y="194" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">again</text>
+</svg>
