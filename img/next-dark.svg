@@ -5,12 +5,13 @@
 <text x="250" y="74" font-size="31" font-weight="700" fill="#ff5a5f" text-anchor="start">Single functions</text>
 <text x="250" y="105" font-size="25" font-weight="400" fill="#a4adb8" text-anchor="start">here today</text>
 <circle cx="190" cy="174" r="19" fill="#161b22" stroke="#ff5a5f" stroke-width="5"/>
-<text x="250" y="184" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Fix compiler errors</text>
+<text x="250" y="174" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Whole programs, repairs</text>
+<text x="250" y="205" font-size="25" font-weight="400" fill="#a4adb8" text-anchor="start">training now</text>
 <circle cx="120" cy="274" r="19" fill="#161b22" stroke="#ff5a5f" stroke-width="5"/>
-<text x="250" y="284" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Use Blood packages</text>
+<text x="250" y="274" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Reinforcement learning</text>
+<text x="250" y="305" font-size="25" font-weight="400" fill="#a4adb8" text-anchor="start">on whole programs, not run yet</text>
 <circle cx="190" cy="374" r="19" fill="#161b22" stroke="#ff5a5f" stroke-width="5"/>
-<text x="250" y="374" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Whole programs</text>
-<text x="250" y="405" font-size="25" font-weight="400" fill="#a4adb8" text-anchor="start">with reinforcement learning</text>
+<text x="250" y="384" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Use Blood packages</text>
 <circle cx="120" cy="474" r="19" fill="#161b22" stroke="#ff5a5f" stroke-width="5"/>
 <text x="250" y="484" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Fast code, fewer tokens</text>
 </svg>
