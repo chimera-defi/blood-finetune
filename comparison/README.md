@@ -10,22 +10,22 @@ Can an AI write a language it has barely seen? We gave Claude Sonnet 5.6 the sam
 | [AILANG](https://github.com/sunholo-data/ailang) 1.6.4 | 20 of 20 | not needed |
 | [Blood](https://github.com/anomalyco/blood) 0.0.22 | 18 of 20 | 18 of 20 |
 | [CleverLang](https://github.com/cleverlang/cleverlang) 0.4.2 | 10 of 20 | 16 of 20 |
-| CleverLang, one sentence added to its guide | 19 of 20 | not run |
+| CleverLang, with a short note on strings added to its guide | 19 of 20 | not run |
 
-**The guide mattered more than the language.** Seven of CleverLang's ten misses guessed a `.bytes` on strings that doesn't exist. The added sentence says how to read a string's bytes. We wrote it after seeing the misses.
+**The guide mattered more than the language.** Seven of CleverLang's ten misses guessed a `.bytes` on strings that doesn't exist. The added note says how to read a string's bytes. We wrote it after seeing the misses and ran it on the same 20 tasks.
 
 ## The two languages
 
 | | CleverLang | Blood |
 |---|---|---|
-| Proves code right for every input | Yes, and shows the numbers that break it | No: random tests, and checks while running |
+| Proves a rule for every input | Yes for number rules, and shows the numbers that break it. Rules over arrays or records may only get tested | No: random tests, and checks while running |
 | You ignore a failure | Compiles silently | Won't compile |
-| Fake console for tests | A program can't build its own; its simulator can fake the outside world | Built in |
+| Fake console for tests | A program can't build its own. Its docs describe a simulator that fakes the outside world, which we didn't test | Built in |
 | Speed on startup and number work | Level | Level |
 | Speed on text | About 15% slower | Faster |
 | Speed on JSON lines | 2.7 to 2.9 times slower | Faster |
 
-- **Pick CleverLang** when code must be right for every input: money arithmetic, crypto, parsers of hostile bytes.
+- **Pick CleverLang** when arithmetic must be right for every input, such as money or crypto.
 - **JSON:** Blood's program uses a typed decoder. We found none in CleverLang's library, so its program parses into generic values.
 - **Speed runs** shared a busy machine. [All timings](results/speed.md).
 
