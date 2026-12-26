@@ -9,7 +9,7 @@
   <img src="img/hero-light.svg" alt="Bloodling, a small drop-shaped character. Tasks solved out of 129: 9 before training, 97 after." width="100%">
 </picture>
 
-<a href="img/bloodling.mp4"><img src="img/bloodling-loop.gif" alt="Short looping film about Bloodling learning to write Blood. Click for the full video." width="100%"></a>
+<a href="img/bloodling.mp4"><img src="img/bloodling-loop.gif" alt="Looping clip: blood floods the screen as Bloodling goes from 9 to 97 of 129 tasks. Click for the full 40 second film, with narration and cartoon gore." width="100%"></a>
 
 Bloodling is the open model Inkling 2 Small after extra training. Preview, 26 December 2026.
 
