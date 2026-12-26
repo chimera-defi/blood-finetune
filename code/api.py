@@ -19,7 +19,7 @@ class Stop(Exception):
 
 def chat(model, messages, max_tokens=8000, temperature=0.0, effort="low"):
     body = {"model": MODELS.get(model, model), "messages": messages, "max_tokens": max_tokens,
-            "temperature": temperature, "reasoning_effort": effort}
+            "temperature": temperature, **({"reasoning_effort": effort} if effort else {})}
     with _sem:
         for attempt in range(4):
             with _lock:

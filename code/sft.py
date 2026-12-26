@@ -100,6 +100,22 @@ def score_lcb(run, name, sampler, outdir, n, lang="blood", guide=False):
     return out
 
 
+def tool_chat(run, sampler):
+    """toolbench chat function over a checkpoint of this session; answers start at once, as in training."""
+    from fireworks.training import sdk
+    rend, lock = DirectRenderer(run.renderer, run.tokenizer), threading.Lock()
+    params = sdk.SamplingParams(max_tokens=12000, temperature=0.7, stop=rend.get_stop_sequences())
+
+    def chat(messages):
+        with lock:
+            prompt = rend.build_generation_prompt(messages)
+        toks = list(sampler.sample(prompt=prompt, num_samples=1, sampling_params=params).result().sequences[0].tokens)
+        with lock:
+            msg, _ = rend.parse_response(toks)
+        return msg["content"], {"prompt_tokens": len(prompt.to_ints()), "completion_tokens": len(toks)}
+    return chat
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("model"), p.add_argument("name")
@@ -110,6 +126,8 @@ def main():
     p.add_argument("--init"), p.add_argument("--tasks", type=int)
     p.add_argument("--guide", action="store_true")  # put the guide in task prompts, in training and scoring
     p.add_argument("--lcb", type=int, default=0)  # with --init: also score N Ag-LiveCodeBench-X problems, in Blood and Python
+    p.add_argument("--tools", default="")  # with --init: toolbench.py on these tools or split ("dev"), with and without the guide
+    p.add_argument("--no-tasks", action="store_true")  # with --init: skip the held-out tasks
     p.add_argument("--skip-repo", type=int, default=0)
     p.add_argument("--base", choices=("both", "direct", "think", "none"), default="both")
     a = p.parse_args()
@@ -150,8 +168,17 @@ def main():
             result["base_direct"] = score(run, "base_direct", base, test, out, guide=a.guide)
         if a.init:
             run.client.load_state_with_optimizer(a.init).result()
-            result["start"] = {"state": a.init, "score": score(run, "start", run.sampler("start")[1], test, out, guide=a.guide)}
+            start = run.sampler("start")[1]
+            result["start"] = {"state": a.init, "score": None if a.no_tasks else score(run, "start", start, test, out, guide=a.guide)}
             save()
+            if a.tools:
+                import toolbench
+                names = toolbench.SPLIT.get(a.tools) or a.tools.split(",")
+                for g in (True, False):
+                    key = f"start_tools_{'guide' if g else 'noguide'}"
+                    result[key] = toolbench.bench(tool_chat(run, start), out / f"{key}.jsonl", names, 5, guide=g)
+                    print(key, result[key], flush=True)
+                    save()
             for who, model in (("base", base if a.base != "none" else None), ("start", run.sampler("start-lcb")[1])) if a.lcb else ():
                 for lang, guide in (("blood", False), ("blood", True), ("python", False)) if model else ():
                     if guide and not a.guide:

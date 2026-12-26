@@ -4,6 +4,7 @@ Going public needs the owner's explicit yes.
 
 ## Science
 - [ ] Every table in RESULTS.md filled or removed, with n and intervals
+- [ ] Tool bench (EVAL.md): dev tools for every round, final tools once on the release candidate, DeepSeek beside them
 - [ ] Both models: base, supervised, supervised + reinforcement learning
 - [ ] With and without public code
 - [ ] Learning curve
@@ -29,7 +30,7 @@ Going public needs the owner's explicit yes.
 - [ ] Licence for code and for data chosen
 
 ## Being found
-- [ ] Paper-style write-up, arXiv if the owner wants it
+- [ ] PAPER.md finished and its numbers re-derived from raw outputs by an independent reviewer; arXiv if the owner wants it
 - [ ] Dataset and model cards on Hugging Face tagged low-resource programming languages, Blood
 - [ ] CITATION.cff
 - [ ] A note to the Blood project and the awesome-blood lists
