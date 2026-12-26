@@ -12,12 +12,26 @@ Empty cells are not measured yet. Every score carries n and a 95% interval.
 | Inkling 2 Small | SFT pass 1 | no | 61 (47%, 39-56) | 64 | | 129 |
 | Inkling 2 Small | SFT pass 2 | no | 68 (53%, 44-61) | 73 | | 129 |
 | Inkling 2 Small | SFT pass 3 | no | 64 (50%, 41-58) | 70 | | 129 |
+| GLM 5.3 Flash | SFT pass 3 | no | 56 | 63 | | 129 |
+| GLM 5.3 Flash | round 2, pass 1 | no | 88 (68%, 60-76) | 99 | | 129 |
+| Inkling 2 Small | round 2, pass 1 | no | 100 (78%, 70-84) | 104 | | 129 |
+| GLM 5.3 Flash | untrained, thinking | no | 12 | 12 | | 129 |
+| Inkling 2 Small | untrained, thinking | no | 12 | 12 | | 129 |
+| GLM 5.3 Flash | untrained, hosted | no | 7 | 7 | | 129 |
+| GLM 5.3 Flash | untrained, hosted | yes | 28 | 30 | | 129 |
+| Inkling 2 Small | untrained, hosted | no | 10 | 11 | | 129 |
+| Inkling 2 Small | untrained, hosted | yes | 85 (66%, 57-73) | 87 | | 129 |
+| DeepSeek Flash | untrained, hosted | no | 8 | 8 | | 129 |
+| DeepSeek Flash | untrained, hosted | yes | 73 | 73 | | 129 |
+| GLM 5.3 | untrained, hosted | no | 6 | 7 | | 129 |
+| GLM 5.3 | untrained, hosted | yes | 42 | 47 | | 129 |
 
 ## 2. Paired change against the base model, same tasks
 | Model | Stage | Fixed | Broken | Unchanged |
 |---|---|---|---|---|
 | GLM 5.3 Flash | pass 1 vs untrained | 45 | 0 | 84 |
 | GLM 5.3 Flash | pass 2 vs pass 1 | 25 | 6 | 98 |
+| GLM 5.3 Flash | pass 3 vs pass 2 | 7 | 19 | 103 |
 | Inkling 2 Small | pass 1 vs untrained | 54 | 2 | 73 |
 | Inkling 2 Small | pass 2 vs pass 1 | 19 | 12 | 98 |
 | Inkling 2 Small | pass 3 vs pass 2 | 8 | 12 | 109 |
