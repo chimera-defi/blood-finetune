@@ -1,0 +1,4 @@
+module nonexhaustive
+export type Shape = Dot | Circle(int) | Rect(int, int)
+export pure func area(s: Shape) -> int =
+  match s { Dot => 0, Circle(r) => r }

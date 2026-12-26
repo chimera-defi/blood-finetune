@@ -1,0 +1,6 @@
+module typo
+import std/list (length)
+export pure func total(xs: [int]) -> int {
+  let n: string = length(xs)
+  xs.length
+}

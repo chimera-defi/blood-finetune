@@ -1,0 +1,5 @@
+module fake
+import std/io (print)
+func fakePrintln(s: string) -> () ! {IO} = print("FAKE:${s}\n")
+func greet(out: string -> () ! {IO}) -> () ! {IO} = out("hello")
+export func main() -> () ! {IO} = greet(fakePrintln)

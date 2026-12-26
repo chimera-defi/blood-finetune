@@ -1,0 +1,60 @@
+import std.collections.*
+
+partial fun readAll(fs: &mut Fs, path: &Bytes): Bytes? {
+  val size = fs.size(path)
+  val fd = fs.open(path, 0u64)
+  if (fd == 0u64) { return null }
+  var buf = Bytes.zeros(size)
+  val got = fs.read(fd, buf)
+  fs.close(fd)
+  if (got == size) buf else null
+}
+
+fun add(seen: &mut HashMap<Bytes, U64>, names: &mut Buf<Bytes>, counts: &mut Buf<U64>, word: &Buf<U8>) {
+  val found = seen.get(word)
+  if (found != null) {
+    counts[found] = counts[found] + 1u64
+  } else {
+    seen.insert(word.share(), counts.len)
+    names.push(word.share())
+    counts.push(1u64)
+  }
+}
+
+fun lessBytes(a: &Bytes, b: &Bytes): Bool = a < b
+
+partial fun main(io: Io): U8 {
+  val (out, err, _, fs, _, _, _, args) = io
+  if (args.len() != 1u64) { err.println(b"usage: words FILE"); return 2u8 }
+  val text = readAll(fs, args.bytes(0)) ?: return 1u8
+  var seen = hashMapOf<Bytes, U64>()
+  var names = Buf<Bytes>()
+  var counts = Buf<U64>()
+  var word = Bytes()
+  for (i in 0u64 until text.len) {
+    val c = text[i]
+    if ((c >= 97u8 && c <= 122u8) || (c >= 65u8 && c <= 90u8)) {
+      word.push(c | 32u8)
+    } else if (word.len != 0u64) {
+      add(seen, names, counts, word)
+      word.clear()
+    }
+  }
+  if (word.len != 0u64) { add(seen, names, counts, word) }
+
+  var order = Buf<U64>()
+  for (i in 0u64 until counts.len) { order.push(i) }
+  order.sortBy { a, b -> if (counts[a] != counts[b]) counts[a] > counts[b] else lessBytes(names[a], names[b]) }
+
+  var res = Bytes()
+  val top = if (order.len < 20u64) order.len else 20u64
+  for (i in 0u64 until top) {
+    val k = order[i]
+    res.append(names[k])
+    res.push(32u8)
+    res.append("${counts[k]}".utf8)
+    res.push(10u8)
+  }
+  out.write(res)
+  0u8
+}

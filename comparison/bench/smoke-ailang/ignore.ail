@@ -1,0 +1,10 @@
+module ignore
+import std/result (Result, Ok, Err)
+export type Bad = Big(int)
+pure func checked(n: int) -> Result[int, Bad] = if n > 100 then Err(Big(n)) else Ok(n)
+export func f() -> int {
+  checked(200);
+  let _ = checked(300);
+  let unused = checked(400);
+  1
+}

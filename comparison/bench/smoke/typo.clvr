@@ -1,0 +1,6 @@
+export fun total(xs: &Buf<I64>): I64 {
+  var sum = 0i64
+  for (i in 0u64 until xs.length) { sum = sum + xs[i] }
+  val n: U64 = sum
+  sum
+}

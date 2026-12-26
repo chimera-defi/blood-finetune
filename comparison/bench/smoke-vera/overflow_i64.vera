@@ -1,0 +1,7 @@
+public fn average(@Int, @Int -> @Int)
+  requires(true)
+  ensures(@Int.1 > @Int.0 || (@Int.1 <= @Int.result && @Int.result <= @Int.0))
+  effects(pure)
+{
+  (@Int.1 + @Int.0) / 2
+}

@@ -1,0 +1,7 @@
+public fn half(@Int -> @Int)
+  requires(true)
+  ensures(@Int.result * 2 == @Int.0)
+  effects(pure)
+{
+  @Int.0 / 2
+}

@@ -1,0 +1,23 @@
+namespace smoke;
+
+pub enum ParseError { Empty }
+
+fn greet(name: str) needs { std.sys.Stdio } fails { ParseError, std.sys.IoError } {
+    if name.len() == 0 { fail ParseError.Empty }
+    std.sys.Stdio.write_out("hello\n")?
+}
+
+test "a fake swallows output and the typed failure is seen" {
+    provide { std.sys.Stdio.Null } {
+        assert try { greet("Ada")?
+            true } catch { _ => false }
+        let got = try {
+            greet("")?
+            false
+        } catch {
+            ParseError.Empty => true,
+            _ => false,
+        }
+        assert got
+    }
+}

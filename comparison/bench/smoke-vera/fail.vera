@@ -1,0 +1,49 @@
+public data ParseErr {
+  Empty,
+  BadDigit(String)
+}
+
+public fn parse_num(@String -> @Result<Nat, ParseErr>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  if string_length(@String.0) == 0 then {
+    Err(Empty)
+  } else {
+    match parse_nat(@String.0) {
+      Ok(@Nat) -> Ok(@Nat.0),
+      Err(@String) -> Err(BadDigit(@String.0))
+    }
+  }
+}
+
+public fn code(@String -> @Nat)
+  requires(true)
+  ensures(@Nat.result <= 1)
+  effects(pure)
+{
+  match parse_num(@String.0) {
+    Ok(@Nat) -> 0,
+    Err(@ParseErr) -> 1
+  }
+}
+
+public fn test_cases(@Unit -> @Unit)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  assert(code("") == 1);
+  assert(code("42") == 0);
+  ()
+}
+
+public fn main(@Unit -> @Unit)
+  requires(true)
+  ensures(true)
+  effects(<IO>)
+{
+  test_cases(());
+  IO.print("ok\n")
+}

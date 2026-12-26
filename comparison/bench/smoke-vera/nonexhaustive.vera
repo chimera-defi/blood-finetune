@@ -1,0 +1,16 @@
+public data Shape {
+  Dot,
+  Circle(Nat),
+  Rect(Nat, Nat)
+}
+
+public fn area(@Shape -> @Nat)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match @Shape.0 {
+    Dot -> 0,
+    Circle(@Nat) -> @Nat.0
+  }
+}

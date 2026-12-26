@@ -1,0 +1,14 @@
+public fn main(@Unit -> @Unit)
+  requires(true)
+  ensures(true)
+  effects(<IO>)
+{
+  handle[IO] {
+    read_file(@String) -> { resume(Ok("fake")) }
+  } in {
+    match IO.read_file("x") {
+      Ok(@String) -> IO.print(@String.0),
+      Err(@String) -> IO.print(@String.0)
+    }
+  }
+}

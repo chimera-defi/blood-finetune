@@ -1,0 +1,162 @@
+[
+ {
+  "name": "top_k_with_ties",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "top_k_frequent_values",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "parse_duration",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "count_word_occurrences",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "frequency_report_lines",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "weighted_shortest_path_distance",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "lower_bound",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "search_rotated",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "edit_distance",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "[check] rejected type_mismatch (sol.edit_distance) at src/app.blood:8:21 (expr 16)\n --> src/app.blood:8:21\n  |\n8 |         target.push(c)\nerror: 1 definition(s) refused"
+ },
+ {
+  "name": "best_move",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "count_operators",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "roman_to_int",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "remove_min_parentheses",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "highest_set_bit_index",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "knapsack_01_max_value_exact",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "spiral_order",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "rotate_square_k",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "first_overdraft_index",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "longest_common_subsequence_length",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "[check] rejected type_mismatch (sol.longest_common_subsequence_length) at src/app.blood:5:17 (expr 8)\n --> src/app.blood:5:17\n  |\n5 |         xs.push(c)\nerror: 1 definition(s) refused"
+ },
+ {
+  "name": "run_length_decode_text",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ }
+]

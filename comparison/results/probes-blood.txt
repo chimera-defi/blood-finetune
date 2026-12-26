@@ -1,0 +1,58 @@
+=== blood ignore
+[check] rejected unhandled_failure: `smoke.checked` raises `smoke.Bad`, which is not handled here — write `try ...`, or handle them with `catch` (smoke.f) at src/a.blood:4:21 (expr 1)
+ --> src/a.blood:4:21
+  |
+4 | pub fn f() -> u64 { checked(200); 1 }
+  hint: propagate it with `expr?` (adding `fails { smoke.Bad }` to the signature), or handle it here: `try { expr? } catch { smoke.Bad { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test "..." { ... }` block no `fails` row is needed: a `?` there fails the test with that error
+error: 1 definition(s) refused
+rc=1
+=== blood moved
+[access] rejected use_after_move: use of moved value `v` (moved at expr 6) — `.clone()` `v` before moving it (smoke:smoke.f) at src/a.blood:3:72 (expr 9)
+ --> src/a.blood:3:72
+  |
+3 | pub fn f() -> u64 { let v: Vec<u64> = [1, 2]; let a = eat(move v); a + v.len() }
+ at src/a.blood:3:64 (expr 6): `v` moved here
+ --> src/a.blood:3:64
+  |
+3 | pub fn f() -> u64 { let v: Vec<u64> = [1, 2]; let a = eat(move v); a + v.len() }
+error: 1 definition(s) refused
+rc=1
+=== blood cap
+[check] rejected service_wiring: this call needs `std.sys.Stdio`, which the enclosing definition does not hold — write `needs { std.sys.Stdio }` on it, or provide it at the root (smoke.greet) at src/a.blood:2:34 (expr 2)
+ --> src/a.blood:2:34
+  |
+2 | pub fn greet(name: str) -> u64 { std.sys.Stdio.write_out("sneaky\n")?; name.len() }
+  hint: add `needs { std.sys.Stdio }` after the return type (`fn f(...) -> R needs { std.sys.Stdio }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+error: 1 definition(s) refused
+rc=1
+=== blood exhaustive
+[check] rejected non_exhaustive_match: no arm matches `Rect`; add an arm for each, or a `_ =>` arm (smoke.area) at src/a.blood:3:32 (expr 0)
+ --> src/a.blood:3:32
+  |
+3 | pub fn area(s: Shape) -> u64 { match s { .Dot => 0, .Circle(r) => r } }
+error: 1 definition(s) refused
+rc=1
+=== blood average
+query-v2 test scope=workspace
+smoke.average stays between (depth 0, Direct) vm
+  fail cases=1 seed=0: integer_overflow
+  original: bt1_27_smoke.average stays between_0_535_700
+  shrink: 7/192 probes
+  reduced: bt1_27_smoke.average stays between_0_0_0
+  rerun: blood test --replay 'bt1_27_smoke.average stays between_0_0_0' --engine vm
+  stack:
+  smoke:smoke.average
+  smoke:smoke.average stays between
+    local0 = 0
+    local1 = {14 fields}
+    local2 = 4294966760
+    local3 = 4294966595
+  entry.report
+    idx = 0
+    w0 = 0
+    case0 a1 = {0 fields}
+listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0
+rc=1
+=== blood fake
+ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0
+rc=0

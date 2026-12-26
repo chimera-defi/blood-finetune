@@ -1,0 +1,4 @@
+namespace smoke;
+@derive(Copy, Show) pub struct Bad { n: u64 }
+fn checked(n: u64) -> u64 fails { Bad } { if n > 100 { fail Bad { n } } else { n } }
+pub fn f() -> u64 { checked(200); 1 }

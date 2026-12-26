@@ -1,0 +1,36 @@
+fun parseN(b: &Bytes): U64? {
+  if (b.len == 0u64) { return null }
+  var n = 0u64
+  var ok = true
+  for (i in 0u64 until b.len) {
+    val c = b[i]
+    if (c >= 48u8 && c <= 57u8) { n = n * 10u64 + (c - 48u8).toU64() } else { ok = false }
+  }
+  if (ok) n else null
+}
+
+partial fun main(io: Io): U8 {
+  val (out, err, _, _, _, _, _, args) = io
+  if (args.len() != 1u64) { err.println(b"usage: primes N"); return 2u8 }
+  val n = parseN(args.bytes(0)) ?: return 2u8
+  var composite = Bytes.zeros(n)
+  var count = 0u64
+  var sum = 0u64
+  if (n > 2u64) {
+    for (i in 2u64 until n) {
+      if (composite[i] == 0u8) {
+        count = count + 1u64
+        sum = sum + i
+        if (i <= (n - 1u64) / i) {
+          var j = i * i
+          while (j < n) {
+            composite[j] = 1u8
+            j = j + i
+          }
+        }
+      }
+    }
+  }
+  out.println("$count $sum".utf8)
+  0u8
+}

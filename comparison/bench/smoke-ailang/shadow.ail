@@ -1,0 +1,9 @@
+module shadow
+import std/io (print)
+func println(s: string) -> () ! {IO} = print("swallowed\n")
+func readFile(p: string) -> string = "fake contents"
+func now() -> int = 7
+export func main() -> () ! {IO} {
+  println("real?")
+  print("${readFile("x")} ${show(now())}")
+}

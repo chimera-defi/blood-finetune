@@ -1,0 +1,169 @@
+$ clever --version
+clever 0.4.2 (build cleverlang 356a17f5+dirty, cleverc e725e96, 2026-12-22, std sha256:c7bdb6858a293dea4dbb8ee20e30bd30110873a8e0b319bfce8592a119b0d56e)
+rc=0
+$ clever check hello.clvr
+ok: 246 functions, 0 laws
+rc=0
+$ clever c hello.clvr --exe --release -o out/hello
+rc=0
+$ clever check fail.clvr
+ok: 3 functions, 3 laws
+rc=0
+$ clever prove fail.clvr -o out/fail.proofs.json
+FAILED         average_between  false: the SAT solver found inputs for which the claim is false or traps
+proven (clever kernel)  empty_fails  [sha256:bd3cade9a2d9…; script (data)]
+proven (clever kernel)  digits_ok  [sha256:8c831203c5ad…; script (data)]
+3 laws; Lean 4.34.0 was not started (all keys cached)
+wrote out/fail.proofs.json
+rc=4
+$ clever laws fail.clvr --cex
+FAIL law average_between: evaluating the claim traps (overflow)
+  a = 2147483648
+  b = 2147483649
+  rerun: clever test fail.clvr --law average_between --seed 1 --n 1000
+ok law empty_fails (1 inputs)
+ok law digits_ok (1 inputs)
+bv FAIL law average_between: the claim traps at a = 4294967295, b = 4294967295
+bv law empty_fails: not decided (not in the kernel fragment: this expression (arrays, records, tuples, slices, enums, heap values and Vec operations are not translated; a law over them is tested by `clever test`, not proven))
+bv law digits_ok: not decided (not in the kernel fragment: this expression (arrays, records, tuples, slices, enums, heap values and Vec operations are not translated; a law over them is tested by `clever test`, not proven))
+rc=4
+$ clever test fail.clvr --n 200 --seed 1
+FAIL law average_between: evaluating the claim traps (overflow)
+  a = 2147483648
+  b = 2147483649
+  rerun: clever test fail.clvr --law average_between --seed 1 --n 200
+ok law empty_fails (1 inputs)
+ok law digits_ok (1 inputs)
+3 laws: 2 ok, 1 failed, 0 untested (tested, not proven)
+rc=4
+$ clever test fail.clvr --n 200 --seed 1 --json
+{ "source": "fail.clvr", "seed": 1, "n": 200,
+  "tests": [
+     ],
+  "proven": [],
+  "laws": [
+    { "name": "average_between", "kind": "law", "status": "fail", "inputs": 7, "accepted": 7, "message": "evaluating the claim traps (overflow)", "counterexample": { "a": "2147483648", "b": "2147483649" } },
+    { "name": "empty_fails", "kind": "law", "status": "ok", "inputs": 1, "accepted": 1 },
+    { "name": "digits_ok", "kind": "law", "status": "ok", "inputs": 1, "accepted": 1 } ] }
+rc=4
+$ clever run fail.clvr average 4294967295u32 4294967295u32
+trap: overflow
+rc=3
+$ clever check try.clvr
+ok: 4 functions, 0 laws
+rc=0
+$ clever run try.clvr shown 0u64
+0
+rc=0
+$ clever run try.clvr shown 2u64
+1
+rc=0
+$ clever run try.clvr past 5u64
+trap: index out of bounds
+rc=3
+$ clever check nonexhaustive.clvr
+nonexhaustive.clvr:3:28: `when` is not exhaustive: missing `Rect`; add arms for them or an `else ->` arm
+rc=1
+$ clever check capability.clvr
+capability.clvr:2:3: unknown name `out`
+rc=1
+$ clever check typo.clvr
+typo.clvr:3:24: cannot read field `length` of a value of type Buf<I64>
+  help: the length is the field `.len` (no parentheses)
+typo.clvr:4:16: type mismatch: expected U64, found I64
+  help: convert it with `.checkedU64()` (traps when the value does not fit) or `.truncU64()` (keeps the low bits)
+rc=1
+$ clever check ignore.clvr
+ok: 2 functions, 0 laws
+rc=0
+$ clever check moved.clvr
+moved.clvr:4:11: `a` was moved at 3:3; write `a.share()` before the move to keep a second reference (in function `f`)
+rc=1
+$ clever check fake.clvr
+fake.clvr:7:14: cannot construct capability `Out`: a capability enters a program only as a parameter of `main` or of an `export` (SPEC-v3 §4.4)
+fake.clvr:8:9: argument for `&mut` parameter `out` of `greet` must be a `var` (or an element of one)
+rc=1
+$ clever check --json hello.clvr
+usage:
+  clever check F
+  clever run F fn args... [--target c|wasm|js [--no-opt]] [--interp=fast|spec] [--stats]
+  clever run F --calls CALLS [--target c|wasm|js [--no-opt]] [--interp=fast|spec]
+  clever c F [-o out.c] [--no-opt] [--opt-off P1,P2,...] [--count-checks] [--freestanding]
+  clever c F --check-stack                      the stack cost of every export and recursive function; exit 1 above @limits(stack = ..)
+  clever wasm F -o out.wasm [--no-opt] [--opt-off P1,P2,...] [--via-c | --direct]
+    wasm (C route), build --target wasm: [--wasm-features=mvp|modern]  modern: SIMD, bulk memory, sign extension, saturating conversions
+  clever wasm-c F [-o out.c] [--no-opt]
+    c, wasm, wasm-c: [--caps=host] [--trap=return] [--heap=host (wasm)]
+    c, wasm, wasm-c: [--no-zeroize-secrets]  keep the stack of secret computations (erased by default, SPEC-v1 §9.7)
+    c: [--dit]  exports that handle Secret<..> data run with the ARMv8.4 DIT bit set
+    c, check: [--cache | --no-cache]  the content-hash cache, on when $CLEVER_CACHE is set (SPEC-v3 §6.5)
+  clever c F --natir | --backend natir [--exe -o prog [--keep-natir] [--platform darwin-arm64|linux-arm64|linux-x86_64]]
+  clever c F --exe -o prog [--dev|--release] [--cgu N] [--keep-ll]
+      a native executable of main(io: Io), by direct LLVM and cleverlibc (the default; needs LLVM's opt and llc)
+  clever c F --exe --via-c | --backend c -o prog [--link host.c ...] [--keep-c] [--asan] [-g]
+      the same through C and $CC. Also taken, without --via-c, for an option LLVM does not have (--link, --asan, -g,
+      --keep-c, --split-units, --caps=host, --trap=return, --heap=host, --dit, --check-elisions, --count-checks,
+      --trust-report), a program with foreign functions or an @sandbox(..) policy, or without LLVM installed;
+      with --llvm | --backend llvm these are errors
+      --keep-c keeps the C source as prog.c (removed by default; -g keeps it)
+  clever c F --exe --platform linux-arm64|linux-x86_64|darwin-arm64 -o prog      an executable for another machine
+  clever c F --exe --sandbox [--print-sandbox]      the kernel denies what main's reachable capabilities do not grant (Seatbelt / Landlock+seccomp)
+  clever c F --exe --via-c --cleverlibc [--platform P] [--keep-c] -o prog      through C, with cleverlibc for a runtime
+  clever c F --backend llvm [-o module.ll]          emit LLVM IR, not C (--llvm is equivalent)
+    c, wasm, wasm-c, js: [-g]  debug information for the .clvr lines, unoptimized (docs/guides/DEBUGGING.md)
+  clever run --jit|--natir|--clang F [--calls FILE] [--jit-bench N] [-- ARGS]
+  clever run F main [--clock T] [--seed S]       main(io: Io) on this process's input
+      [--root DIR] [--net FILE] [-- ARGS...]       its file system, network oracle, arguments
+      [--env NAME=VALUE ...]                       its environment (nothing else is visible)
+  clever lean F [-o Model.lean] [--calls CALLS]
+  clever js F [-o out.mjs] [--no-opt] [--opt-off P1,P2,...]
+  clever spirv F -o out.spv [--emit-reflection FILE]
+  clever wgsl F [-o out.wgsl] [--emit-reflection FILE] [--no-opt] [--use-proofs M]
+  clever ast F | clever core F | clever flow F [--target c|wasm|w32|interp] [--no-opt]
+  clever expand [--derive] F
+    --opt-off phases: switch, inline, fold, facts, linear, promote, shadow, expand, sched (SPEC-v2 §7.2)
+  clever prove F [-o F.proofs.json] [--cache DIR] [--verify M] [--via lean] [--incremental] [--all-deps]
+      --all-deps  also prove the impl laws of the prelude and of dependencies (std included); by default only F's package's laws are proven
+rc=1
+$ clever trust hello.clvr --json
+{
+  "version": 3,
+  "file": "hello.clvr",
+  "target": "c",
+  "rows": [
+    {
+      "section": "build",
+      "label": "program",
+      "text": "sha256:8520da34dd51934cb29daee1528147fe93cc508fe6727d253421778df08a771d  (Core hash of the program, SPEC-v3 §6.4; `clever hash` per definition)",
+      "items": [
+        {"hash": "8520da34dd51934cb29daee1528147fe93cc508fe6727d253421778df08a771d", "definitions": 272}
+      ]
+    },
+    {
+      "section": "build",
+      "label": "compiler",
+      "text": "sha256:1fd659ceac7d420d5bd6e2b28af00cf3ad26580989633ba69ee39e0f1d24c506",
+      "items": ["1fd659ceac7d420d5bd6e2b28af00cf3ad26580989633ba69ee39e0f1d24c506"]
+    },
+    {
+      "section": "target",
+      "label": "route",
+      "text": "c (native; C printed for the host's C compiler)",
+      "items": ["c"]
+    },
+    {
+      "section": "target",
+      "label": "limits",
+      "text": "heap 64 MiB (SPEC-v3 §2.5)",
+      "items": [
+        {"heap": 67108864}
+      ]
+    },
+    {
+      "section": "proven",
+      "label": "removed checks",
+      "text": "46 (measure 4, bounds 20, overflow 21, shift 1)",
+      "items": [
+        {"function": "ioDigits", "reason": "measure", "by": "linear (3 facts, certificate checked)"},
+        {"function": "InPos$read", "reason": "bounds", "by": "loop"},
+rc=0

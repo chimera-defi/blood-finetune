@@ -1,0 +1,3 @@
+module nocaps
+import std/clock (now)
+export func main() -> () ! {IO, Clock} = println(show(now()))

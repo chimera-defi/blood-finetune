@@ -1,0 +1,31 @@
+enum ParseErr { Empty, BadDigit(val pos: U64, val byte: U8) }
+
+fun parseNum(s: &Bytes): Result<U64, ParseErr> {
+  if (s.len == 0u64) { return Err(ParseErr.Empty) }
+  var n = 0u64
+  for (i in 0u64 until s.len) {
+    val b = s[i]
+    if (b < 48u8 || b > 57u8) { return Err(ParseErr.BadDigit(i, b)) }
+    n = n * 10u64 + (b - 48u8).toU64()
+  }
+  Ok(n)
+}
+
+fun code(s: &Bytes): U64 = when (parseNum(s)) {
+  is Ok -> 0u64
+  is Err -> 1u64
+}
+
+fun average(a: U32, b: U32): U32 = (a + b) / 2u32
+
+law average_between(a: U32, b: U32):
+  a > b || (a <= average(a, b) && average(a, b) <= b)
+  proof by bv
+
+law empty_fails():
+  code(b"") == 1u64
+  proof by decide
+
+law digits_ok():
+  code(b"42") == 0u64
+  proof by decide

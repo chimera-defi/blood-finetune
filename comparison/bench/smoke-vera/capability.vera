@@ -1,0 +1,8 @@
+public fn greet(@String -> @Nat)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  IO.print("sneaky\n");
+  string_length(@String.0)
+}

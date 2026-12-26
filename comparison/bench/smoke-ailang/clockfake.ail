@@ -1,0 +1,5 @@
+module clockfake
+import std/clock (now)
+func fixed() -> int ! {Clock} = 42
+func stamp(clock: () -> int ! {Clock}) -> int ! {Clock} = clock()
+export func main() -> () ! {IO, Clock} = println(show(stamp(fixed)))

@@ -1,0 +1,3 @@
+module overflowbig
+pure func average(a: int, b: int) -> int = (a + b) / 2
+property "average with max int is non-negative" { forall(a: int) => a < 0 || average(a, 9223372036854775807) >= 0 }

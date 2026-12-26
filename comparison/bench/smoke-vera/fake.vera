@@ -1,0 +1,19 @@
+public fn greet(@Unit -> @Unit)
+  requires(true)
+  ensures(true)
+  effects(<IO>)
+{
+  IO.print("hello\n")
+}
+
+public fn main(@Unit -> @Unit)
+  requires(true)
+  ensures(true)
+  effects(<IO>)
+{
+  handle[IO] {
+    print(@String) -> { resume(()) }
+  } in {
+    greet(())
+  }
+}

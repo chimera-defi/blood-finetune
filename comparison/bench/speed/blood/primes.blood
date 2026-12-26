@@ -1,0 +1,35 @@
+namespace bench.primes;
+
+// `primes N`: sieve with one byte per number; prints count and sum of primes below N.
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: primes N")
+        return 2
+    }
+    let n = try { std.num.parse_u64(args[0])? } catch {
+        _ => {
+            std.sys.Stdio.eprintln("primes: N must be a whole number")
+            return 2
+        }
+    }
+    let composite = std.Vec.zeroed_u8(n)
+    let count: u64 = 0
+    let sum: u64 = 0
+    for i in 2..n {
+        if composite[i] == 0 {
+            count += 1
+            sum += i
+            // i <= (n - 1) / i means i * i < n, without the multiply.
+            if i <= (n - 1) / i {
+                let j = i * i
+                while j < n {
+                    composite[j] = 1
+                    j += i
+                }
+            }
+        }
+    }
+    std.sys.Stdio.write_out("${count} ${sum}\n")?
+    0
+}

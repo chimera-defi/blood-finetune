@@ -1,0 +1,89 @@
+import std.collections.*
+import std.json.*
+
+partial fun readAll(fs: &mut Fs, path: &Bytes): Bytes? {
+  val size = fs.size(path)
+  val fd = fs.open(path, 0u64)
+  if (fd == 0u64) { return null }
+  var buf = Bytes.zeros(size)
+  val got = fs.read(fd, buf)
+  fs.close(fd)
+  if (got == size) buf else null
+}
+
+data Totals(val count: U64, val ok: U64, val sumMs: I64, val maxMs: I64)
+data Record(val lane: String, val ok: Bool, val ms: I64)
+
+fun intOf(v: JsonValue): I64? {
+  val f = v.asF64() ?: return null
+  if (!(f > -9.0e15 && f < 9.0e15)) { return null }
+  val n = f.truncI64()
+  if (n.toF64() == f) n else null
+}
+
+fun record(line: &Bytes): Record? {
+  val parsed = parseJsonBytes(line)
+  when (parsed) {
+    is Err -> null
+    is Ok -> {
+      val root = parsed.value.share()
+      val ts = root.get("ts") ?: return null
+      val lane = root.get("lane") ?: return null
+      val ok = root.get("ok") ?: return null
+      val ms = root.get("ms") ?: return null
+      val note = root.get("note") ?: return null
+      val t = intOf(ts) ?: return null
+      val l = lane.asStr() ?: return null
+      val o = ok.asBool() ?: return null
+      val m = intOf(ms) ?: return null
+      val s = note.asStr() ?: return null
+      return Record(l, o, m)
+      null
+    }
+  }
+}
+
+partial fun main(io: Io): U8 {
+  val (out, err, _, fs, _, _, _, args) = io
+  if (args.len() != 1u64) { err.println(b"usage: lanes FILE"); return 2u8 }
+  val src = readAll(fs, args.bytes(0)) ?: return 1u8
+  var lanes = hashMapOf<String, U64>()
+  var names = Buf<String>()
+  var totals = Buf<Totals>()
+  var bad = 0u64
+  var at = 0u64
+  while (at < src.len) {
+    var end = at
+    while (end < src.len && src[end] != 10u8) { end = end + 1u64 }
+    val r = record(src.sub(at, end - at))
+    at = end + 1u64
+    if (r == null) {
+      bad = bad + 1u64
+    } else {
+      val found = lanes.get(r.lane)
+      var i = totals.len
+      if (found != null) {
+        i = found
+      } else {
+        lanes.insert(r.lane.share(), i)
+        names.push(r.lane.share())
+        totals.push(Totals(0u64, 0u64, 0i64, r.ms))
+      }
+      val t = totals[i]
+      totals[i] = Totals(t.count + 1u64, t.ok + (if (r.ok) 1u64 else 0u64), t.sumMs + r.ms,
+        if (r.ms > t.maxMs) r.ms else t.maxMs)
+    }
+  }
+  var order = Buf<U64>()
+  for (i in 0u64 until totals.len) { order.push(i) }
+  order.sortBy { a, b -> names[a].utf8 < names[b].utf8 }
+  var res = Bytes()
+  for (j in 0u64 until order.len) {
+    val k = order[j]
+    val t = totals[k]
+    res.append("${names[k]} ${t.count} ${t.ok} ${t.sumMs} ${t.maxMs}\n".utf8)
+  }
+  res.append("bad $bad\n".utf8)
+  out.write(res)
+  0u8
+}

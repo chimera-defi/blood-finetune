@@ -1,0 +1,2 @@
+module hello
+export func main() -> () ! {IO} = println("hello")

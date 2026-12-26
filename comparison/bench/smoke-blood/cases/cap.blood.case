@@ -1,0 +1,2 @@
+namespace smoke;
+pub fn greet(name: str) -> u64 { std.sys.Stdio.write_out("sneaky\n")?; name.len() }

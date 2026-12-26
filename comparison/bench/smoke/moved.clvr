@@ -1,0 +1,5 @@
+export fun f(): U64 {
+  val a = Buf<U64>()
+  val b = a
+  b.len + a.len
+}
