@@ -1,0 +1,7 @@
+module average64
+export pure func average(a: int, b: int) -> int ! {}
+requires { a >= 0, a <= b }
+ensures { result >= a, result <= b }
+{ (a + b) / 2 }
+
+export func main() -> () ! {IO} = println(show(average(9223372036854775806, 9223372036854775807)))

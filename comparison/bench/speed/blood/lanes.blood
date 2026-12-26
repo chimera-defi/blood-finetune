@@ -1,0 +1,102 @@
+namespace bench.lanes;
+
+// `lanes FILE`: per-lane totals over JSON lines; lines that do not parse are counted as bad.
+@derive(std.Json)
+struct Record {
+    ts: i64,
+    lane: str,
+    ok: bool,
+    ms: i64,
+    note: str,
+}
+
+@derive(Copy)
+struct Totals {
+    count: u64,
+    ok: u64,
+    sum_ms: i64,
+    max_ms: i64,
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: lanes FILE")
+        return 2
+    }
+    let data = std.sys.Fs.read(args[0])?
+    let out = report(data.view_of())
+    std.sys.Stdio.write_out(out.view_of())?
+    0
+}
+
+fn report(src: [u8]) -> std.bytes.Bytes {
+    let lanes = Map.new<str, u64>()
+    let totals: Vec<Totals> = []
+    let bad: u64 = 0
+    let at: u64 = 0
+    let doc = std.json.Doc.new()
+    while at < src.len() {
+        let start = at
+        let end = std.bytes.next_line(src, mut at)
+        let .Some(r) = record(mut doc, src[start..end]) else {
+            bad += 1
+            continue
+        }
+        let i = lanes.index_of_str(r.lane) ?? lanes.len()
+        if i == totals.len() {
+            lanes.insert(r.lane.clone(), i)
+            totals.push(Totals { count: 0, ok: 0, sum_ms: 0, max_ms: r.ms })
+        }
+        totals[i].count += 1
+        if r.ok {
+            totals[i].ok += 1
+        }
+        totals[i].sum_ms += r.ms
+        totals[i].max_ms = std.num.max(totals[i].max_ms, r.ms)
+    }
+
+    let names: [str] = lanes.keys_view()
+    let order: Vec<u64> = Vec.with_capacity(totals.len())
+    for i in 0..totals.len() {
+        order.push(i)
+    }
+    order.sort_by { (a: u64, b: u64) -> std.Ordering => names[a].cmp(names[b]) }
+
+    let out = std.bytes.Bytes.new()
+    for i in order {
+        let t = totals[i]
+        out.push_str("${names[i]} ${t.count} ${t.ok} ${t.sum_ms} ${t.max_ms}\n")
+    }
+    out.push_str("bad ${bad}\n")
+    out
+}
+
+/// One line as a record, or `.None` when it is not one. The typed decoder is the fast way in, but
+/// it also refuses a repeated key and nesting past 128, which are valid JSON: what it refuses is
+/// read again as a document, where a repeated key keeps its last value.
+fn record(mut doc: std.json.Doc, line: [u8]) -> Option<Record> {
+    let typed: Result<Record, std.json.Bad> = try std.json.decode_bytes(line)
+    if typed.ok() is .Some(r) {
+        return .Some(r)
+    }
+    // The document parser does not recurse, so depth needs no real limit.
+    let options = std.json.ParseOptions { max_depth: 1_000_000_000 }
+    try {
+        std.json.Doc.parse_bytes_into_with(mut doc, line, options)?
+    } catch {
+        std.json.Bad { .. } => return .None,
+    }
+    let root = doc.root()
+    let .Some(ts_node) = root.get("ts") else { return .None }
+    let .Some(lane_node) = root.get("lane") else { return .None }
+    let .Some(ok_node) = root.get("ok") else { return .None }
+    let .Some(ms_node) = root.get("ms") else { return .None }
+    let .Some(note_node) = root.get("note") else { return .None }
+    let .Some(ts) = ts_node.as_i64() else { return .None }
+    let .Some(lane) = lane_node.as_str() else { return .None }
+    let .Some(ok) = ok_node.as_bool() else { return .None }
+    let .Some(ms) = ms_node.as_i64() else { return .None }
+    let .Some(note) = note_node.as_str() else { return .None }
+    .Some(Record { ts: ts, lane: lane, ok: ok, ms: ms, note: note })
+}

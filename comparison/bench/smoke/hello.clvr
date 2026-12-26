@@ -1,0 +1,5 @@
+fun main(io: Io): U8 {
+  val (out, _, _, _, _, _, _, _) = io
+  out.write(b"hello\n")
+  0u8
+}

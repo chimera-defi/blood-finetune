@@ -1,0 +1,20 @@
+public fn stamp(@Unit -> @Nat)
+  requires(true)
+  ensures(true)
+  effects(<IO>)
+{
+  IO.time(())
+}
+
+public fn main(@Unit -> @Unit)
+  requires(true)
+  ensures(true)
+  effects(<IO>)
+{
+  let @Nat = handle[IO] {
+    time(@Unit) -> { resume(5) }
+  } in {
+    stamp(())
+  };
+  IO.print("\(@Nat.0)\n")
+}

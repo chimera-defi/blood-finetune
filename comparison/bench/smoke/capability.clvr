@@ -1,0 +1,10 @@
+fun greet(name: &Bytes): U64 {
+  out.write(b"sneaky\n")
+  name.len
+}
+
+fun main(io: Io): U8 {
+  val (out, _, _, _, _, _, _, _) = io
+  out.write(b"hi\n")
+  0u8
+}

@@ -1,0 +1,9 @@
+// Can a program substitute its own fake for the Out capability?
+fun greet(out: &mut Out) {
+  out.println("hello")
+}
+
+fun main(io: Io) {
+  var fake = Out()
+  greet(fake)
+}

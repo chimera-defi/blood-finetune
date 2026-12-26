@@ -1,0 +1,62 @@
+namespace bench.words;
+
+// `words FILE`: the 20 most common runs of ASCII letters, lowercased.
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: words FILE")
+        return 2
+    }
+    let text = std.sys.Fs.read(args[0])?
+
+    // A Map keeps insertion order, so a word's index in it is its index in `counts`.
+    let seen = Map.new<Vec<u8>, bool>()
+    let counts: Vec<u64> = []
+    let word: Vec<u8> = []
+    for c in text {
+        if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') {
+            word.push(c | 32)
+        } else if !word.is_empty() {
+            add(mut seen, mut counts, word)
+            word.clear()
+        }
+    }
+    if !word.is_empty() {
+        add(mut seen, mut counts, word)
+    }
+
+    let order: Vec<u64> = Vec.with_capacity(counts.len())
+    for i in 0..counts.len() {
+        order.push(i)
+    }
+    let names: [Vec<u8>] = seen.keys_view()
+    order.sort_by { (a: u64, b: u64) -> std.Ordering =>
+        if counts[a] != counts[b] {
+            counts[b].cmp(counts[a])
+        } else {
+            std.bytes.cmp(names[a], names[b])
+        }
+    }
+
+    let out = std.bytes.Bytes.new()
+    for i in 0..std.num.min(order.len(), 20) {
+        out.push_bytes(names[order[i]])
+        out.push_byte(' ')
+        out.push_u64(counts[order[i]])
+        out.push_byte('\n')
+    }
+    std.sys.Stdio.write_out(out.view_of())?
+    0
+}
+
+fn add(mut seen: Map<Vec<u8>, bool>, mut counts: Vec<u64>, word: Vec<u8>) {
+    try {
+        let i = seen.index_of_slice(word.view_of())?
+        counts[i] += 1
+    } catch {
+        std.NotFound { .. } => {
+            seen.insert(word.clone(), true)
+            counts.push(1)
+        }
+    }
+}

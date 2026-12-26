@@ -1,0 +1,8 @@
+public fn total(@Array<Int> -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @Nat = array_len(@Array<Int>.0);
+  "x"
+}

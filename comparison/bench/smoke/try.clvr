@@ -1,0 +1,23 @@
+// `?` passes an error up; an out-of-range index traps.
+enum Bad { Zero }
+
+fun nonZero(n: U64): Result<U64, Bad> {
+  if (n == 0u64) { return Err(Bad.Zero) }
+  Ok(n)
+}
+
+fun twice(n: U64): Result<U64, Bad> {
+  val v = nonZero(n)?
+  Ok(v * 2u64)
+}
+
+export fun shown(n: U64): U64 = when (twice(n)) {
+  is Ok -> 1u64
+  is Err -> 0u64
+}
+
+export fun past(i: U64): U64 {
+  var b = Buf<U64>()
+  b.push(7u64)
+  b[i]
+}

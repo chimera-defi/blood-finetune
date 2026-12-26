@@ -1,0 +1,6 @@
+enum Bad { Big(val n: U64) }
+fun checked(n: U64): Result<U64, Bad> = if (n > 100u64) Err(Bad.Big(n)) else Ok(n)
+export fun f(): U64 {
+  checked(200u64)
+  1u64
+}

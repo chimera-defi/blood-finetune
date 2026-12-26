@@ -1,0 +1,6 @@
+enum Shape { Dot, Circle(val r: U32), Rect(val w: U32, val h: U32) }
+
+fun area(s: &Shape): U64 = when (s) {
+  Shape.Dot -> 0u64
+  is Shape.Circle -> s.r.toU64()
+}

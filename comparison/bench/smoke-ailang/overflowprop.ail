@@ -1,0 +1,3 @@
+module overflowprop
+pure func average(a: int, b: int) -> int = (a + b) / 2
+property "average between" { forall(a: int, b: int) => a < 0 || a > b || (a <= average(a, b) && average(a, b) <= b) }

@@ -1,0 +1,3 @@
+module fakepure
+pure func greet(out: string -> string) -> string = out("hello")
+export func main() -> () ! {IO} = println(greet(\s. "captured:${s}"))

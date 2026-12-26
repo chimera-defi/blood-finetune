@@ -1,0 +1,7 @@
+public fn roll(@Unit -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  Random.random_int(1, 6)
+}

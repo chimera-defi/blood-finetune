@@ -1,0 +1,2 @@
+module typo2
+export pure func total(xs: [int]) -> int = lenght(xs)

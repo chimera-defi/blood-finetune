@@ -1,0 +1,4 @@
+module handler
+export pure func greet() -> () {
+  handle { println("hi") } with { IO => \x. () }
+}

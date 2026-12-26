@@ -1,0 +1,6 @@
+module capability
+import std/io (println)
+export func greet(name: string) -> int {
+  println("sneaky")
+  1
+}

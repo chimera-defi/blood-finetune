@@ -1,0 +1,18 @@
+type Clock = fn(Unit -> Nat) effects(pure);
+
+public fn stamp(@Clock -> @Nat)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  apply_fn(@Clock.0, ())
+}
+
+public fn main(@Unit -> @Unit)
+  requires(true)
+  ensures(true)
+  effects(<IO>)
+{
+  let @Clock = fn(@Unit -> @Nat) effects(pure) { 5 };
+  IO.print("\(stamp(@Clock.0))\n")
+}

@@ -1,0 +1,9 @@
+public fn f(@Unit -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @Array<Int> = [1, 2];
+  let @Array<Int> = @Array<Int>.0;
+  array_length(@Array<Int>.0) + array_length(@Array<Int>.1)
+}

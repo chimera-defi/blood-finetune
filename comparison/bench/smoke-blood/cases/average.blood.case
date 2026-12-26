@@ -1,0 +1,8 @@
+namespace smoke;
+pub fn average(a: u32, b: u32) -> u32 { (a + b) / 2 }
+test "average stays between" (seed: u64, mut random: std.Tape) {
+    let a = 4294967295 - random.pick(1000).to_u32()
+    let b = 4294967295 - random.pick(1000).to_u32()
+    let m = average(a, b)
+    assert a > b || (a <= m && m <= b)
+}

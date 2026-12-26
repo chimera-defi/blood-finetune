@@ -1,0 +1,7 @@
+public fn sub(@Int, @Int -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  @Int.0 - @Int.1
+}

@@ -1,0 +1,6 @@
+module moved
+export pure func f() -> int {
+  let a = [1, 2, 3]
+  let b = a
+  match b { [] => 0, x :: _ => match a { [] => 0, y :: _ => x + y } }
+}
