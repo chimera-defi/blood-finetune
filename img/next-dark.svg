@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="What comes next" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<path d="M120 74 C120 129 190 119 190 174 C190 229 120 219 120 274 C120 329 190 319 190 374 C190 429 120 419 120 474" fill="none" stroke="#2a313a" stroke-width="30" stroke-linecap="round"/>
+<path d="M120 74 C120 129 190 119 190 174 C190 229 120 219 120 274 C120 329 190 319 190 374 C190 429 120 419 120 474" fill="none" stroke="#a4adb8" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
+<g transform="translate(120 70) scale(0.56)"><path d="M0 -105 C16 -62 74 -28 74 28 A74 74 0 0 1 -74 28 C-74 -28 -16 -62 0 -105Z" fill="#ff4d55"/><path d="M74 28 A74 74 0 0 1 -58 74 C-6 92 50 66 52 -12 C66 2 74 14 74 28Z" fill="#d92b37"/><ellipse cx="-40" cy="-6" rx="9" ry="17" fill="#fff" opacity=".45" transform="rotate(28 -40 -6)"/><circle cx="-22" cy="26" r="17" fill="#fff"/><circle cx="26" cy="26" r="17" fill="#fff"/><circle cx="-18" cy="28" r="8.5" fill="#22060a"/><circle cx="30" cy="28" r="8.5" fill="#22060a"/><path d="M-12 56 Q3 70 18 56" fill="none" stroke="#22060a" stroke-width="5" stroke-linecap="round"/></g>
+<text x="250" y="74" font-size="31" font-weight="700" fill="#ff5a5f" text-anchor="start">Single functions</text>
+<text x="250" y="105" font-size="25" font-weight="400" fill="#a4adb8" text-anchor="start">here today</text>
+<circle cx="190" cy="174" r="19" fill="#161b22" stroke="#ff5a5f" stroke-width="5"/>
+<text x="250" y="184" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Fix compiler errors</text>
+<circle cx="120" cy="274" r="19" fill="#161b22" stroke="#ff5a5f" stroke-width="5"/>
+<text x="250" y="284" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Use Blood packages</text>
+<circle cx="190" cy="374" r="19" fill="#161b22" stroke="#ff5a5f" stroke-width="5"/>
+<text x="250" y="374" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Whole programs</text>
+<text x="250" y="405" font-size="25" font-weight="400" fill="#a4adb8" text-anchor="start">with reinforcement learning</text>
+<circle cx="120" cy="474" r="19" fill="#161b22" stroke="#ff5a5f" stroke-width="5"/>
+<text x="250" y="484" font-size="31" font-weight="700" fill="#f0f6fc" text-anchor="start">Fast code, fewer tokens</text>
+</svg>
