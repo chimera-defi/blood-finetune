@@ -4,12 +4,22 @@ usage: sft.py glm|inkling RUN_NAME [--repo N] [--epochs E] [--lr X] [--rank R] [
 --init continues from the "state" path in an earlier out/RUN/result.json, so rounds can be chained; that
 checkpoint is scored first, as "start". --tasks keeps only the first N checked-task pairs.
 Writes out/RUN_NAME/{config.json,metrics.jsonl,base_direct.jsonl,epochN.jsonl,base_think.jsonl,result.json}"""
-import argparse, concurrent.futures as cf, json, random, signal, sys, tempfile, threading, time
+import argparse, concurrent.futures as cf, json, random, re, signal, sys, tempfile, threading, time
 from common import DATA, HERE, ask, grams, rows, table, tasks
 from judge import Judge, extract
 
 REPO_ASK = "Write the body of this Blood function from the `{ns}` package. Reply with one fenced ```blood code block holding the complete function.\n\n```blood\n{head}\n```"
 FIX_ASK = "{task}\n\nThis attempt fails:\n```blood\n{code}\n```\nThe compiler or tests said:\n{diag}\n\nReply with the whole corrected module."
+PROGRAM_ASK = """<contract>
+{contract}
+</contract>
+
+<visible_cases>
+{cases}
+</visible_cases>
+
+Write the tool in Blood (compiler 0.0.22) as the single file src/{name}.blood in namespace {name}, with a main function; package.blood is already there and names it as the entry. {packages}
+Hidden cases check the rest of the contract. Reply with one fenced ```blood code block holding the whole file."""
 fence = lambda c: f"```blood\n{c.strip()}\n```"
 
 
@@ -34,6 +44,48 @@ def training_pairs(n_repo, n_tasks=None, skip_repo=0, guide=False):
         if len(g & seen) > 0.2 * max(1, len(g)) or r["sig"].split("fn ")[-1].split("(")[0].split("<")[0].split(".")[-1].strip() in names:
             continue  # a test task's name or text
         out.append((REPO_ASK.format(ns=r["ns"], head=r["doc"] + r["sig"]), fence(r["sig"] + "\n" + r["body"]), "repo"))
+    return out + program_pairs(guide)
+
+
+def program_tasks():
+    """(file, task) for every program task that is unlike the benchmark tools."""
+    from toolbench import TOOLS
+    tools = [p for p in TOOLS.iterdir() if (p / "CONTRACT.md").exists()]
+    names, seen = {p.name for p in tools}, set().union(*(grams((p / "CONTRACT.md").read_text()) for p in tools))
+    for f in sorted((DATA / "programs").glob("[0-9]*.jsonl")):
+        for t in rows(f):
+            g = grams(t["prompt"])
+            if program_name(t) not in names and len(g & seen) <= 0.2 * max(1, len(g)):
+                yield f, t
+
+
+def program_name(t):
+    return re.sub(r"\W", "_", t["id"].partition("-")[2])
+
+
+def program_ask(t, guide=False):
+    """The question for a program task, worded the way toolbench.py asks for a tool."""
+    cases = "\n".join(json.dumps({k: v for k, v in c.items() if k != "visible"}, ensure_ascii=False) for c in t["cases"] if c["visible"])
+    return ((f"Guide to Blood:\n<guide>\n{(DATA / 'GUIDE.md').read_text()}\n</guide>\n\n" if guide else "")
+            + PROGRAM_ASK.format(name=program_name(t), contract=t["prompt"], cases=cases,
+                packages=f"It declares these packages of Blood's own, so use them: {', '.join(t['deps'])}." if t.get("deps") else "No packages beyond the standard library."))
+
+
+def program_pairs(guide=False):
+    """The solved file from the task alone, and from the last failed try."""
+    out, logs = [], {}
+    for f, t in program_tasks():
+        tries = logs.setdefault(f, rows(f.parent / "tries" / f.name))
+        mine = [r for r in tries if r["id"] == t["id"]]
+        if not (mine and mine[-1]["solved"]):
+            continue
+        q, good = program_ask(t, guide), fence(mine[-1]["code"])
+        out.append((q, good, "program"))
+        for bad in [r for r in mine if not r["solved"] and r["code"].strip() != mine[-1]["code"].strip()][-1:]:
+            if bad["built"] and "FAIL" not in bad["say"]:
+                continue  # only hidden cases failed, so the message says nothing to act on
+            out.append(([{"role": "user", "content": q}, {"role": "assistant", "content": fence(bad["code"])},
+                         {"role": "user", "content": bad["say"] + "\n\nReply with the whole corrected file in one ```blood code block."}], good, "repair"))
     return out
 
 
@@ -79,9 +131,16 @@ def score_lcb(run, name, sampler, outdir, n, lang="blood", guide=False):
     def one(q):
         with lock:
             prompt = rend.build_generation_prompt([{"role": "user", "content": lcb.prompt(q, lang, guide)}])
-        toks = list(sampler.sample(prompt=prompt, num_samples=1, sampling_params=params).result().sequences[0].tokens)
+        try:
+            toks = list(sampler.sample(prompt=prompt, num_samples=1, sampling_params=params).result().sequences[0].tokens)
+        except Exception as e:  # one refused request is a miss, not the end of the run; anything else (429, 403) still stops it
+            r = getattr(e, "response", None)
+            if getattr(r, "status_code", 0) != 400:
+                raise
+            print("refused", q["id"], len(prompt.to_ints()), "prompt tokens", str(e)[:200], flush=True)
+            toks = []
         with lock:
-            msg, _ = rend.parse_response(toks)
+            msg, _ = rend.parse_response(toks) if toks else ({"content": ""}, None)
         code = extract(msg["content"])
         return {"id": q["id"], **lcb.judge(code, q, lang), "code": code, "out_tokens": len(toks)}
 
@@ -140,7 +199,7 @@ def main():
     run = Run(a.model, a.rank)
     pairs, datums, count, trained = training_pairs(a.repo, a.tasks, a.skip_repo, a.guide), [], {}, 0
     for u, s, src in pairs:
-        mi, w = run.renderer.build_supervised_example([{"role": "user", "content": u}, {"role": "assistant", "content": s}], train_on_what=TrainOnWhat.LAST_ASSISTANT_TURN)
+        mi, w = run.renderer.build_supervised_example([*(u if isinstance(u, list) else [{"role": "user", "content": u}]), {"role": "assistant", "content": s}], train_on_what=TrainOnWhat.LAST_ASSISTANT_TURN)
         toks, w = [int(x) for x in mi.to_ints()], [float(x) for x in w.tolist()]
         if len(toks) > a.max_len or not any(w[1:]):
             continue

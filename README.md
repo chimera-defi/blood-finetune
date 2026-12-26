@@ -2,6 +2,8 @@
 
 **A small open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 97 of 129 test tasks solved, one try each.**
 
+We took [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), an open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), and fine-tuned it on Blood code. Reinforcement learning on whole programs is next.
+
 [Scores](#scores) · [Tokens](#tokens) · [One real task](#one-real-task) · [Where it wins](#where-it-wins-and-where-it-doesnt) · [How](#how-it-was-made) · [Next](#whats-next) · [Try it](#try-it-and-tell-us-what-you-need) · [Details](#details)
 
 <picture>
@@ -11,15 +13,15 @@
 
 <a href="img/bloodling.mp4"><img src="img/bloodling-loop.gif" alt="Looping clip: blood floods the screen as Bloodling goes from 9 to 97 of 129 tasks. Click for the full 40 second film, with narration and cartoon gore." width="100%"></a>
 
-Bloodling is the open model Inkling 2 Small after extra training. Preview, 26 December 2026.
+Preview, 26 December 2026. It writes single functions; [whole programs](#whats-next) still kill it.
 
 ## Scores
 
-With a 47,000-character [language guide](GUIDE.md) in every prompt, the untrained model solves 85. Bloodling needs no guide.
+With a 47,000-character [language guide](GUIDE.md) in every prompt, the untrained model solves 85. Bloodling solves 97 without it and 107 with it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/scores-dark.svg">
-  <img src="img/scores-light.svg" alt="Bar chart of tasks solved out of 129, one try each. Bloodling, no guide: 97. GLM 5.3 Flash, trained, no guide: 91. Inkling 2 Small, untrained, with the guide: 85. DeepSeek V4.1 Flash, untrained, with the guide: 75. GLM 5.3 Flash, untrained, with the guide: 28. Inkling 2 Small, untrained, no guide: 9." width="100%">
+  <img src="img/scores-light.svg" alt="Bar chart of tasks solved out of 129, one try each. Bloodling with the guide: 107. Bloodling, no guide: 97. GLM 5.3 Flash, trained, no guide: 91. Inkling 2 Small, untrained, with the guide: 85. DeepSeek V4.1 Flash, untrained, with the guide: 75. GLM 5.3 Flash, untrained, with the guide: 28. Inkling 2 Small, untrained, no guide: 9." width="100%">
 </picture>
 
 Each dot is one task. It counts only if the answer compiles and passes every hidden test.
@@ -37,6 +39,8 @@ With no guide to read, each answer takes 97% fewer tokens, prompt and reply toge
   <source media="(prefers-color-scheme: dark)" srcset="img/tokens-dark.svg">
   <img src="img/tokens-light.svg" alt="Tokens per answer, prompt plus reply, drawn to scale. Untrained with the guide: 21,013. Bloodling: 588." width="100%">
 </picture>
+
+With the guide it solves more, but reads it for every answer. Replies average 301 tokens, plus the guide.
 
 ## One real task
 
@@ -78,7 +82,8 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
 </picture>
 
 - Against the guide, Bloodling won 22 tasks and lost 10. That is borderline (sign test, p = 0.05).
-- These are single functions, not whole programs.
+- With the guide in both prompts, Bloodling won 29 tasks and lost 7 against the untrained model.
+- These are single functions. **Bloodling cannot write whole programs yet:** ask for one and it bleeds out on the compiler floor. We are [working on it now](#whats-next).
 - DeepSeek V4.1 Flash wrote the tasks and the training answers. Outside tasks may be harder.
 - We have not tested the largest commercial models.
 
@@ -93,11 +98,13 @@ It learned from 302 small tasks with checked answers, 96 fix-the-error examples 
 
 ## What's next
 
-Next we want it to write whole programs, not just single functions.
+**Bloodling cannot write whole programs yet.** Hand it a single function and it goes for the throat. Hand it a whole program and, so far, it is the one that gets gutted.
+
+We are working on it now: round 3 is training on solved whole programs and repairs. Reinforcement learning on whole programs has not been run yet, so we expect it to improve. That is a hope, not a result.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
-  <img src="img/next-light.svg" alt="The road ahead: whole programs, repair after compiler errors, existing Blood packages, fast code, fewer tokens, and reinforcement learning on whole programs." width="100%">
+  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs and repairs are training now, then reinforcement learning on whole programs (not run yet), existing Blood packages, fast code and fewer tokens." width="100%">
 </picture>
 
 ## Try it, and tell us what you need
@@ -115,9 +122,11 @@ The weights are not released yet. You can read [every score and answer](SCORES.m
 
 | Model | Guide in prompt | Solved, one try |
 |---|---|---|
-| **Bloodling (Inkling 2 Small, trained)** | no | **97 of 129 (75%)** |
+| **Bloodling (Inkling 2 Small, trained)** | yes | **107 of 129 (83%)** |
+| **Bloodling** | no | **97 of 129 (75%)** |
 | GLM 5.3 Flash, trained | no | 91 (71%) |
 | Inkling 2 Small, untrained | yes | 85 (66%) |
+| Inkling 2 Small, untrained, answers at once | yes | 37 (29%) |
 | DeepSeek V4.1 Flash, untrained | yes | 75 (58%) |
 | GLM 5.3, untrained | yes | 42 (33%) |
 | GLM 5.3 Flash, untrained | yes | 28 (22%) |
@@ -162,8 +171,10 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 <details>
 <summary><b>The next round</b></summary>
 
-- **Whole small tools are not solved yet.** In a first test, trained GLM 5.3 Flash had no working build after about 30 tries on each of two attempts. Our test also left out library details the tool needed, so we have fixed it and are running it again.
-- **Round 3** is on Inkling only: whole programs, repair after compiler errors, existing Blood packages and more checked tasks. Then reinforcement learning on whole programs.
+- **Whole programs are not solved yet.** Four small command-line tools, three attempts each, up to 10 tries an attempt: Bloodling solved 0 of 12, with or without the guide.
+- **100 public problems** that read input and print an answer: 0 solved without the guide, 4 with it ([answers](SCORES.md#whole-programs-public-problems)).
+- **Round 3** is training now, with 150 solved whole programs and 50 repairs added. It is on Inkling only.
+- **Reinforcement learning on whole programs** comes after. So far only a two-step trial of the machinery has run.
 - **Four goals:** right on the first try, fast programs, existing packages instead of rewritten code, and few tokens per working result. [EVAL.md](EVAL.md) says how we score them.
 
 </details>

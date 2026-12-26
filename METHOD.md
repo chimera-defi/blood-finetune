@@ -5,9 +5,11 @@
 3. **Overlap.** A training task is dropped if it shares a name, or more than 20% of its 8-word runs, with any test task. The same check on public functions was added after rounds 1 and 2 had started. Run on the 600 functions they used, it finds one: `lower_bound`, which shares only its name with a test task.
 4. **Supervised training.** Tasks with passing answers, broken-to-fixed pairs, and documented functions from public code.
 5. **Reinforcement learning.** Starts from the best supervised checkpoint. Reward is 1 when every test passes, otherwise 0.
-6. **Scoring.** Before training, after each pass, and after reinforcement learning. Untrained models are scored with and without the language guide; trained models so far without it.
+6. **Scoring.** Before training, after each pass, and after reinforcement learning. Models are scored with and without the language guide; of the trained ones, only Bloodling after round 2 has been scored with it.
 
-Steps 1 to 4 are done for two rounds. Step 5 has not run yet.
+Steps 1 to 4 are done for two rounds, and round 3 is training now with 150 solved whole programs and 50 repairs added. Step 5 has only had a two-step trial and has not been scored.
+
+The base model of Bloodling is [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) from Thinking Machines (Apache 2.0). We fine-tuned it with LoRA adapters; we did not pre-train it.
 
 ## Runs so far
 | Round | Checked tasks | Failed-answer fixes | Public functions | Learning rate | Passes |
