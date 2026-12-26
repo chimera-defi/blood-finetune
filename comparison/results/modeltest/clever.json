@@ -1,0 +1,162 @@
+[
+ {
+  "name": "top_k_with_ties",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "top_k_frequent_values",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:10:16: not implemented yet: map and set keys of type U128 (integers up to 64 bits, Bool, Bytes, String, and records and enums with an `Ord` impl, for now)"
+ },
+ {
+  "name": "parse_duration",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:2:11: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)"
+ },
+ {
+  "name": "count_word_occurrences",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:6:11: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)\nm.clvr:7:11: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)"
+ },
+ {
+  "name": "frequency_report_lines",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:2:7: expected a variable name after `val`, got `data`\nm.clvr:5:24: expected an expression, got `data`"
+ },
+ {
+  "name": "weighted_shortest_path_distance",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "lower_bound",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "search_rotated",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "edit_distance",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:2:13: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)"
+ },
+ {
+  "name": "best_move",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "count_operators",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:2:15: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)"
+ },
+ {
+  "name": "roman_to_int",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:5:19: cannot move `s` out of a borrowed parameter; write `s.share()` for a second reference"
+ },
+ {
+  "name": "remove_min_parentheses",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:2:13: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)"
+ },
+ {
+  "name": "highest_set_bit_index",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "knapsack_01_max_value_exact",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "spiral_order",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "rotate_square_k",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "first_overdraft_index",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "longest_common_subsequence_length",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:18:16: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)\nm.clvr:19:16: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)"
+ },
+ {
+  "name": "run_length_decode_text",
+  "compiled": false,
+  "passed": false,
+  "n_pass": 0,
+  "n_cases": 8,
+  "diag": "m.clvr:2:13: unknown method `bytes` on String (a String has `len`, `utf8`, `share()`, `compareTo(o)`, `==` and `<`, and the extension functions in scope)"
+ }
+]

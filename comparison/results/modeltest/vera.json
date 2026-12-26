@@ -1,0 +1,162 @@
+[
+ {
+  "name": "top_k_with_ties",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "top_k_frequent_values",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "parse_duration",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "count_word_occurrences",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "frequency_report_lines",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "weighted_shortest_path_distance",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "lower_bound",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "search_rotated",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "edit_distance",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "best_move",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "count_operators",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "roman_to_int",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "remove_min_parentheses",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "highest_set_bit_index",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 6,
+  "n_cases": 6,
+  "diag": "(2 cases above 2^63-1 left out)"
+ },
+ {
+  "name": "knapsack_01_max_value_exact",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "spiral_order",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "rotate_square_k",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "first_overdraft_index",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "longest_common_subsequence_length",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ },
+ {
+  "name": "run_length_decode_text",
+  "compiled": true,
+  "passed": true,
+  "n_pass": 8,
+  "n_cases": 8,
+  "diag": ""
+ }
+]
