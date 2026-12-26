@@ -7,7 +7,7 @@ Runs with no network and a read-only host outside the work folder. Work folders 
 import contextlib, os, pathlib, queue, re, shutil, subprocess, sys
 
 HOME = pathlib.Path.home()
-BLOOD = HOME / ".blood" / "bin" / "blood"
+BLOOD = pathlib.Path(os.environ.get("BLOOD_BIN") or HOME / ".blood" / "bin" / "blood")
 NS = "sol"
 TIMEOUT = 40
 MEMORY = 8 << 30  # address space per compiler process
@@ -41,7 +41,7 @@ class Judge:
 
     def run(self, d, *args):
         cmd = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
-               "--tmpfs", str(HOME / "secrets"), "--bind", str(d), str(d), "--unshare-net", "--unshare-pid",
+               *(["--tmpfs", str(HOME / "secrets")] if (HOME / "secrets").is_dir() else []), "--bind", str(d), str(d), "--unshare-net", "--unshare-pid",
                "--die-with-parent", "--chdir", str(d), "prlimit", f"--as={MEMORY}", "--core=0", str(BLOOD), *args]
         try:
             p = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=TIMEOUT)

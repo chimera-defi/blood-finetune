@@ -2,7 +2,7 @@
 
 1. **Tasks.** Topics are split into train and test before any task is written. Algorithm tasks take expected values from a Python reference, cross-checked by a second model. Blood-specific tasks must compile and pass with their own solution.
 2. **Judge.** Blood 0.0.22 compiles the answer and runs hidden tests in a sandbox with no network. A task counts only if every test passes.
-3. **Overlap.** A training task is dropped if it shares a name, or more than 20% of its 8-word runs, with any test task. Public code gets its own check.
+3. **Overlap.** A training task is dropped if it shares a name, or more than 20% of its 8-word runs, with any test task. The same check on public functions was added after rounds 1 and 2 had started. Run on the 600 functions they used, it finds one: `lower_bound`, which shares only its name with a test task.
 4. **Supervised training.** Tasks with passing answers, broken-to-fixed pairs, and documented functions from public code.
 5. **Reinforcement learning.** Starts from the best supervised checkpoint. Reward is 1 when every test passes, otherwise 0.
 6. **Scoring.** Before training, after each pass, and after reinforcement learning. Untrained models are scored with and without the language guide; trained models so far without it.

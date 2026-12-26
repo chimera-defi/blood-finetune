@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Compile and test saved answers again: python3 code/rescore.py results/FILE.jsonl [N]. Needs Blood 0.0.22 and bubblewrap."""
+"""Compile and test saved answers again: python3 code/rescore.py results/FILE.jsonl [N]. Needs Linux, Blood 0.0.22 (~/.blood/bin/blood, or set BLOOD_BIN) and bubblewrap.
+Run it from a folder you can write to."""
 import json, pathlib, sys, tempfile
 from judge import Judge
 
@@ -10,8 +11,9 @@ with tempfile.TemporaryDirectory(dir=".") as d:
     j = Judge(pathlib.Path(d).resolve(), 1)
     for a in answers:
         r = j.judge(a["code"], tests[a["id"]])
-        same += r["passed"] == a["passed"]
+        ok = (r["compiled"], r["passed"]) == (a["compiled"], a["passed"])
+        same += ok
         passed += r["passed"]
-        if r["passed"] != a["passed"]:
+        if not ok:
             print("differs:", a["id"], r["diag"][:200])
-print(f"passed {passed}/{len(answers)}, same verdict as saved {same}/{len(answers)}")
+print(f"passed {passed}/{len(answers)}, same compiled and passed as saved {same}/{len(answers)}")
