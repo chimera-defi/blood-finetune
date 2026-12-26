@@ -1,0 +1,51 @@
+"""Shared task loading, prompt text and scoring, so every model sees the same words and the same judge."""
+import json, pathlib, re
+
+HERE = pathlib.Path(__file__).resolve().parent
+DATA = HERE / "data"
+ASK = """Write this in Blood, the systems programming language (compiler 0.0.22).
+Reply with one fenced ```blood code block holding the complete module: no namespace line, no tests, no main.
+
+{task}"""
+
+
+def rows(path):
+    p = pathlib.Path(path)
+    return [json.loads(l) for l in p.open()] if p.exists() else []
+
+
+def grams(text, n=8):
+    w = re.findall(r"\w+", text.lower())
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def tasks(split):
+    """Tasks of one split. Training drops any task sharing a name, or a fifth of its 8-word runs, with a test task."""
+    all_ = rows(DATA / "tasks.jsonl")
+    for r in all_:
+        r["id"] = f"{r['topic']}|{r['batch']}|{r['name']}"
+    test = {r["id"]: r for r in all_ if r["split"] == "test"}
+    if split == "test":
+        return list(test.values())
+    names, seen = {r["name"] for r in test.values()}, set().union(*(grams(r["prompt"]) for r in test.values()))
+    out = {}
+    for r in all_:
+        g = grams(r["prompt"])
+        if r["split"] == "train" and r["name"] not in names and len(g & seen) <= 0.2 * max(1, len(g)):
+            out[r["id"]] = r
+    return list(out.values())
+
+
+def ask(task, guide=False):
+    q = ASK.format(task=task["prompt"])
+    return (f"Guide to Blood:\n<guide>\n{(DATA / 'GUIDE.md').read_text()}\n</guide>\n\n" if guide else "") + q
+
+
+def table(res):
+    """{kind: (passed, compiled, n)} plus 'all'."""
+    out = {}
+    for r in res:
+        for k in (r["kind"], "all"):
+            p, c, n = out.get(k, (0, 0, 0))
+            out[k] = (p + r["passed"], c + r["compiled"], n + 1)
+    return out
