@@ -216,7 +216,7 @@ def selftest():
             print(pid, name, {k: r[k] for k in ("compiled", "passed", "n_pass", "n_tests", "build_s", "run_s")}, r["diag"][:200])
     py = 'n = int(input())\nprint("L" + "o" * n + "ng")\n'
     for name, code, want in (("python right", py, True), ("python wrong", py.replace("ng", "g"), False),
-                             ("python no home, no net", 'import os\nassert not os.listdir(os.path.expanduser("' + str(HOME) + '/secrets")) ', False)):
+                             ("python home is hidden", 'import os\nn = int(input())\nprint("L" + "o" * n + "ng" if not os.path.exists("' + str(HOME) + '/secrets") else "seen")\n', True)):
         r = judge(code, byid["abc336_a"], "python")
         ok &= r["passed"] == want
         print(name, {k: r[k] for k in ("compiled", "passed", "n_pass", "n_tests", "run_s")}, r["diag"][:150].replace("\n", " | "))

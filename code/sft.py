@@ -5,7 +5,7 @@ usage: sft.py glm|inkling RUN_NAME [--repo N] [--epochs E] [--lr X] [--rank R] [
 checkpoint is scored first, as "start". --tasks keeps only the first N checked-task pairs.
 Writes out/RUN_NAME/{config.json,metrics.jsonl,base_direct.jsonl,epochN.jsonl,base_think.jsonl,result.json}"""
 import argparse, concurrent.futures as cf, json, random, signal, sys, tempfile, threading, time
-from common import DATA, HERE, ask, rows, table, tasks
+from common import DATA, HERE, ask, grams, rows, table, tasks
 from judge import Judge, extract
 
 REPO_ASK = "Write the body of this Blood function from the `{ns}` package. Reply with one fenced ```blood code block holding the complete function.\n\n```blood\n{head}\n```"
@@ -27,7 +27,12 @@ def training_pairs(n_repo, n_tasks=None, skip_repo=0, guide=False):
                 bad = s["tries"][-1]
                 out.append((FIX_ASK.format(task=ask(t, guide), **bad), fence(s["code"]), "fix"))
     out = out[:n_tasks]
+    held = tasks("test")
+    names, seen = {t["name"] for t in held}, set().union(*(grams(f'{t["prompt"]} {t.get("solution") or ""} {t["tests"]}') for t in held))
     for r in rows(DATA / "tmp" / "repo_pairs.jsonl")[skip_repo:skip_repo + n_repo]:
+        g = grams(r["sig"] + r["body"])
+        if len(g & seen) > 0.2 * max(1, len(g)) or r["sig"].split("fn ")[-1].split("(")[0].split("<")[0].split(".")[-1].strip() in names:
+            continue  # a test task's name or text
         out.append((REPO_ASK.format(ns=r["ns"], head=r["doc"] + r["sig"]), fence(r["sig"] + "\n" + r["body"]), "repo"))
     return out
 

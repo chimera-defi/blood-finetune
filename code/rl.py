@@ -146,6 +146,7 @@ def main():
         return s
 
     loop.CursorDataLoader, loop._make_service = Loader, service
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # unwinds, so the free slot is released
     signal.signal(signal.SIGHUP, lambda *_: os.kill(os.getpid(), signal.SIGTERM))
 
     def progress(event, **kw):
