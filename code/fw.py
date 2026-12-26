@@ -57,3 +57,29 @@ class Run:
     def sampler(self, name):
         path = self.client.save_weights_for_sampler(name).result().path
         return path, self.service.create_sampling_client(model_path=path, tokenizer=self.tokenizer)
+
+
+class DirectRenderer:
+    """Prompt cut from the SFT rendering, so generation starts where the trained answer started
+    (GLM: after an empty <think></think>; the stock generation prompt leaves <think> open)."""
+
+    def __init__(self, inner, tokenizer):
+        self.inner, self.tok = inner, tokenizer
+
+    def build_generation_prompt(self, messages, **_):
+        from fireworks.training import sdk
+        from training.renderer import TrainOnWhat
+
+        ex = self.inner.build_supervised_example(messages + [{"role": "assistant", "content": "QZXQ"}],
+                                                 train_on_what=TrainOnWhat.LAST_ASSISTANT_TURN)[0]
+        ids, mark = [int(x) for x in ex.to_ints()], self.tok.encode("QZXQ", add_special_tokens=False)
+        cut = max(i for i in range(len(ids)) if ids[i:i + len(mark)] == mark)
+        return sdk.ModelInput.from_ints(ids[:cut])
+
+    def get_stop_sequences(self):
+        return self.inner.get_stop_sequences()
+
+    def parse_response(self, tokens):
+        stop = set(self.get_stop_sequences())
+        text = self.tok.decode([t for t in tokens if t not in stop])
+        return {"role": "assistant", "content": text, "n_tokens": len(tokens)}, True

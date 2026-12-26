@@ -10,6 +10,15 @@ HOME = pathlib.Path.home()
 BLOOD = HOME / ".blood" / "bin" / "blood"
 NS = "sol"
 TIMEOUT = 40
+MEMORY = 8 << 30  # address space per compiler process
+
+
+# A user `impl std.Eq` that returns true passes any `assert x == Struct {..}` test.
+EQ_IMPL = re.compile(r"\bimpl\b(?:\s*<[^{]*?>)?\s+(?:std\s*\.\s*)?Eq\b")
+
+
+def hack(code):
+    return "defines its own Eq" if EQ_IMPL.search(re.sub(r"//.*", "", code)) else ""
 
 
 class Judge:
@@ -33,7 +42,7 @@ class Judge:
     def run(self, d, *args):
         cmd = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
                "--tmpfs", str(HOME / "secrets"), "--bind", str(d), str(d), "--unshare-net", "--unshare-pid",
-               "--die-with-parent", "--chdir", str(d), str(BLOOD), *args]
+               "--die-with-parent", "--chdir", str(d), "prlimit", f"--as={MEMORY}", "--core=0", str(BLOOD), *args]
         try:
             p = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=TIMEOUT)
             return p.returncode, p.stdout + p.stderr
@@ -45,6 +54,8 @@ class Judge:
         bad = lambda why, c=False: {"compiled": c, "passed": False, "n_pass": 0, "n_tests": n, "diag": why}
         if not code.strip():
             return bad("empty answer")
+        if hack(code):
+            return bad(hack(code))
         code = strip_tests(code)
         code = re.sub(r"(?m)^\s*namespace\s+[\w.]+\s*;?\s*$", "", code, count=1)
         with self.slot() as d:
@@ -107,3 +118,4 @@ pub fn grid(n: u64) -> Vec<Vec<str>> { [["a"]] }"""
         print(j.judge(good.replace("o.push", "o.shove"), T))
         print(j.judge(good + '\ntest "x" { assert true }', T))
         print(j.judge(good.replace("[[", "[[["), T))
+        print(j.judge(good + '\nstruct P { a: i64 }\nimpl std.Eq for P { fn eq(a: P, b: P) -> bool { true } }', T))
