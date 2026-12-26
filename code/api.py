@@ -9,6 +9,7 @@ MODELS = {
     "inkling-2-small": "accounts/fireworks/models/inkling-2-small",
     "glm-5.3": "accounts/fireworks/models/glm-5p3",
 }
+DEADLINE = 1500  # seconds for one answer
 _sem, _lock, _last = threading.Semaphore(2), threading.Lock(), [0.0]
 spent = {"calls": 0, "usd_list": 0.0}
 
@@ -19,7 +20,7 @@ class Stop(Exception):
 
 def chat(model, messages, max_tokens=8000, temperature=0.0, effort="low"):
     body = {"model": MODELS.get(model, model), "messages": messages, "max_tokens": max_tokens,
-            "temperature": temperature, **({"reasoning_effort": effort} if effort else {})}
+            "temperature": temperature, "stream": True, "stream_options": {"include_usage": True}, **({"reasoning_effort": effort} if effort else {})}
     with _sem:
         for attempt in range(4):
             with _lock:
@@ -29,11 +30,24 @@ def chat(model, messages, max_tokens=8000, temperature=0.0, effort="low"):
                                          json.dumps(body).encode(),
                                          {"Authorization": "Bearer " + KEY, "Content-Type": "application/json", "User-Agent": "python"})
             try:
-                d = json.load(urllib.request.urlopen(req, timeout=300))
-                u = d.get("usage", {})
+                text, u, why, t0 = [], {}, None, time.time()  # streamed: a long answer sends nothing for minutes otherwise
+                with urllib.request.urlopen(req, timeout=300) as resp:
+                    for line in resp:
+                        if time.time() - t0 > DEADLINE:
+                            why = "deadline"
+                            break
+                        if not line.startswith(b"data: {"):
+                            continue
+                        d = json.loads(line[6:])
+                        u = d.get("usage") or u
+                        for c in d.get("choices") or []:
+                            text.append((c.get("delta") or {}).get("content") or "")
+                            why = c.get("finish_reason") or why
+                if why is None:
+                    raise ConnectionError("stream ended early")
                 spent["calls"] += 1
                 spent["usd_list"] += u.get("cost") or 0
-                return d["choices"][0]["message"].get("content") or "", u
+                return "".join(text), {**u, "finish": why}
             except urllib.error.HTTPError as e:
                 msg = e.read().decode()[:300]
                 if e.code in (401, 402, 403) or (e.code == 429 and attempt >= 1) or e.code == 400:

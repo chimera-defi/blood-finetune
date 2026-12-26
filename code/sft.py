@@ -126,6 +126,7 @@ def main():
     p.add_argument("--init"), p.add_argument("--tasks", type=int)
     p.add_argument("--guide", action="store_true")  # put the guide in task prompts, in training and scoring
     p.add_argument("--lcb", type=int, default=0)  # with --init: also score N Ag-LiveCodeBench-X problems, in Blood and Python
+    p.add_argument("--tool-n", type=int, default=3), p.add_argument("--tool-turns", type=int, default=10)
     p.add_argument("--tools", default="")  # with --init: toolbench.py on these tools or split ("dev"), with and without the guide
     p.add_argument("--no-tasks", action="store_true")  # with --init: skip the held-out tasks
     p.add_argument("--skip-repo", type=int, default=0)
@@ -176,7 +177,7 @@ def main():
                 names = toolbench.SPLIT.get(a.tools) or a.tools.split(",")
                 for g in (True, False):
                     key = f"start_tools_{'guide' if g else 'noguide'}"
-                    result[key] = toolbench.bench(tool_chat(run, start), out / f"{key}.jsonl", names, 5, guide=g)
+                    result[key] = toolbench.bench(tool_chat(run, start), out / f"{key}.jsonl", names, a.tool_n, a.tool_turns, guide=g)
                     print(key, result[key], flush=True)
                     save()
             for who, model in (("base", base if a.base != "none" else None), ("start", run.sampler("start-lcb")[1])) if a.lcb else ():

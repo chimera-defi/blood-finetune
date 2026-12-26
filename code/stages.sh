@@ -1,8 +1,8 @@
 #!/bin/bash
-# Everything after round 2 for one model, one stage at a time because each free model has one slot:
-# RL live test, tool bench on the round 2 state, RL, scores of the RL state, then round 2 with the guide and the public problems.
-# A failed stage is logged and the ones that do not need it still run.
-# usage: stages.sh glm|inkling ROUND2_PID PYTHON
+# Scores of the round 2 state, one stage at a time because each free model has one slot: the dev tools with and without
+# the guide, then the functions with the guide and the public problems. RL waits for whole-program tasks (PLAN.md).
+# A failed stage is logged and the next one still runs.
+# usage: stages.sh glm|inkling PID_TO_WAIT_FOR PYTHON
 set -uo pipefail
 cd "$(dirname "$0")"
 m=$1 py=$3
@@ -20,11 +20,6 @@ stage() { # NAME SCRIPT ARGS...
   return $rc
 }
 score() { local n=$1; shift; stage "$n" sft.py --epochs 0 --repo 1 --tasks 1 --max-len 20000 "$@"; }
-stage "$m-rltest" rl.py --init "$state" --steps 2 --groups 2 --samples 4 && test -s "out/$m-rltest/result.json"; live=$?
-score "$m-r2-tools" --init "$state" --base none --no-tasks --tools droprec
-if [ $live = 0 ] && stage "$m-rl1" rl.py --init "$state" --steps 20; then
-  rl=$(python3 -c "import json,sys; print(list(json.load(open(sys.argv[1]))['checkpoints'])[-1])" "out/$m-rl1/dataloader.json")
-  score "$m-rl1-score" --init "$rl" --base none --tools droprec --lcb 100
-fi
+score "$m-r2-tools" --init "$state" --base none --no-tasks --tools dev
 score "$m-r2-guide" --init "$state" --base direct --guide --lcb 100
 echo "$(date -u +%FT%TZ) $m stages done"

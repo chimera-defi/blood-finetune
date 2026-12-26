@@ -5,9 +5,11 @@
 | Model | Stage | Guide in prompt | Solved | 95% interval | Compiled | Answers |
 |---|---|---|---|---|---|---|
 | Inkling 2 Small | trained, round 2, pass 1 | no | 100 (78%) | 70-84% | 104 | [inkling-2-small-r2-pass1](results/inkling-2-small-r2-pass1.jsonl) |
+| Inkling 2 Small | trained, round 2, pass 2 | no | 97 (75%) | 67-82% | 104 | [inkling-2-small-r2-pass2](results/inkling-2-small-r2-pass2.jsonl) |
+| GLM 5.3 Flash | trained, round 2, pass 2 | no | 91 (71%) | 62-78% | 105 | [glm-5.3-flash-r2-pass2](results/glm-5.3-flash-r2-pass2.jsonl) |
 | GLM 5.3 Flash | trained, round 2, pass 1 | no | 88 (68%) | 60-76% | 99 | [glm-5.3-flash-r2-pass1](results/glm-5.3-flash-r2-pass1.jsonl) |
 | Inkling 2 Small | untrained, hosted API | yes | 85 (66%) | 57-74% | 87 | [inkling-2-small-guide](results/inkling-2-small-guide.jsonl) |
-| DeepSeek V4.1 Flash | untrained, hosted API | yes | 73 (57%) | 48-65% | 73 | [deepseek-flash-guide](results/deepseek-flash-guide.jsonl) |
+| DeepSeek V4.1 Flash | untrained, hosted API | yes | 75 (58%) | 50-66% | 75 | [deepseek-flash-guide](results/deepseek-flash-guide.jsonl) |
 | GLM 5.3 Flash | trained, round 1, pass 2 | no | 68 (53%) | 44-61% | 78 | [glm-5.3-flash-r1-pass2](results/glm-5.3-flash-r1-pass2.jsonl) |
 | Inkling 2 Small | trained, round 1, pass 2 | no | 68 (53%) | 44-61% | 73 | [inkling-2-small-r1-pass2](results/inkling-2-small-r1-pass2.jsonl) |
 | Inkling 2 Small | trained, round 1, pass 3 | no | 64 (50%) | 41-58% | 70 | [inkling-2-small-r1-pass3](results/inkling-2-small-r1-pass3.jsonl) |
@@ -20,7 +22,7 @@
 | Inkling 2 Small | untrained, same setup as training, thinks first | no | 12 (9%) | 5-16% | 12 | [inkling-2-small-untrained-think](results/inkling-2-small-untrained-think.jsonl) |
 | Inkling 2 Small | untrained, hosted API | no | 10 (8%) | 4-14% | 11 | [inkling-2-small-noguide](results/inkling-2-small-noguide.jsonl) |
 | Inkling 2 Small | untrained, same setup as training, answers at once | no | 9 (7%) | 4-13% | 10 | [inkling-2-small-untrained-direct](results/inkling-2-small-untrained-direct.jsonl) |
-| DeepSeek V4.1 Flash | untrained, hosted API | no | 8 (6%) | 3-12% | 8 | [deepseek-flash-noguide](results/deepseek-flash-noguide.jsonl) |
+| DeepSeek V4.1 Flash | untrained, hosted API | no | 9 (7%) | 4-13% | 9 | [deepseek-flash-noguide](results/deepseek-flash-noguide.jsonl) |
 | GLM 5.3 Flash | untrained, hosted API | no | 7 (5%) | 3-11% | 7 | [glm-5.3-flash-noguide](results/glm-5.3-flash-noguide.jsonl) |
 | GLM 5.3 | untrained, hosted API | no | 6 (5%) | 2-10% | 7 | [glm-5.3-noguide](results/glm-5.3-noguide.jsonl) |
 | GLM 5.3 Flash | untrained, same setup as training, answers at once | no | 4 (3%) | 1-8% | 4 | [glm-5.3-flash-untrained-direct](results/glm-5.3-flash-untrained-direct.jsonl) |

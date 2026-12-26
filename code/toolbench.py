@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Tool bench: can a model build a whole working command line tool in Blood within 30 tries?
-Same contract, visible cases, hidden cases and 30-turn limit as the DeepSeek trial of 2026-12-23 (droprec: Python 5 of 5,
-Blood 2 of 5). The loop differs: that trial let an agent use a shell; here the model answers with the whole file and is
-told what the compiler or the visible cases said. So compare models inside this loop, not against the old numbers.
-usage: toolbench.py HOSTED_MODEL [--tools droprec,..|dev|final] [--n 5] [--turns 30] [--lang blood|python] [--no-guide] [--final-ok]
+"""Tool bench: can a model build a whole working command line tool in Blood, on the first try and within a few more?
+Same contracts and cases as the DeepSeek trial of 2026-12-23 (droprec: Python 5 of 5, Blood 2 of 5). The loop differs: that
+trial let an agent use a shell for 30 turns; here the model answers with the whole file and is told what the compiler or the
+visible cases said, plus the compiler's own signatures for the std names in the errors, which an agent with a shell could
+look up. So compare models inside this loop, not against the old numbers.
+usage: toolbench.py HOSTED_MODEL [--tools droprec,..|dev|final] [--n 3] [--turns 10] [--effort none|low|..] [--lang blood|python] [--no-guide] [--final-ok]
        toolbench.py ref        run every tool's Python reference on its own cases
-Writes data/eval/tools-MODEL-LANG[-noguide].jsonl; attempts already there are skipped."""
-import argparse, concurrent.futures as cf, json, pathlib, re, shutil, subprocess, sys, tempfile, time
+Writes data/eval/tools-MODEL-LANG[-noguide][-EFFORT].jsonl; attempts already there are skipped."""
+import argparse, concurrent.futures as cf, json, pathlib, re, shutil, subprocess, sys, tempfile, threading, time
 from common import DATA, HERE, rows
 from judge import BLOOD, HOME, MEMORY, clip, extract, strip_tests
 
@@ -29,6 +30,30 @@ def boxed(d, argv, timeout):
         return 124, f"timeout after {timeout} s"
 
 
+def lookup(d, diag):
+    """The compiler's signatures for the std names in a build error, and the std types those signatures use."""
+    p = d / "look"
+    (p / "src").mkdir(parents=True, exist_ok=True)
+    (p / "package.blood").write_text('Package {\n    name: "look"\n    entry: "look.main"\n    src: "src"\n}\n')
+    (p / "src" / "look.blood").write_text("namespace look;\nfn main() {\n}\n")
+    said, names, i = [], list(dict.fromkeys(re.findall(r"\bstd(?:\.\w+)+", diag)))[:8], 0
+    while i < len(names) and i < 14:
+        rc, out = boxed(p, [str(BLOOD), "show", names[i]], 30)
+        if rc:  # no such name: list its module instead
+            rc, out = boxed(p, [str(BLOOD), "map", "--sig", "--limit", "15", names[i].rpartition(".")[0] + ".*"], 30)
+            out = f"{names[i]} does not exist. Its module has:\n{out}" if not rc else ""
+        else:
+            sig = boxed(p, [str(BLOOD), "show", "--sig", names[i]], 30)[1].strip()
+            if " struct " not in out and " enum " not in out:
+                out = sig
+            names += [n for n in re.findall(r"\bstd(?:\.\w+)+", sig) if n not in names]
+        if out.strip():
+            said.append(out.strip()[:1500])
+        i += 1
+    shutil.rmtree(p)
+    return "\n\nFrom the standard library:\n" + "\n".join(said)[:5000] if said else ""
+
+
 def check(d, tool, code, lang, cases):
     """(built, passed, total, what to tell the model)."""
     total = len(json.loads((TOOLS / tool / f"{cases}.json").read_text()))
@@ -45,7 +70,7 @@ def check(d, tool, code, lang, cases):
         (d / tool).unlink(missing_ok=True)
         rc, out = boxed(d, [str(BLOOD), "build", "-o", tool], 120)
         if rc or not (d / tool).exists():
-            return False, 0, total, "blood build failed:\n" + clip(out, 4000)
+            return False, 0, total, "blood build failed:\n" + clip(out, 4000) + (lookup(d, clip(out, 4000)) if cases == "visible" else "")
         cmd = [str(d / tool)]
     shutil.copy(TOOLS / "harness.py", d / "harness.py")
     shutil.copy(TOOLS / tool / f"{cases}.json", d / "cases.json")
@@ -67,12 +92,17 @@ def first(tool, lang, guide):
             + f"Reply with one fenced ```{lang} code block holding the whole file.")
 
 
+STOP = threading.Event()  # set when the run is told to end, so attempts stop after the turn they are in
+
+
 def attempt(chat, tool, lang, n, turns, guide, root):
     """chat(messages) -> (text, usage dict). The model sees the task, its last file and the last result, not older ones."""
     t0, ask, last, best, log, use = time.time(), first(tool, lang, guide), None, (-1, ""), [], {}
     with tempfile.TemporaryDirectory(dir=root) as td:
         d = pathlib.Path(td)
         for turn in range(1, turns + 1):
+            if STOP.is_set():
+                raise RuntimeError("stopped")
             msgs = [{"role": "user", "content": ask}]
             if last:
                 msgs += [{"role": "assistant", "content": f"```{lang}\n{last[0].strip()}\n```"},
@@ -82,7 +112,8 @@ def attempt(chat, tool, lang, n, turns, guide, root):
                 use[k] = use.get(k, 0) + (u.get(k) or 0)
             code = extract(text)
             built, ok, total, say = check(d, tool, code, lang, "visible")
-            log.append([built, ok])
+            log.append([built, ok, u.get("completion_tokens"), "" if ok == total else say[:3000]])
+            print(tool, n, "turn", turn, "built" if built else "no build", ok, u.get("finish", ""), u.get("completion_tokens"), flush=True)
             score = ok + 1 if built else 0
             if score > best[0]:
                 best = (score, code)
@@ -90,12 +121,12 @@ def attempt(chat, tool, lang, n, turns, guide, root):
                 break
             last = (code, say)
         built, ok, total, _ = check(d, tool, best[1], lang, "hidden")
-    return {"tool": tool, "n": n, "lang": lang, "guide": guide, "solved": bool(built and ok == total and log[-1][1] == len(json.loads((TOOLS / tool / "visible.json").read_text()))),
-            "built": built, "hidden": [ok, total], "turns": len(log), "log": log, "usage": use, "s": round(time.time() - t0), "code": best[1]}
+    solved = bool(built and ok == total and log[-1][1] == len(json.loads((TOOLS / tool / "visible.json").read_text())))
+    return {"tool": tool, "n": n, "lang": lang, "guide": guide, "solved": solved, "first_try": solved and len(log) == 1, "built": built, "hidden": [ok, total], "turns": len(log), "log": log, "usage": use, "s": round(time.time() - t0), "code": best[1]}
 
 
-def bench(chat, out, tools, n, turns=30, lang="blood", guide=True, workers=2):
-    """Runs every missing attempt, appends to out, returns {tool: [solved, attempts]} plus "all"."""
+def bench(chat, out, tools, n, turns=10, lang="blood", guide=True, workers=2):
+    """Runs every missing attempt, appends to out, returns {tool: [solved on try 1, solved, attempts]} plus "all"."""
     done = {(r["tool"], r["n"]) for r in rows(out)}
     todo = [(t, i) for i in range(1, n + 1) for t in tools if (t, i) not in done]
     with tempfile.TemporaryDirectory(dir=DATA, prefix="tmp_tools") as root, cf.ThreadPoolExecutor(workers) as ex, out.open("a") as f:
@@ -105,21 +136,22 @@ def bench(chat, out, tools, n, turns=30, lang="blood", guide=True, workers=2):
                 f.write(json.dumps(r, ensure_ascii=False) + "\n"), f.flush()
                 print(r["tool"], r["n"], "solved" if r["solved"] else "failed", "hidden", r["hidden"], "turns", r["turns"], r["usage"], flush=True)
         except BaseException:
+            STOP.set()
             ex.shutdown(wait=False, cancel_futures=True)
             raise
     res = {}
     for r in rows(out):
         if r["tool"] in tools:
             for k in (r["tool"], "all"):
-                a, b = res.get(k, (0, 0))
-                res[k] = (a + r["solved"], b + 1)
+                a, b, c = res.get(k, (0, 0, 0))
+                res[k] = (a + r["first_try"], b + r["solved"], c + 1)
     return res
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("model"), p.add_argument("--tools", default="dev"), p.add_argument("--n", type=int, default=5)
-    p.add_argument("--turns", type=int, default=30), p.add_argument("--lang", choices=("blood", "python"), default="blood")
+    p.add_argument("model"), p.add_argument("--tools", default="dev"), p.add_argument("--n", type=int, default=3)
+    p.add_argument("--turns", type=int, default=10), p.add_argument("--effort", default="none"), p.add_argument("--lang", choices=("blood", "python"), default="blood")
     p.add_argument("--no-guide", action="store_true"), p.add_argument("--final-ok", action="store_true")
     a = p.parse_args()
     if a.model == "ref":
@@ -135,8 +167,8 @@ def main():
         sys.exit("these are final tools: they are scored once per release candidate; add --final-ok if this is one")
     import api
     guide = a.lang == "blood" and not a.no_guide
-    out = DATA / "eval" / f"tools-{a.model}-{a.lang}{'' if guide or a.lang == 'python' else '-noguide'}.jsonl"
-    print(bench(lambda m: api.chat(a.model, m, max_tokens=32000, temperature=0.7, effort=None), out, tools, a.n, a.turns, a.lang, guide), api.spent)
+    out = DATA / "eval" / f"tools-{a.model}-{a.lang}{'' if guide or a.lang == 'python' else '-noguide'}{'' if a.effort == 'none' else '-' + a.effort}.jsonl"
+    print(bench(lambda m: api.chat(a.model, m, max_tokens=64000, temperature=0.7, effort=a.effort), out, tools, a.n, a.turns, a.lang, guide), api.spent)
 
 
 if __name__ == "__main__":

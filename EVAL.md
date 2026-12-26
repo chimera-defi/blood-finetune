@@ -1,9 +1,22 @@
-# What we climb towards
+# What we climb towards: Bloodling
 
-**Headline number: working tools per 100 attempts.** A model gets a contract and visible cases for a small command line tool, and up to 30 tries with compiler and test output in between. An attempt counts only if every hidden case passes.
+Operator, 2026-12-26: the model is called **Bloodling**. It should write good, fast Blood on the first try, know the Blood ecosystem and use existing packages instead of rewriting them, and reach a working result in few tokens. All four are scored and climbed. Reinforcement learning runs on Inkling 2 Small only.
+
+| Goal | Score | Items | Counts only when |
+|---|---|---|---|
+| Right first time | solved on the first try | 129 functions; first try on each tool | every hidden test passes |
+| Fast | share of solved answers within 2x the reference's instruction count, and the median ratio | speed set, to build: 20 dev, 20 final, large inputs | the answer is correct |
+| Uses the ecosystem | solved with the right package or standard library module declared and called | package set, to build: 20 dev, 20 final. Packages fetched before the run, no network during it | every hidden case passes |
+| Few tokens | all tokens, input and output over every try, per working result; failed attempts count in the total | tools and package set | the result works |
+
+How they combine: correctness comes first. A round is kept only if correctness does not fall, and then speed, package use and tokens decide. Speed, package and token numbers are never averaged into the correctness score, so a fast wrong answer earns nothing.
+
+The speed and package sets are not built yet, so there are no scores for them.
+
+**Headline number: tools that work on the first try, per 100 attempts.** A model gets a contract and visible cases for a small command line tool. An attempt counts only if every hidden case passes. Second number: tokens per working tool, with up to 10 tries. After a failed build the model also sees the compiler's own signatures for the standard library names in the errors, the way an agent with a shell would look them up.
 
 ## Where it starts
-The trial of 2026-12-23 (one tool, `droprec`, 5 attempts per language, Blood 0.0.19, DeepSeek V4.1 Flash in an agent with a shell). Regraded 2026-12-26 with the same result:
+The trial of 2026-12-23 (one tool, `droprec`, 5 attempts per language, Blood 0.0.19, DeepSeek V4.1 Flash in an agent with a shell). Regraded 2026-12-26 with the same result. Fixed 2026-12-26 after review: the loop gave no library signatures, so `droprec` needed a subprocess call the guide never mentions; runs from before that are not scores.
 
 | Attempt | Blood visible, hidden | Python |
 |---|---|---|
@@ -19,7 +32,7 @@ DeepSeek used 29 to 37 turns in Blood and 4 or 5 in Python. `toolbench.py` repea
 ## The four scores
 | Score | Items | Used for |
 |---|---|---|
-| Tools, dev | 4 tools, 5 attempts each | choosing what to do next |
+| Tools, dev | 4 tools, 3 attempts each | choosing what to do next |
 | Tools, final | 8 tools, 5 attempts each | once per release candidate, never for choosing |
 | Functions | 129 held-out tasks, one try | quick signal after each pass. Seen many times now, so it counts as a dev score |
 | Public problems | Ag-LiveCodeBench-X: first 100 dev, the other 399 final | comparison with other rare languages |
@@ -27,8 +40,8 @@ DeepSeek used 29 to 37 turns in Blood and 4 or 5 in Python. `toolbench.py` repea
 Also recorded: Python on the first 100 public problems, before and after, to show what was forgotten; tokens and list price per solved item.
 
 ## Rules of the climb
-- Both models get the same rounds. A round is kept if tools-dev rises, or ties while functions or public problems rise.
-- A change below the noise is a tie: paired comparison on the same items, sign test, n shown. With 20 attempts only large gains show, so the 129 functions and 100 problems decide close calls.
+- Since 2026-12-26 only Inkling gets further rounds; GLM stays as a finished comparison. A round is kept if tools-dev rises, or ties while functions or public problems rise.
+- A change below the noise is a tie: paired comparison on the same items, sign test, n shown. With 12 attempts only large gains show, so the 129 functions and 100 problems decide close calls.
 - Tool contracts, cases and references never enter training. Overlap is checked before every round.
 - Stop after two rounds without a gain, or when the free period ends (January 7).
 - Targets: beat DeepSeek V4.1 Flash with the guide on tools-dev, then on tools-final; get within reach of its Python score.

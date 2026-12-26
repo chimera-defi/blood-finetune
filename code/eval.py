@@ -6,6 +6,8 @@ from api import Stop, chat, spent
 from common import DATA, ask, rows, table, tasks
 from judge import Judge, extract
 
+LIMIT = 64000  # tokens for one answer, thinking included
+
 
 def main():
     model, guide = sys.argv[1], "--guide" in sys.argv
@@ -16,7 +18,7 @@ def main():
     todo = [t for t in tasks("test")[:n] if t["id"] not in done]
 
     def one(t, j):
-        text, u = chat(model, [{"role": "user", "content": ask(t, guide)}], 12000, 0.0)
+        text, u = chat(model, [{"role": "user", "content": ask(t, guide)}], LIMIT, 0.0)
         code = extract(text)
         return {"id": t["id"], "kind": t["kind"], **j.judge(code, t["tests"]), "code": code, "out_tokens": u.get("completion_tokens")}
 

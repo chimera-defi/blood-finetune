@@ -1,0 +1,44 @@
+namespace sol;
+@derive(Eq)
+pub enum Order {
+    Empty,
+    Brewing { cups: u64 },
+    Ready { cups: u64, label: str },
+    Failed { code: u64 },
+}
+
+pub fn Order.describe(o: Order) -> str {
+    match o {
+        .Empty => "idle",
+        .Brewing { cups } => "brewing $cups",
+        .Ready { cups, label } => "ready $cups $label",
+        .Failed { code } => "failed $code",
+    }
+}
+
+pub fn Order.cups(o: Order) -> u64 {
+    match o {
+        .Empty => 0,
+        .Brewing { cups } => cups,
+        .Ready { cups, .. } => cups,
+        .Failed { .. } => 0,
+    }
+}
+
+pub fn Order.advance(o: Order) -> Order {
+    match o {
+        .Empty => .Empty,
+        .Brewing { cups } => .Ready { cups, label: "house" },
+        .Ready { .. } => .Empty,
+        .Failed { .. } => .Empty,
+    }
+}
+
+pub fn Order.start(cups: u64) -> Order {
+    if cups == 0 {
+        .Failed { code: 1 }
+    } else {
+        .Brewing { cups }
+    }
+}
+

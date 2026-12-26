@@ -1,0 +1,47 @@
+namespace sol;
+test "describe covers every variant" {
+    assert Order.describe(Order.Empty) == "idle"
+    assert Order.describe(Order.Brewing { cups: 2 }) == "brewing 2"
+    assert Order.describe(Order.Ready { cups: 1, label: "house" }) == "ready 1 house"
+    assert Order.describe(Order.Failed { code: 7 }) == "failed 7"
+}
+
+test "cups counts only active orders" {
+    assert Order.cups(Order.Empty) == 0
+    assert Order.cups(Order.Brewing { cups: 3 }) == 3
+    assert Order.cups(Order.Ready { cups: 4, label: "oat" }) == 4
+    assert Order.cups(Order.Failed { code: 9 }) == 0
+}
+
+test "start rejects zero cups" {
+    match Order.start(0) {
+        .Failed { code } => assert code == 1,
+        _ => assert false,
+    }
+}
+
+test "start begins brewing" {
+    assert Order.start(3) == Order.Brewing { cups: 3 }
+}
+
+test "advance moves brewing to ready" {
+    match Order.advance(Order.Brewing { cups: 2 }) {
+        .Ready { cups, label } => {
+            assert cups == 2
+            assert label == "house"
+        },
+        _ => assert false,
+    }
+}
+
+test "advance clears finished orders" {
+    assert Order.advance(Order.Ready { cups: 1, label: "x" }) == Order.Empty
+    assert Order.advance(Order.Failed { code: 2 }) == Order.Empty
+    assert Order.advance(Order.Empty) == Order.Empty
+}
+
+test "describe reads the payload" {
+    let o = Order.Ready { cups: 2, label: "oat" }
+    assert Order.describe(o) == "ready 2 oat"
+    assert Order.cups(o) == 2
+}
