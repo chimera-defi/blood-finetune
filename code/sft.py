@@ -49,10 +49,13 @@ def training_pairs(n_repo, n_tasks=None, skip_repo=0, guide=False):
 
 def program_tasks():
     """(file, task) for every program task that is unlike the benchmark tools."""
+    files = sorted((DATA / "programs").glob("[0-9]*.jsonl"))
+    if not files:
+        return  # the public repo ships no program data, and no tool contracts to compare it with
     from toolbench import TOOLS
     tools = [p for p in TOOLS.iterdir() if (p / "CONTRACT.md").exists()]
     names, seen = {p.name for p in tools}, set().union(*(grams((p / "CONTRACT.md").read_text()) for p in tools))
-    for f in sorted((DATA / "programs").glob("[0-9]*.jsonl")):
+    for f in files:
         for t in rows(f):
             g = grams(t["prompt"])
             if program_name(t) not in names and len(g & seen) <= 0.2 * max(1, len(g)):

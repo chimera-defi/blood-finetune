@@ -83,7 +83,7 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
 
 - Against the guide, Bloodling won 22 tasks and lost 10. That is borderline (sign test, p = 0.05).
 - With the guide in both prompts, Bloodling won 29 tasks and lost 7 against the untrained model.
-- These are single functions. **Bloodling cannot write whole programs yet:** ask for one and it bleeds out on the compiler floor. We are [working on it now](#whats-next).
+- These are single functions. **Bloodling cannot write whole programs yet:** ask for one and it bleeds out on the compiler floor. At whole programs the untrained model, [thinking first](SCORES.md#whole-programs-public-problems), is currently better than Bloodling. We are [working on it now](#whats-next).
 - DeepSeek V4.1 Flash wrote the tasks and the training answers. Outside tasks may be harder.
 - We have not tested the largest commercial models.
 
@@ -173,6 +173,7 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 
 - **Whole programs are not solved yet.** Four small command-line tools, three attempts each, up to 10 tries an attempt: Bloodling solved 0 of 12, with or without the guide.
 - **100 public problems** that read input and print an answer: 0 solved without the guide, 4 with it ([answers](SCORES.md#whole-programs-public-problems)).
+- **The untrained model does better here.** With the guide it solved 8 of 12 tool attempts and 46 of 100 problems, against Bloodling's 0 and 4. The setups differ: the untrained model thought first and used far more tokens (about 6,400 per problem against 590), while Bloodling answers at once. We think that is the main reason and are testing it next. Untrained and answering at once, it solved 3 of 88 scored.
 - **Round 3** is training now, with 150 solved whole programs and 50 repairs added. It is on Inkling only.
 - **Reinforcement learning on whole programs** comes after. So far only a two-step trial of the machinery has run.
 - **Four goals:** right on the first try, fast programs, existing packages instead of rewritten code, and few tokens per working result. [EVAL.md](EVAL.md) says how we score them.
