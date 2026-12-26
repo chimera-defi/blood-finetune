@@ -1,2 +1,0 @@
-namespace sol;
-test "zz compiles" { assert true }
