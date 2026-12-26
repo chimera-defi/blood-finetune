@@ -240,19 +240,21 @@ def main():
     if a.dry:
         run.service.close()
         return
-    result = json.loads((out / "result.json").read_text()) if a.resume else {}
+    result = json.loads((out / "result.json").read_text()) if a.resume and (out / "result.json").exists() else {}
+    if a.resume and "last" not in result:
+        sys.exit("nothing saved to resume from: run without --resume")
     done = result["last"]["step"] if a.resume else 0
     if done and count != result["last"]["examples"]:
         sys.exit(f"the examples changed since step {done}: {result['last']['examples']} then, {count} now")
     with run, (out / "metrics.jsonl").open("a" if a.resume else "w", buffering=1) as log:
         save = lambda: (out / "result.json").write_text(json.dumps(result, indent=1))
-        if a.resume:
-            run.client.load_state_with_optimizer(result["last"]["state"]).result()
-            a.init = None
         if a.base != "none":
             _, base = run.sampler("step0")
         if a.base in ("both", "direct"):
             result["base_direct"] = score(run, "base_direct", base, test, out, guide=a.guide)
+        if a.resume:  # only now, so the untrained samplers above are untrained
+            run.client.load_state_with_optimizer(result["last"]["state"]).result()
+            a.init = None
         if a.init:
             run.client.load_state_with_optimizer(a.init).result()
             start = run.sampler("start")[1]
