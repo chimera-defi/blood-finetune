@@ -13,7 +13,7 @@ We took [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Smal
 
 <a href="img/bloodling.mp4"><img src="img/bloodling-loop.gif" alt="Looping clip: Bloodling goes from 9 to 97 of 129 tasks. Click for the full 40 second film, with narration and cartoon gore." width="100%"></a>
 
-<sub>The film's opening shot is AI video (Seedance 2.5).</sub>
+<sub>The opening shot and the creature shots in the middle (the manual bursting, the bites, the head whips, the burst vein) are AI video (Seedance 2.5). Captions and numbers are our own layer.</sub>
 
 Preview, 26 December 2026. It writes single functions; [whole programs](#whats-next) still kill it.
 
