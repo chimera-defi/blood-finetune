@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Bloodling: 9 of 129 tasks solved before training, 97 after" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Bloodling: 9 of 129 tasks solved before training, 101 after" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c0508"/><stop offset="1" stop-color="#5d0b18"/></linearGradient></defs>
 <rect x="0.0" y="0.0" width="720.0" height="400.0" rx="22" fill="url(#g)" />
 <circle cx="28.0" cy="292" r="6.5" fill="#ff5a5f" opacity="0.95"/>
@@ -98,10 +98,10 @@
 <circle cx="359.5" cy="355" r="6.5" fill="#ff5a5f" opacity="0.95"/>
 <circle cx="385.0" cy="355" r="6.5" fill="#ff5a5f" opacity="0.95"/>
 <circle cx="410.5" cy="355" r="6.5" fill="#ff5a5f" opacity="0.95"/>
-<circle cx="436.0" cy="355" r="6.5" fill="#fff" opacity="0.16"/>
-<circle cx="461.5" cy="355" r="6.5" fill="#fff" opacity="0.16"/>
-<circle cx="487.0" cy="355" r="6.5" fill="#fff" opacity="0.16"/>
-<circle cx="512.5" cy="355" r="6.5" fill="#fff" opacity="0.16"/>
+<circle cx="436.0" cy="355" r="6.5" fill="#ff5a5f" opacity="0.95"/>
+<circle cx="461.5" cy="355" r="6.5" fill="#ff5a5f" opacity="0.95"/>
+<circle cx="487.0" cy="355" r="6.5" fill="#ff5a5f" opacity="0.95"/>
+<circle cx="512.5" cy="355" r="6.5" fill="#ff5a5f" opacity="0.95"/>
 <circle cx="538.0" cy="355" r="6.5" fill="#fff" opacity="0.16"/>
 <circle cx="563.5" cy="355" r="6.5" fill="#fff" opacity="0.16"/>
 <circle cx="589.0" cy="355" r="6.5" fill="#fff" opacity="0.16"/>
@@ -135,7 +135,6 @@
 <text x="228" y="132" font-size="25" font-weight="400" fill="#ffc9cc" text-anchor="start">writes Blood, a brand new language</text>
 <text x="228" y="232" font-size="96" font-weight="800" fill="#ffffff" text-anchor="start">9</text>
 <path d="M300 200 H366 M348 182 L368 200 L348 218" fill="none" stroke="#ffc9cc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="384" y="232" font-size="100" font-weight="800" fill="#ff6b70" text-anchor="start">97</text>
-<text x="530" y="196" font-size="25" font-weight="600" fill="#fff" text-anchor="start">of 129 tasks</text>
-<text x="530" y="228" font-size="25" font-weight="400" fill="#ffc9cc" text-anchor="start">one try each</text>
+<text x="384" y="232" font-size="100" font-weight="800" fill="#ff6b70" text-anchor="start">101</text>
+<text x="228" y="270" font-size="25" font-weight="600" fill="#fff" text-anchor="start">of 129 tasks, one try each</text>
 </svg>

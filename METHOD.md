@@ -7,7 +7,7 @@
 5. **Reinforcement learning.** Starts from the best supervised checkpoint. Reward is 1 when every test passes, otherwise 0.
 6. **Scoring.** Before training, after each pass, and after reinforcement learning. Models are scored with and without the language guide; of the trained ones, only Bloodling after round 2 has been scored with it.
 
-Steps 1 to 4 are done for two rounds, and round 3 is training now with 150 solved whole programs and 50 repairs added. Step 5 has only had a two-step trial and has not been scored.
+Steps 1 to 4 are done for three rounds; round 3, on Inkling only, added 150 solved whole programs and 50 repairs. Step 5 has only had a two-step trial and has not been scored.
 
 The base model of Bloodling is [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) from Thinking Machines (Apache 2.0). We fine-tuned it with LoRA adapters; we did not pre-train it.
 
@@ -16,6 +16,7 @@ The base model of Bloodling is [Inkling 2 Small](https://huggingface.co/thinking
 |---|---|---|---|---|---|
 | 1 | 18 | 0 | 300 | 1e-4 | 3 |
 | 2, continued from round 1 | 302 | 96 | 300 others | 5e-5 | 2 |
+| 3, Inkling only, continued from round 2; plus 150 whole programs and 50 repairs | 302 | 96 | 300 others | 5e-5 | 2 |
 
 ## Prior work this builds on
 - MultiPL-T, arXiv 2308.09895: translate Python functions, keep those that pass tests.
