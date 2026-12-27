@@ -29,7 +29,7 @@ Each dot is one task. It counts only if the answer compiles and passes every hid
 
 ## Tokens
 
-With no guide to read, each answer takes 97% fewer tokens, prompt and reply together.
+With no guide to read, each answer takes 97% fewer tokens, prompt and reply together. Per solved task, failed tries included, that is 743 tokens, against 31,889 for the untrained model with the guide, which thinks before it answers: 43 times fewer.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/tokens-dark.svg">
