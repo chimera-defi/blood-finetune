@@ -2,9 +2,13 @@
 
 129 held-out tasks, one try each. Solved means it compiled with Blood 0.0.22 and passed every hidden test. Made by `release/preview.py` from the answers in results/. Intervals are 95% Wilson score intervals.
 
+Round 3's 101 against round 2's 97 (both the last pass, no guide) is within run-to-run noise: 14 tasks gained, 10 lost.
+
 | Model | Stage | Guide in prompt | Solved | 95% interval | Compiled | Answers |
 |---|---|---|---|---|---|---|
 | Inkling 2 Small | trained, round 2, pass 2 | yes | 107 (83%) | 76-88% | 118 | [inkling-2-small-r2-pass2-guide](results/inkling-2-small-r2-pass2-guide.jsonl) |
+| Inkling 2 Small | trained, round 3, pass 1 | no | 104 (81%) | 73-87% | 109 | [inkling-2-small-r3-pass1](results/inkling-2-small-r3-pass1.jsonl) |
+| Inkling 2 Small | trained, round 3, pass 2 | no | 101 (78%) | 70-85% | 111 | [inkling-2-small-r3-pass2](results/inkling-2-small-r3-pass2.jsonl) |
 | Inkling 2 Small | trained, round 2, pass 1 | no | 100 (78%) | 70-84% | 104 | [inkling-2-small-r2-pass1](results/inkling-2-small-r2-pass1.jsonl) |
 | Inkling 2 Small | trained, round 2, pass 2 | no | 97 (75%) | 67-82% | 104 | [inkling-2-small-r2-pass2](results/inkling-2-small-r2-pass2.jsonl) |
 | GLM 5.3 Flash | trained, round 2, pass 2 | no | 91 (71%) | 62-78% | 105 | [glm-5.3-flash-r2-pass2](results/glm-5.3-flash-r2-pass2.jsonl) |
@@ -37,6 +41,7 @@ All tokens over all 129 tries (prompt and reply, thinking included), divided by 
 |---|---|---|---|
 | Inkling 2 Small, untrained, answers at once | no | 9 of 129 | 9,389 |
 | Inkling 2 Small, untrained, hosted API, thinks first | yes | 85 of 129 | 31,889 |
+| Bloodling (trained, round 3, pass 2) | no | 101 of 129 | 743 |
 | Bloodling (trained, round 2, pass 2) | no | 97 of 129 | 781 |
 | DeepSeek V4.1 Flash, untrained, hosted API, thinks first | yes | 75 of 129 | 46,199 |
 
@@ -46,9 +51,9 @@ The first 100 Ag-LiveCodeBench-X problems (read input, print the answer), one tr
 
 | Model | How it answers | Language | Guide in prompt | Solved | Compiled | Mean reply tokens | Answers |
 |---|---|---|---|---|---|---|---|
-| Bloodling | answers at once | Blood | no | 0 of 100 | 0 | 619 | [bloodling-blood](results/public/bloodling-blood.jsonl) |
-| Bloodling | answers at once | Blood | yes | 4 of 100 | 13 | 592 | [bloodling-blood-guide](results/public/bloodling-blood-guide.jsonl) |
-| Bloodling | answers at once | Python | no | 63 of 100 | 100 | 519 | [bloodling-python](results/public/bloodling-python.jsonl) |
+| Bloodling, round 2 | answers at once | Blood | no | 0 of 100 | 0 | 619 | [bloodling-blood](results/public/bloodling-blood.jsonl) |
+| Bloodling, round 2 | answers at once | Blood | yes | 4 of 100 | 13 | 592 | [bloodling-blood-guide](results/public/bloodling-blood-guide.jsonl) |
+| Bloodling, round 2 | answers at once | Python | no | 63 of 100 | 100 | 519 | [bloodling-python](results/public/bloodling-python.jsonl) |
 | untrained Inkling 2 Small | thinks first | Blood | yes | 46 of 100 | 50 | 6,436 | [inkling-2-small-untrained-guide-think](results/public/inkling-2-small-untrained-guide-think.jsonl) |
 | untrained Inkling 2 Small | answers at once | Blood | yes | 3 of 88 | 6 | 1,385 | [inkling-2-small-untrained-guide-direct](results/public/inkling-2-small-untrained-guide-direct.jsonl) |
 
@@ -58,6 +63,6 @@ Four small command-line tools, three attempts each, up to 10 tries an attempt. S
 
 | Model | How it answers | Guide in prompt | Solved | Attempts |
 |---|---|---|---|---|
-| Bloodling | answers at once | no | 0 of 12 | [tools-bloodling](results/public/tools-bloodling.jsonl) |
-| Bloodling | answers at once | yes | 0 of 12 | [tools-bloodling-guide](results/public/tools-bloodling-guide.jsonl) |
+| Bloodling, round 2 | answers at once | no | 0 of 12 | [tools-bloodling](results/public/tools-bloodling.jsonl) |
+| Bloodling, round 2 | answers at once | yes | 0 of 12 | [tools-bloodling-guide](results/public/tools-bloodling-guide.jsonl) |
 | untrained Inkling 2 Small | thinks first | yes | 8 of 12 | [tools-inkling-2-small-untrained-guide](results/public/tools-inkling-2-small-untrained-guide.jsonl) |
