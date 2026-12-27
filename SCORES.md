@@ -51,9 +51,9 @@ The first 100 Ag-LiveCodeBench-X problems (read input, print the answer), one tr
 
 | Model | How it answers | Language | Guide in prompt | Solved | Compiled | Mean reply tokens | Answers |
 |---|---|---|---|---|---|---|---|
-| Bloodling | answers at once | Blood | no | 0 of 100 | 0 | 619 | [bloodling-blood](results/public/bloodling-blood.jsonl) |
-| Bloodling | answers at once | Blood | yes | 4 of 100 | 13 | 592 | [bloodling-blood-guide](results/public/bloodling-blood-guide.jsonl) |
-| Bloodling | answers at once | Python | no | 63 of 100 | 100 | 519 | [bloodling-python](results/public/bloodling-python.jsonl) |
+| Bloodling, round 2 | answers at once | Blood | no | 0 of 100 | 0 | 619 | [bloodling-blood](results/public/bloodling-blood.jsonl) |
+| Bloodling, round 2 | answers at once | Blood | yes | 4 of 100 | 13 | 592 | [bloodling-blood-guide](results/public/bloodling-blood-guide.jsonl) |
+| Bloodling, round 2 | answers at once | Python | no | 63 of 100 | 100 | 519 | [bloodling-python](results/public/bloodling-python.jsonl) |
 | untrained Inkling 2 Small | thinks first | Blood | yes | 46 of 100 | 50 | 6,436 | [inkling-2-small-untrained-guide-think](results/public/inkling-2-small-untrained-guide-think.jsonl) |
 | untrained Inkling 2 Small | answers at once | Blood | yes | 3 of 88 | 6 | 1,385 | [inkling-2-small-untrained-guide-direct](results/public/inkling-2-small-untrained-guide-direct.jsonl) |
 
@@ -63,6 +63,6 @@ Four small command-line tools, three attempts each, up to 10 tries an attempt. S
 
 | Model | How it answers | Guide in prompt | Solved | Attempts |
 |---|---|---|---|---|
-| Bloodling | answers at once | no | 0 of 12 | [tools-bloodling](results/public/tools-bloodling.jsonl) |
-| Bloodling | answers at once | yes | 0 of 12 | [tools-bloodling-guide](results/public/tools-bloodling-guide.jsonl) |
+| Bloodling, round 2 | answers at once | no | 0 of 12 | [tools-bloodling](results/public/tools-bloodling.jsonl) |
+| Bloodling, round 2 | answers at once | yes | 0 of 12 | [tools-bloodling-guide](results/public/tools-bloodling-guide.jsonl) |
 | untrained Inkling 2 Small | thinks first | yes | 8 of 12 | [tools-inkling-2-small-untrained-guide](results/public/tools-inkling-2-small-untrained-guide.jsonl) |

@@ -17,7 +17,7 @@ With a 47,000-character [language guide](GUIDE.md) in every prompt, the untraine
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/scores-dark.svg">
-  <img src="img/scores-light.svg" alt="Bar chart of tasks solved out of 129, one try each. Bloodling round 2 with the guide: 107. Bloodling round 3, no guide: 101. GLM 5.3 Flash, trained, no guide: 91. Inkling 2 Small, untrained, with the guide: 85. DeepSeek V4.1 Flash, untrained, with the guide: 75. GLM 5.3 Flash, untrained, with the guide: 28. Inkling 2 Small, untrained, no guide: 9." width="100%">
+  <img src="img/scores-light.svg" alt="Bar chart of tasks solved out of 129, one try each. Bloodling round 2 with the guide: 107. Bloodling round 3, no guide: 101. GLM 5.3 Flash, trained in round 2, no guide: 91. Inkling 2 Small, untrained, with the guide: 85. DeepSeek V4.1 Flash, untrained, with the guide: 75. GLM 5.3 Flash, untrained, with the guide: 28. Inkling 2 Small, untrained, no guide: 9." width="100%">
 </picture>
 
 Each dot is one task. It counts only if the answer compiles and passes every hidden test.
@@ -33,7 +33,7 @@ With no guide to read, each answer takes 97% fewer tokens, prompt and reply toge
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/tokens-dark.svg">
-  <img src="img/tokens-light.svg" alt="Tokens per answer, prompt plus reply, drawn to scale. Untrained with the guide: 21,013. Bloodling: 582." width="100%">
+  <img src="img/tokens-light.svg" alt="Tokens per answer, prompt plus reply, drawn to scale. Untrained with the guide: 21,012. Bloodling: 582." width="100%">
 </picture>
 
 ## One real task
@@ -50,17 +50,22 @@ Here is one of the 129, with Bloodling's own passing answer.
 ```rust
 pub fn int_to_roman(n: i64) -> str {
     if n < 1 || n > 3999 { return "" }
-    let vals: [i64; 13] = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
-    let syms: [str; 13] = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
-    let out = ""
-    let rem = n
-    for i in 0..13 {
-        while rem >= vals[i] {
-            out.push(syms[i])
-            rem -= vals[i]
-        }
-    }
-    out
+    let out = std.bytes.Bytes.with_capacity(16)
+    let v = n
+    while v >= 1000 { out.push_str("M"); v -= 1000 }
+    if v >= 900 { out.push_str("CM"); v -= 900 }
+    if v >= 500 { out.push_str("D"); v -= 500 }
+    if v >= 400 { out.push_str("CD"); v -= 400 }
+    while v >= 100 { out.push_str("C"); v -= 100 }
+    if v >= 90 { out.push_str("XC"); v -= 90 }
+    if v >= 50 { out.push_str("L"); v -= 50 }
+    if v >= 40 { out.push_str("XL"); v -= 40 }
+    while v >= 10 { out.push_str("X"); v -= 10 }
+    if v >= 9 { out.push_str("IX"); v -= 9 }
+    if v >= 5 { out.push_str("V"); v -= 5 }
+    if v >= 4 { out.push_str("IV"); v -= 4 }
+    while v >= 1 { out.push_str("I"); v -= 1 }
+    out.to_str() ?? ""
 }
 ```
 
@@ -120,7 +125,7 @@ How does Blood compare with another new language? [Blood and CleverLang, side by
 | **Bloodling (Inkling 2 Small, trained), round 3** | no | **101 of 129 (78%)** |
 | **Bloodling, round 2** | yes | **107 of 129 (83%)** |
 | **Bloodling, round 2** | no | **97 of 129 (75%)** |
-| GLM 5.3 Flash, trained | no | 91 (71%) |
+| GLM 5.3 Flash, trained, round 2 | no | 91 (71%) |
 | Inkling 2 Small, untrained | yes | 85 (66%) |
 | Inkling 2 Small, untrained, answers at once | yes | 37 (29%) |
 | DeepSeek V4.1 Flash, untrained | yes | 75 (58%) |
@@ -134,7 +139,7 @@ How does Blood compare with another new language? [Blood and CleverLang, side by
 
 | Tokens per answer | Prompt | Reply | Total |
 |---|---|---|---|
-| Untrained, with the guide | 18,928 | 2,085 | 21,013 |
+| Untrained, with the guide | 18,928 | 2,085 | 21,012 |
 | Bloodling, round 3 | 272 | 310 | 582 |
 
 With the guide in its prompt, round 2 Bloodling reads the guide for every answer and replies with 301 tokens on average.
@@ -161,7 +166,7 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 - The trained scores are from the last training pass, not the best one. A pass earlier, Inkling had 104 in round 3 and 100 in round 2; both differences are within the noise.
 - The training and test tasks came from the same generator. Topics were kept apart, but outside tasks may be harder.
 - One of the 600 public functions of rounds 1 and 2, `lower_bound`, shares its name with a test task. That could affect one result.
-- GLM's 91 against untrained Inkling's 85 is a tie.
+- GLM's round 2 score of 91 against untrained Inkling's 85 is a tie.
 - The untrained models that think first, run in our own training setup without the guide, were stopped at 12,000 tokens. That cut off 10 of Inkling's 129 answers, leaving them with no code, and 23 of GLM 5.3 Flash's. In the hosted runs on our 129 tasks, answers cut off at 12,000 were asked again with a higher limit. On the public problems, the hosted untrained Inkling kept that limit: it cut off 17 of 100 answers, 16 with no code.
 
 </details>
@@ -170,7 +175,7 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 <summary><b>The next round</b></summary>
 
 - **Whole programs are not solved yet.** Four small command-line tools, three attempts each, up to 10 tries an attempt: round 2 Bloodling solved 0 of 12, with or without the guide.
-- **100 public problems** that read input and print an answer: 0 solved without the guide, 4 with it ([answers](SCORES.md#whole-programs-public-problems)).
+- **100 public problems** that read input and print an answer: round 2 Bloodling solved 0 without the guide, 4 with it ([answers](SCORES.md#whole-programs-public-problems)).
 - **The untrained model does better here.** With the guide it solved 8 of 12 tool attempts and 46 of 100 problems, against round 2 Bloodling's 0 and 4. The setups differ: the untrained model thought first and used far more tokens (about 6,400 per problem against 590), while Bloodling answers at once. We think that is the main reason and are testing it next. Untrained and answering at once, it solved 3 of 88 scored.
 - **Round 3** added 150 solved whole programs and 50 repairs, on Inkling only. Its whole-program scores are not in yet.
 - **Reinforcement learning on whole programs** comes after. So far only a two-step trial of the machinery has run.

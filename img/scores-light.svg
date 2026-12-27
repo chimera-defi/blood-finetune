@@ -7,7 +7,7 @@
 <rect x="0.0" y="126.0" width="620.0" height="30.0" rx="8" fill="#e6e9ed" />
 <rect x="0.0" y="126.0" width="485.4" height="30.0" rx="8" fill="#cf222e" />
 <text x="720" y="153" font-size="38" font-weight="800" fill="#cf222e" text-anchor="end">101</text>
-<text x="0" y="194" font-size="25" font-weight="400" fill="#1f2328" text-anchor="start"><tspan font-weight="700">GLM 5.3 Flash, trained</tspan><tspan fill="#59636e">, no guide</tspan></text>
+<text x="0" y="194" font-size="25" font-weight="400" fill="#1f2328" text-anchor="start"><tspan font-weight="700">GLM 5.3 Flash, trained, round 2</tspan><tspan fill="#59636e">, no guide</tspan></text>
 <rect x="0.0" y="206.0" width="620.0" height="30.0" rx="8" fill="#e6e9ed" />
 <rect x="0.0" y="206.0" width="437.4" height="30.0" rx="8" fill="#6e7f94" />
 <text x="720" y="233" font-size="38" font-weight="800" fill="#1f2328" text-anchor="end">91</text>
