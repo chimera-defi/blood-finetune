@@ -29,6 +29,17 @@
 | GLM 5.3 | untrained, hosted API | no | 6 (5%) | 2-10% | 7 | [glm-5.3-noguide](results/glm-5.3-noguide.jsonl) |
 | GLM 5.3 Flash | untrained, same setup as training, answers at once | no | 4 (3%) | 1-8% | 4 | [glm-5.3-flash-untrained-direct](results/glm-5.3-flash-untrained-direct.jsonl) |
 
+## Tokens per solved task
+
+All tokens over all 129 tries (prompt and reply, thinking included), divided by the tasks solved. Reply tokens are the `out_tokens` in each result file; prompts are counted with Inkling's tokenizer without chat formatting: 35,045 tokens over the 129 tasks, 2,441,669 with the guide.
+
+| Model | Guide in prompt | Solved | Tokens per solved task |
+|---|---|---|---|
+| Inkling 2 Small, untrained, answers at once | no | 9 of 129 | 9,389 |
+| Inkling 2 Small, untrained, hosted API, thinks first | yes | 85 of 129 | 31,889 |
+| Bloodling (trained, round 2, pass 2) | no | 97 of 129 | 781 |
+| DeepSeek V4.1 Flash, untrained, hosted API, thinks first | yes | 75 of 129 | 46,199 |
+
 ## Whole programs: public problems
 
 The first 100 Ag-LiveCodeBench-X problems (read input, print the answer), one try each. The untrained run that answers at once has 88 of them scored.
