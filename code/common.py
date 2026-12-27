@@ -27,7 +27,8 @@ def tasks(split):
     test = {r["id"]: r for r in all_ if r["split"] == "test"}
     if split == "test":
         return list(test.values())
-    names, seen = {r["name"] for r in test.values()}, set().union(*(grams(r["prompt"]) for r in test.values()))
+    held = list(test.values()) + rows(DATA / "sealed.jsonl")  # the sealed set is kept out of training too
+    names, seen = {r["name"] for r in held}, set().union(*(grams(r["prompt"]) for r in held))
     out = {}
     for r in all_:
         g = grams(r["prompt"])

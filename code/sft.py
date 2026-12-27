@@ -124,33 +124,55 @@ def score(run, name, sampler, test, outdir, direct=True, guide=False):
     return table(res)
 
 
-def score_lcb(run, name, sampler, outdir, n, lang="blood", guide=False):
-    """The first n Ag-LiveCodeBench-X problems (seed 1), answered at once like score(direct=True)."""
-    import lcb
+def asker(run, sampler, mode="direct", max_tokens=4000, temperature=0.0):
+    """messages -> (answer text, prompt tokens, reply tokens, whether it thought). mode "direct": the answer starts at
+    once, as in SFT. "free": the model's turn is left open, so it may think. "forced": a thinking block is opened for it
+    (SFT on bare answers teaches the model to skip thinking, so "free" alone may never think)."""
     from fireworks.training import sdk
-    rend, lock = DirectRenderer(run.renderer, run.tokenizer), threading.Lock()
-    params = sdk.SamplingParams(max_tokens=4000, temperature=0.0, stop=rend.get_stop_sequences())
+    rend = DirectRenderer(run.renderer, run.tokenizer) if mode == "direct" else run.renderer
+    params = sdk.SamplingParams(max_tokens=max_tokens, temperature=temperature, stop=rend.get_stop_sequences())
+    head = run.tokenizer.encode("<|message_model|><|content_thinking|>", add_special_tokens=False) if mode == "forced" else []
+    lock = threading.Lock()  # the tokenizer is not thread-safe
+
+    def ask_(messages):
+        with lock:
+            prompt = rend.build_generation_prompt(messages)
+        if head:
+            prompt = sdk.ModelInput.from_ints([int(x) for x in prompt.to_ints()] + head)
+        toks = list(sampler.sample(prompt=prompt, num_samples=1, sampling_params=params).result().sequences[0].tokens)
+        with lock:
+            msg, _ = rend.parse_response(head + toks)
+        if mode == "direct":
+            return msg["content"], len(prompt.to_ints()), len(toks), False
+        from training.renderer import get_text_content
+        thought = any(p["type"] == "thinking" for p in msg["content"]) or bool(head)
+        return get_text_content(msg), len(prompt.to_ints()), len(toks), thought
+
+    return ask_
+
+
+def score_lcb(run, name, sampler, outdir, n, lang="blood", guide=False, mode="direct", max_tokens=4000):
+    """The first n Ag-LiveCodeBench-X problems (seed 1), one try each. Rows already in the file are kept."""
+    import lcb
+    chat = asker(run, sampler, mode, max_tokens)
 
     def one(q):
-        with lock:
-            prompt = rend.build_generation_prompt([{"role": "user", "content": lcb.prompt(q, lang, guide)}])
         try:
-            toks = list(sampler.sample(prompt=prompt, num_samples=1, sampling_params=params).result().sequences[0].tokens)
+            text, _, used, thought = chat([{"role": "user", "content": lcb.prompt(q, lang, guide)}])
         except Exception as e:  # one refused request is a miss, not the end of the run; anything else (429, 403) still stops it
             r = getattr(e, "response", None)
             if getattr(r, "status_code", 0) != 400:
                 raise
-            print("refused", q["id"], len(prompt.to_ints()), "prompt tokens", str(e)[:200], flush=True)
-            toks = []
-        with lock:
-            msg, _ = rend.parse_response(toks) if toks else ({"content": ""}, None)
-        code = extract(msg["content"])
-        return {"id": q["id"], **lcb.judge(code, q, lang), "code": code, "out_tokens": len(toks)}
+            print("refused", q["id"], str(e)[:200], flush=True)
+            text, used, thought = "", 0, False
+        code = extract(text)
+        return {"id": q["id"], **lcb.judge(code, q, lang), "code": code, "out_tokens": used, "thought": thought}
 
-    res = []
-    with cf.ThreadPoolExecutor(2) as ex, (outdir / f"{name}.jsonl").open("w") as f:
+    res = rows(outdir / f"{name}.jsonl")
+    done = {r["id"] for r in res}
+    with cf.ThreadPoolExecutor(2) as ex, (outdir / f"{name}.jsonl").open("a") as f:
         try:
-            for x in cf.as_completed([ex.submit(one, q) for q in lcb.problems(n)]):
+            for x in cf.as_completed([ex.submit(one, q) for q in lcb.problems(n) if q["id"] not in done]):
                 res.append(x.result())
                 f.write(json.dumps(res[-1], ensure_ascii=False) + "\n")
                 f.flush()
@@ -162,19 +184,13 @@ def score_lcb(run, name, sampler, outdir, n, lang="blood", guide=False):
     return out
 
 
-def tool_chat(run, sampler):
-    """toolbench chat function over a checkpoint of this session; answers start at once, as in training."""
-    from fireworks.training import sdk
-    rend, lock = DirectRenderer(run.renderer, run.tokenizer), threading.Lock()
-    params = sdk.SamplingParams(max_tokens=12000, temperature=0.7, stop=rend.get_stop_sequences())
+def tool_chat(run, sampler, mode="direct", max_tokens=12000):
+    """toolbench chat function over a checkpoint of this session."""
+    ask_ = asker(run, sampler, mode, max_tokens, temperature=0.7)
 
     def chat(messages):
-        with lock:
-            prompt = rend.build_generation_prompt(messages)
-        toks = list(sampler.sample(prompt=prompt, num_samples=1, sampling_params=params).result().sequences[0].tokens)
-        with lock:
-            msg, _ = rend.parse_response(toks)
-        return msg["content"], {"prompt_tokens": len(prompt.to_ints()), "completion_tokens": len(toks)}
+        text, n_in, n_out, _ = ask_(messages)
+        return text, {"prompt_tokens": n_in, "completion_tokens": n_out}
     return chat
 
 
@@ -193,6 +209,8 @@ def main():
     p.add_argument("--no-tasks", action="store_true")  # with --init: skip the held-out tasks
     p.add_argument("--skip-repo", type=int, default=0)
     p.add_argument("--base", choices=("both", "direct", "think", "none"), default="both")
+    p.add_argument("--save-every", type=int, default=10)  # steps between saved states, 0 for epoch ends only
+    p.add_argument("--resume", action="store_true")  # go on from the last saved state in out/RUN/result.json, same other flags
     a = p.parse_args()
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so the free slot is released
     from fireworks.training import sdk
@@ -222,13 +240,21 @@ def main():
     if a.dry:
         run.service.close()
         return
-    result = {}
-    with run, (out / "metrics.jsonl").open("w", buffering=1) as log:
+    result = json.loads((out / "result.json").read_text()) if a.resume and (out / "result.json").exists() else {}
+    if a.resume and "last" not in result:
+        sys.exit("nothing saved to resume from: run without --resume")
+    done = result["last"]["step"] if a.resume else 0
+    if done and count != result["last"]["examples"]:
+        sys.exit(f"the examples changed since step {done}: {result['last']['examples']} then, {count} now")
+    with run, (out / "metrics.jsonl").open("a" if a.resume else "w", buffering=1) as log:
         save = lambda: (out / "result.json").write_text(json.dumps(result, indent=1))
         if a.base != "none":
             _, base = run.sampler("step0")
         if a.base in ("both", "direct"):
             result["base_direct"] = score(run, "base_direct", base, test, out, guide=a.guide)
+        if a.resume:  # only now, so the untrained samplers above are untrained
+            run.client.load_state_with_optimizer(result["last"]["state"]).result()
+            a.init = None
         if a.init:
             run.client.load_state_with_optimizer(a.init).result()
             start = run.sampler("start")[1]
@@ -255,6 +281,9 @@ def main():
         for ep in range(a.epochs):
             rng.shuffle(datums)
             for i in range(0, len(datums), a.batch):
+                if step < done:
+                    step += 1
+                    continue
                 t0 = time.time()
                 fb = run.client.forward_backward(datums[i:i + a.batch], "cross_entropy").result()
                 run.client.optim_step(adam).result()
@@ -262,7 +291,13 @@ def main():
                 m = dict(getattr(fb, "metrics", None) or {})
                 n = m.get("response_tokens") or m.get("num_loss_tokens") or 1.0
                 log.write(json.dumps({"step": step, "epoch": ep, "loss": m.get("loss:sum", 0) / max(float(n), 1), "s": round(time.time() - t0, 1)}) + "\n")
+                if a.save_every and step % a.save_every == 0:
+                    result["last"] = {"step": step, "examples": count, "state": run.client.save_state(f"step{step}").result().path}
+                    save()
+            if f"epoch{ep + 1}" in result or step < done:
+                continue
             result["state"] = run.client.save_state(f"ep{ep + 1}").result().path
+            result["last"] = {"step": step, "examples": count, "state": result["state"]}
             save()
             path, tuned = run.sampler(f"epoch{ep + 1}")
             result[f"epoch{ep + 1}"] = {"sampler": path, "score": score(run, f"epoch{ep + 1}", tuned, test, out, guide=a.guide)}
