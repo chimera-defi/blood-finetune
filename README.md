@@ -2,8 +2,6 @@
 
 **A small open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 97 of 129 test tasks solved, one try each.**
 
-We took [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), an open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), and fine-tuned it on Blood code. Reinforcement learning on whole programs is next.
-
 [Scores](#scores) · [Tokens](#tokens) · [One real task](#one-real-task) · [Where it wins](#where-it-wins-and-where-it-doesnt) · [How](#how-it-was-made) · [Next](#whats-next) · [Try it](#try-it-and-tell-us-what-you-need) · [Details](#details)
 
 <picture>
@@ -11,11 +9,7 @@ We took [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Smal
   <img src="img/hero-light.svg" alt="Bloodling, a small drop-shaped character. Tasks solved out of 129: 9 before training, 97 after." width="100%">
 </picture>
 
-<a href="img/bloodling.mp4"><img src="img/bloodling-loop.gif" alt="Looping clip: Bloodling goes from 9 to 97 of 129 tasks. Click for the full 40 second film, with narration and cartoon gore." width="100%"></a>
-
-<sub>The opening shot and the creature shots in the middle (the manual bursting, the bites, the head whips, the burst vein) are AI video (Seedance 2.5). Captions and numbers are our own layer.</sub>
-
-Preview, 26 December 2026. It writes single functions; [whole programs](#whats-next) still kill it.
+Bloodling is [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), an open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), fine-tuned on Blood code. Preview, 26 December 2026: it writes single functions, not whole programs yet.
 
 ## Scores
 
@@ -41,8 +35,6 @@ With no guide to read, each answer takes 97% fewer tokens, prompt and reply toge
   <source media="(prefers-color-scheme: dark)" srcset="img/tokens-dark.svg">
   <img src="img/tokens-light.svg" alt="Tokens per answer, prompt plus reply, drawn to scale. Untrained with the guide: 21,013. Bloodling: 588." width="100%">
 </picture>
-
-With the guide it solves more, but reads it for every answer. Replies average 301 tokens, plus the guide.
 
 ## One real task
 
@@ -85,7 +77,7 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
 
 - Against the guide, Bloodling won 22 tasks and lost 10. That is borderline (sign test, p = 0.05).
 - With the guide in both prompts, Bloodling won 29 tasks and lost 7 against the untrained model.
-- These are single functions. **Bloodling cannot write whole programs yet:** ask for one and it bleeds out on the compiler floor. At whole programs the untrained model, [thinking first](SCORES.md#whole-programs-public-problems), is currently better than Bloodling. We are [working on it now](#whats-next).
+- These are single functions, not whole programs. On whole programs the untrained model, [thinking first](SCORES.md#whole-programs-public-problems), is still better.
 - DeepSeek V4.1 Flash wrote the tasks and the training answers. Outside tasks may be harder.
 - We have not tested the largest commercial models.
 
@@ -100,9 +92,7 @@ It learned from 302 small tasks with checked answers, 96 fix-the-error examples 
 
 ## What's next
 
-**Bloodling cannot write whole programs yet.** Hand it a single function and it goes for the throat. Hand it a whole program and, so far, it is the one that gets gutted.
-
-We are working on it now: round 3 is training on solved whole programs and repairs. Reinforcement learning on whole programs has not been run yet, so we expect it to improve. That is a hope, not a result.
+Whole programs. Round 3 is training on solved programs and repairs now. Reinforcement learning on whole programs has not run yet. We hope it helps; we have no result to show.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
@@ -144,6 +134,8 @@ How does Blood compare with another new language? [Blood and CleverLang, side by
 |---|---|---|---|
 | Untrained, with the guide | 18,928 | 2,085 | 21,013 |
 | Bloodling | 272 | 316 | 588 |
+
+With the guide in its prompt, Bloodling reads the guide for every answer and replies with 301 tokens on average.
 
 </details>
 
