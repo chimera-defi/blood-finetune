@@ -11,7 +11,9 @@ We took [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Smal
   <img src="img/hero-light.svg" alt="Bloodling, a small drop-shaped character. Tasks solved out of 129: 9 before training, 97 after." width="100%">
 </picture>
 
-<a href="img/bloodling.mp4"><img src="img/bloodling-loop.gif" alt="Looping clip: blood floods the screen as Bloodling goes from 9 to 97 of 129 tasks. Click for the full 40 second film, with narration and cartoon gore." width="100%"></a>
+<a href="img/bloodling.mp4"><img src="img/bloodling-loop.gif" alt="Looping clip: Bloodling goes from 9 to 97 of 129 tasks. Click for the full 40 second film, with narration and cartoon gore." width="100%"></a>
+
+<sub>The opening shot and the creature shots in the middle (the manual bursting, the bites, the head whips, the burst vein) are AI video (Seedance 2.5). Captions and numbers are our own layer.</sub>
 
 Preview, 26 December 2026. It writes single functions; [whole programs](#whats-next) still kill it.
 
@@ -112,6 +114,8 @@ We are working on it now: round 3 is training on solved whole programs and repai
 The weights are not released yet. You can read [every score and answer](SCORES.md) and rerun the tests.
 
 **Would you use a Blood model? Open an issue and say what for.** Real Blood tasks that models get wrong help most. Interest decides how far we go: more rounds, model weights, or the same recipe for another language.
+
+How does Blood compare with another new language? [Blood and CleverLang, side by side](comparison/).
 
 **Please do not train on `heldout.jsonl`, or on the task shown above.** The file carries a canary string so copies can be found.
 
