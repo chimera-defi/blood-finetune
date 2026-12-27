@@ -77,7 +77,7 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
 
 - Against the guide, Bloodling won 22 tasks and lost 10. That is borderline (sign test, p = 0.05).
 - With the guide in both prompts, Bloodling won 29 tasks and lost 7 against the untrained model.
-- These are single functions, not whole programs. There the untrained model, [thinking first](SCORES.md#whole-programs-public-problems), is still better.
+- These are single functions, not whole programs. On whole programs the untrained model, [thinking first](SCORES.md#whole-programs-public-problems), is still better.
 - DeepSeek V4.1 Flash wrote the tasks and the training answers. Outside tasks may be harder.
 - We have not tested the largest commercial models.
 
@@ -92,7 +92,7 @@ It learned from 302 small tasks with checked answers, 96 fix-the-error examples 
 
 ## What's next
 
-Whole programs. Round 3 is training on solved programs and repairs now. Reinforcement learning on whole programs comes after that.
+Whole programs. Round 3 is training on solved programs and repairs now. Reinforcement learning on whole programs has not run yet. We hope it helps; we have no result to show.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
