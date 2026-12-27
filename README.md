@@ -160,7 +160,7 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 - The training and test tasks came from the same generator. Topics were kept apart, but outside tasks may be harder.
 - One of the 600 public training functions, `lower_bound`, shares its name with a test task. That could affect one result.
 - GLM's 91 against untrained Inkling's 85 is a tie.
-- The untrained models that think first were stopped at 12,000 tokens. That cut off 10 of Inkling's 129 answers.
+- The untrained models that think first, run in our own training setup without the guide, were stopped at 12,000 tokens. That cut off 10 of Inkling's 129 answers, leaving them with no code, and 23 of GLM 5.3 Flash's. In the hosted runs on our 129 tasks, answers cut off at 12,000 were asked again with a higher limit. On the public problems, the hosted untrained Inkling kept that limit: it cut off 17 of 100 answers, 16 with no code.
 
 </details>
 
