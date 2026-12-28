@@ -7,7 +7,7 @@
 5. **Reinforcement learning.** Starts from the best supervised checkpoint. Reward is 1 when every test passes, otherwise 0.
 6. **Scoring.** Before training, after each pass, and after reinforcement learning. Models are scored with and without the language guide; of the trained ones, the 129 tasks were scored with it only after round 2; rounds 3 and 4 were scored with it on public problems.
 
-Steps 1 to 4 are done for four rounds; rounds 3 and 4, on Inkling only, added solved whole programs and repairs. Step 5 has only had a two-step trial and has not been scored.
+Steps 1 to 4 are done for four rounds; rounds 3 and 4, on Inkling only, added solved whole programs and repairs. Step 5: the first run started on 28 December 2026 and has not been scored.
 
 The base model of Bloodling is [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) from Thinking Machines (Apache 2.0). We fine-tuned it with LoRA adapters; we did not pre-train it.
 

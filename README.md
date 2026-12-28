@@ -98,11 +98,11 @@ Rounds 1 and 2 taught it 302 small tasks with checked answers, 96 fix-the-error 
 
 ## What's next
 
-Whole programs. On the first 100 public problems, answering at once, Blood solves went from 10 after round 3 to 20 after round 4. Reinforcement learning on whole programs has not run yet. We hope it helps; we have no result to show.
+Whole programs. On the first 100 public problems, answering at once, Blood solves went from 10 after round 3 to 20 after round 4. Reinforcement learning on whole programs: the first run started on 28 December 2026 and has not been scored. We hope it helps; we have no result to show.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
-  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (not run yet), existing Blood packages, fast code and fewer tokens." width="100%">
+  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (first run started, not scored yet), existing Blood packages, fast code and fewer tokens." width="100%">
 </picture>
 
 ## Try it, and tell us what you need
@@ -179,7 +179,7 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 - **100 public problems** that read input and print an answer: answering at once without the guide, round 2 Bloodling solved 0, round 3 10 and round 4 20 ([answers](SCORES.md#whole-programs-public-problems)).
 - **With the guide and thinking first**, round 4 solves 65 of the 100 and the untrained model 45 in the same setup. The older hosted untrained run, a different setup, solved 46.
 - **On the dev tools the untrained model does better:** 8 of 12 attempts on the hosted API with thinking set to none and long replies; Bloodling answers at once.
-- **Reinforcement learning on whole programs** comes after. So far only a two-step trial of the machinery has run.
+- **Reinforcement learning on whole programs** comes after. The first run started on 28 December 2026 and has not been scored.
 - **Four goals:** right on the first try, fast programs, existing packages instead of rewritten code, and few tokens per working result. [EVAL.md](EVAL.md) says how we score them.
 
 </details>
