@@ -15,7 +15,7 @@ The speed and package sets are not built yet, so there are no scores for them.
 
 **Headline number for the RL pass: public problems 101-400 solved on one try.** Dev tools are 4 tools and 12 attempts, too few to be a headline.
 
-For tools, the number is how many work on the first try, per 100 attempts. A model gets a contract and visible cases for a small command line tool. An attempt counts only if every hidden case passes. Second number: tokens per working tool, with up to 10 tries. After a failed build the model also sees the compiler's own signatures for the standard library names in the errors, the way an agent with a shell would look them up.
+For tools, the number is how many work on the first try, per 100 attempts. A model gets a contract and visible cases for a small command line tool. An attempt counts only if every hidden case passes. The dev-tools table in [SCORES.md](SCORES.md#whole-programs-dev-tools) counts attempts solved within 10 tries, not only on the first. Second number: tokens per working tool, with up to 10 tries. After a failed build the model also sees the compiler's own signatures for the standard library names in the errors, the way an agent with a shell would look them up.
 
 ## Where it starts
 The trial of 2026-12-23 (one tool, `droprec`, 5 attempts per language, Blood 0.0.19, DeepSeek V4.1 Flash in an agent with a shell). Regraded 2026-12-26 with the same result. Fixed 2026-12-26 after review: the loop gave no library signatures, so `droprec` needed a subprocess call the guide never mentions; runs from before that are not scores.
