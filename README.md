@@ -81,7 +81,7 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
 </picture>
 
 - Against the untrained model with the guide, round 4 Bloodling won 30 tasks and lost 11 (sign test, p = 0.004).
-- With the guide in both prompts, round 2 Bloodling won 29 tasks and lost 7 against the untrained model.
+- With the guide in both prompts, round 2 Bloodling won 28 tasks and lost 7 against the untrained model.
 - From round 3 to round 4, 101 to 105 is within run-to-run noise: 11 tasks gained, 7 lost.
 - These are single functions. Whole programs are weaker: answering at once, round 4 solves 20 of 100 public problems in Blood (60 in Python). With the guide and thinking first it solves 65, against 45 for the untrained model [in the same setup](SCORES.md#whole-programs-public-problems).
 - DeepSeek V4.1 Flash wrote the tasks and the training answers. Outside tasks may be harder.

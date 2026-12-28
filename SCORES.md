@@ -1,6 +1,6 @@
 # Scores
 
-129 held-out tasks, one try each. Solved means it compiled and passed every hidden test; the Blood column is the compiler version that judged the row. Made by `release/preview.py` from the answers in results/. Intervals are 95% Wilson score intervals.
+129 held-out tasks, one try each. Solved means it compiled and passed every hidden test; the Blood column is the compiler version that judged the row. Made from the answers in results/. Intervals are 95% Wilson score intervals.
 
 Round 4's 105 against round 3's 101 (both the last pass, no guide) is within run-to-run noise: 11 tasks gained, 7 lost. Against the untrained model with the guide (86), round 4 gained 30 tasks and lost 11 (sign test, p = 0.004).
 
