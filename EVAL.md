@@ -53,6 +53,7 @@ Fixed before any reinforcement learning run.
 
 ## Rules of the climb
 - Since 2026-12-26 only Inkling gets further rounds; GLM stays as a finished comparison.
+- A supervised round gains, and is kept, if functions or public problems rise and neither falls beyond noise (below). Dev tools are only a check.
 - A change below the noise is a tie: paired comparison on the same items, sign test, n shown. With 12 attempts only large gains show.
 - Tool contracts, cases and references never enter training. Overlap is checked before every round.
 - Stop supervised rounds after two rounds without a gain. Stop everything when the free period ends (January 7).
