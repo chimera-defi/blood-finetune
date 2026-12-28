@@ -1,6 +1,6 @@
 # Bloodling
 
-**A small open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 101 of 129 test tasks solved, one try each.**
+**An open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 101 of 129 test tasks solved, one try each.**
 
 [Scores](#scores) · [Tokens](#tokens) · [One real task](#one-real-task) · [Where it wins](#where-it-wins-and-where-it-doesnt) · [How](#how-it-was-made) · [Next](#whats-next) · [Try it](#try-it-and-tell-us-what-you-need) · [Details](#details)
 
@@ -9,7 +9,7 @@
   <img src="img/hero-light.svg" alt="Bloodling, a small drop-shaped character. Tasks solved out of 129: 9 before training, 101 after." width="100%">
 </picture>
 
-Bloodling is [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), an open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), fine-tuned on Blood code. Preview, 27 December 2026: it writes single functions, not whole programs yet.
+Bloodling is [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), an open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), fine-tuned on Blood code. Preview, 27 December 2026: it writes single functions, not whole programs yet. "Small" is part of the name: the model has 594 billion parameters, 17 billion of them active at a time, so it runs on several data-center GPUs, not on a laptop.
 
 ## Scores
 
