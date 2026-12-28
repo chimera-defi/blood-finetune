@@ -1,8 +1,8 @@
-# Teaching small open models a language they have barely seen: supervised and reinforcement learning on Blood
+# Teaching open models a language they have barely seen: supervised and reinforcement learning on Blood
 
 Working draft. Numbers come only from SCORES.md; a section marked **open** waits for a run.
 
-**Claim to test.** For a new language with little training data, a few hundred compiler-checked examples plus reinforcement learning on tests gives a small open model that beats larger general models given the language guide, at lower cost per working program.
+**Claim to test.** For a new language with little training data, a few hundred compiler-checked examples plus reinforcement learning on tests gives an open model that beats general models given the language guide, at lower cost per working program.
 
 1. **Introduction.** New languages start with no model support. What a guide in the prompt buys, what it costs, and why training is an alternative.
 2. **Related work.** MultiPL-T (2308.09895), Agnostics (2508.04865), Selective Left-Shift (2607.07748). What each found, and what we took from it.
