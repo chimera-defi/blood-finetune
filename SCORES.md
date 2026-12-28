@@ -1,39 +1,45 @@
 # Scores
 
-129 held-out tasks, one try each. Solved means it compiled with Blood 0.0.22 and passed every hidden test. Made by `release/preview.py` from the answers in results/. Intervals are 95% Wilson score intervals.
+129 held-out tasks, one try each. Solved means it compiled and passed every hidden test; the Blood column is the compiler version that judged the row. Made from the answers in results/. Intervals are 95% Wilson score intervals.
+
+Round 4's 105 against round 3's 101 (both the last pass, no guide) is within run-to-run noise: 11 tasks gained, 7 lost. Against the untrained model with the guide (86), round 4 gained 30 tasks and lost 11 (sign test, p = 0.004).
 
 Round 3's 101 against round 2's 97 (both the last pass, no guide) is within run-to-run noise: 14 tasks gained, 10 lost.
 
-| Model | Stage | Guide in prompt | Solved | 95% interval | Compiled | Solved of 122 | Answers |
-|---|---|---|---|---|---|---|---|
-| Inkling 2 Small | trained, round 2, pass 2 | yes | 107 (83%) | 76-88% | 118 | 102 | [inkling-2-small-r2-pass2-guide](results/inkling-2-small-r2-pass2-guide.jsonl) |
-| Inkling 2 Small | trained, round 3, pass 1 | no | 104 (81%) | 73-87% | 109 | 97 | [inkling-2-small-r3-pass1](results/inkling-2-small-r3-pass1.jsonl) |
-| Inkling 2 Small | trained, round 3, pass 2 | no | 101 (78%) | 70-85% | 111 | 94 | [inkling-2-small-r3-pass2](results/inkling-2-small-r3-pass2.jsonl) |
-| Inkling 2 Small | trained, round 2, pass 1 | no | 100 (78%) | 70-84% | 104 | 93 | [inkling-2-small-r2-pass1](results/inkling-2-small-r2-pass1.jsonl) |
-| Inkling 2 Small | trained, round 2, pass 2 | no | 97 (75%) | 67-82% | 104 | 91 | [inkling-2-small-r2-pass2](results/inkling-2-small-r2-pass2.jsonl) |
-| GLM 5.3 Flash | trained, round 2, pass 2 | no | 91 (71%) | 62-78% | 105 | 86 | [glm-5.3-flash-r2-pass2](results/glm-5.3-flash-r2-pass2.jsonl) |
-| GLM 5.3 Flash | trained, round 2, pass 1 | no | 88 (68%) | 60-76% | 99 | 82 | [glm-5.3-flash-r2-pass1](results/glm-5.3-flash-r2-pass1.jsonl) |
-| Inkling 2 Small | untrained, hosted API | yes | 85 (66%) | 57-74% | 87 | 80 | [inkling-2-small-guide](results/inkling-2-small-guide.jsonl) |
-| DeepSeek V4.1 Flash | untrained, hosted API | yes | 75 (58%) | 50-66% | 75 | 71 | [deepseek-flash-guide](results/deepseek-flash-guide.jsonl) |
-| GLM 5.3 Flash | trained, round 1, pass 2 | no | 68 (53%) | 44-61% | 78 | 67 | [glm-5.3-flash-r1-pass2](results/glm-5.3-flash-r1-pass2.jsonl) |
-| Inkling 2 Small | trained, round 1, pass 2 | no | 68 (53%) | 44-61% | 73 | 65 | [inkling-2-small-r1-pass2](results/inkling-2-small-r1-pass2.jsonl) |
-| Inkling 2 Small | trained, round 1, pass 3 | no | 64 (50%) | 41-58% | 70 | 61 | [inkling-2-small-r1-pass3](results/inkling-2-small-r1-pass3.jsonl) |
-| Inkling 2 Small | trained, round 1, pass 1 | no | 61 (47%) | 39-56% | 64 | 59 | [inkling-2-small-r1-pass1](results/inkling-2-small-r1-pass1.jsonl) |
-| GLM 5.3 Flash | trained, round 1, pass 3 | no | 56 (43%) | 35-52% | 63 | 54 | [glm-5.3-flash-r1-pass3](results/glm-5.3-flash-r1-pass3.jsonl) |
-| GLM 5.3 Flash | trained, round 1, pass 1 | no | 49 (38%) | 30-47% | 59 | 47 | [glm-5.3-flash-r1-pass1](results/glm-5.3-flash-r1-pass1.jsonl) |
-| GLM 5.3 | untrained, hosted API | yes | 42 (33%) | 25-41% | 47 | 42 | [glm-5.3-guide](results/glm-5.3-guide.jsonl) |
-| Inkling 2 Small | untrained, same setup as training, answers at once | yes | 37 (29%) | 22-37% | 39 | 36 | [inkling-2-small-untrained-direct-guide](results/inkling-2-small-untrained-direct-guide.jsonl) |
-| GLM 5.3 Flash | untrained, hosted API | yes | 28 (22%) | 15-30% | 30 | 28 | [glm-5.3-flash-guide](results/glm-5.3-flash-guide.jsonl) |
-| GLM 5.3 Flash | untrained, same setup as training, thinks first | no | 12 (9%) | 5-16% | 12 | 12 | [glm-5.3-flash-untrained-think](results/glm-5.3-flash-untrained-think.jsonl) |
-| Inkling 2 Small | untrained, same setup as training, thinks first | no | 12 (9%) | 5-16% | 12 | 12 | [inkling-2-small-untrained-think](results/inkling-2-small-untrained-think.jsonl) |
-| Inkling 2 Small | untrained, hosted API | no | 10 (8%) | 4-14% | 11 | 10 | [inkling-2-small-noguide](results/inkling-2-small-noguide.jsonl) |
-| Inkling 2 Small | untrained, same setup as training, answers at once | no | 9 (7%) | 4-13% | 10 | 9 | [inkling-2-small-untrained-direct](results/inkling-2-small-untrained-direct.jsonl) |
-| DeepSeek V4.1 Flash | untrained, hosted API | no | 9 (7%) | 4-13% | 9 | 9 | [deepseek-flash-noguide](results/deepseek-flash-noguide.jsonl) |
-| GLM 5.3 Flash | untrained, hosted API | no | 7 (5%) | 3-11% | 7 | 7 | [glm-5.3-flash-noguide](results/glm-5.3-flash-noguide.jsonl) |
-| GLM 5.3 | untrained, hosted API | no | 6 (5%) | 2-10% | 7 | 6 | [glm-5.3-noguide](results/glm-5.3-noguide.jsonl) |
-| GLM 5.3 Flash | untrained, same setup as training, answers at once | no | 4 (3%) | 1-8% | 4 | 4 | [glm-5.3-flash-untrained-direct](results/glm-5.3-flash-untrained-direct.jsonl) |
+| Model | Stage | Guide in prompt | Solved | 95% interval | Compiled | Solved of 122 | Blood | Answers |
+|---|---|---|---|---|---|---|---|---|
+| Inkling 2 Small | trained, round 4, pass 1 | no | 107 (83%) | 76-88% | 114 | 100 | 0.0.24 | [inkling-2-small-r4-pass1](results/inkling-2-small-r4-pass1.jsonl) |
+| Inkling 2 Small | trained, round 2, pass 2 | yes | 107 (83%) | 76-88% | 118 | 102 | 0.0.22 | [inkling-2-small-r2-pass2-guide](results/inkling-2-small-r2-pass2-guide.jsonl) |
+| Inkling 2 Small | trained, round 4, pass 2 | no | 105 (81%) | 74-87% | 112 | 98 | 0.0.24 | [inkling-2-small-r4-pass2](results/inkling-2-small-r4-pass2.jsonl) |
+| Inkling 2 Small | trained, round 3, pass 1 | no | 104 (81%) | 73-87% | 109 | 97 | 0.0.22 | [inkling-2-small-r3-pass1](results/inkling-2-small-r3-pass1.jsonl) |
+| Inkling 2 Small | trained, round 3, pass 2 | no | 101 (78%) | 70-85% | 111 | 94 | 0.0.22 | [inkling-2-small-r3-pass2](results/inkling-2-small-r3-pass2.jsonl) |
+| Inkling 2 Small | trained, round 2, pass 1 | no | 100 (78%) | 70-84% | 104 | 93 | 0.0.22 | [inkling-2-small-r2-pass1](results/inkling-2-small-r2-pass1.jsonl) |
+| Inkling 2 Small | trained, round 2, pass 2 | no | 97 (75%) | 67-82% | 104 | 91 | 0.0.22 | [inkling-2-small-r2-pass2](results/inkling-2-small-r2-pass2.jsonl) |
+| GLM 5.3 Flash | trained, round 2, pass 2 | no | 91 (71%) | 62-78% | 105 | 86 | 0.0.22 | [glm-5.3-flash-r2-pass2](results/glm-5.3-flash-r2-pass2.jsonl) |
+| GLM 5.3 Flash | trained, round 2, pass 1 | no | 88 (68%) | 60-76% | 99 | 82 | 0.0.22 | [glm-5.3-flash-r2-pass1](results/glm-5.3-flash-r2-pass1.jsonl) |
+| Inkling 2 Small | untrained, hosted API | yes | 86 (67%) | 58-74% | 88 | 81 | 0.0.25 | [inkling-2-small-guide](results/inkling-2-small-guide.jsonl) |
+| DeepSeek V4.1 Flash | untrained, hosted API | yes | 75 (58%) | 50-66% | 75 | 71 | 0.0.22 | [deepseek-flash-guide](results/deepseek-flash-guide.jsonl) |
+| GLM 5.3 Flash | trained, round 1, pass 2 | no | 68 (53%) | 44-61% | 78 | 67 | 0.0.22 | [glm-5.3-flash-r1-pass2](results/glm-5.3-flash-r1-pass2.jsonl) |
+| Inkling 2 Small | trained, round 1, pass 2 | no | 68 (53%) | 44-61% | 73 | 65 | 0.0.22 | [inkling-2-small-r1-pass2](results/inkling-2-small-r1-pass2.jsonl) |
+| Inkling 2 Small | trained, round 1, pass 3 | no | 64 (50%) | 41-58% | 70 | 61 | 0.0.22 | [inkling-2-small-r1-pass3](results/inkling-2-small-r1-pass3.jsonl) |
+| Inkling 2 Small | trained, round 1, pass 1 | no | 61 (47%) | 39-56% | 64 | 59 | 0.0.22 | [inkling-2-small-r1-pass1](results/inkling-2-small-r1-pass1.jsonl) |
+| GLM 5.3 Flash | trained, round 1, pass 3 | no | 56 (43%) | 35-52% | 63 | 54 | 0.0.22 | [glm-5.3-flash-r1-pass3](results/glm-5.3-flash-r1-pass3.jsonl) |
+| GLM 5.3 Flash | trained, round 1, pass 1 | no | 49 (38%) | 30-47% | 59 | 47 | 0.0.22 | [glm-5.3-flash-r1-pass1](results/glm-5.3-flash-r1-pass1.jsonl) |
+| GLM 5.3 | untrained, hosted API | yes | 42 (33%) | 25-41% | 47 | 42 | 0.0.22 | [glm-5.3-guide](results/glm-5.3-guide.jsonl) |
+| Inkling 2 Small | untrained, same setup as training, answers at once | yes | 37 (29%) | 22-37% | 39 | 36 | 0.0.22 | [inkling-2-small-untrained-direct-guide](results/inkling-2-small-untrained-direct-guide.jsonl) |
+| GLM 5.3 Flash | untrained, hosted API | yes | 28 (22%) | 15-30% | 30 | 28 | 0.0.22 | [glm-5.3-flash-guide](results/glm-5.3-flash-guide.jsonl) |
+| GLM 5.3 Flash | untrained, same setup as training, thinks first | no | 12 (9%) | 5-16% | 12 | 12 | 0.0.22 | [glm-5.3-flash-untrained-think](results/glm-5.3-flash-untrained-think.jsonl) |
+| Inkling 2 Small | untrained, same setup as training, thinks first | no | 12 (9%) | 5-16% | 12 | 12 | 0.0.22 | [inkling-2-small-untrained-think](results/inkling-2-small-untrained-think.jsonl) |
+| Inkling 2 Small | untrained, hosted API | no | 10 (8%) | 4-14% | 11 | 10 | 0.0.22 | [inkling-2-small-noguide](results/inkling-2-small-noguide.jsonl) |
+| Inkling 2 Small | untrained, same setup as training, answers at once | no | 9 (7%) | 4-13% | 10 | 9 | 0.0.22 | [inkling-2-small-untrained-direct](results/inkling-2-small-untrained-direct.jsonl) |
+| DeepSeek V4.1 Flash | untrained, hosted API | no | 9 (7%) | 4-13% | 9 | 9 | 0.0.22 | [deepseek-flash-noguide](results/deepseek-flash-noguide.jsonl) |
+| GLM 5.3 Flash | untrained, hosted API | no | 7 (5%) | 3-11% | 7 | 7 | 0.0.22 | [glm-5.3-flash-noguide](results/glm-5.3-flash-noguide.jsonl) |
+| GLM 5.3 | untrained, hosted API | no | 6 (5%) | 2-10% | 7 | 6 | 0.0.22 | [glm-5.3-noguide](results/glm-5.3-noguide.jsonl) |
+| GLM 5.3 Flash | untrained, same setup as training, answers at once | no | 4 (3%) | 1-8% | 4 | 4 | 0.0.22 | [glm-5.3-flash-untrained-direct](results/glm-5.3-flash-untrained-direct.jsonl) |
 
-Solved of 122 leaves out 7 tasks that a reading on 2026-12-28 found too close to training material ([METHOD.md](METHOD.md), point 3). On those 122, round 3's last pass solves 94 (77%, against 78% on all 129).
+Solved of 122 leaves out 7 tasks that a reading on 2026-12-28 found too close to training material ([METHOD.md](METHOD.md), point 3). On those 122, round 4's last pass solves 98 (80%, against 81% on all 129).
+
+The answers of the untrained model (no guide and guide), round 2 (both), round 3, round 4 and DeepSeek with the guide, last pass of each, were judged again on Blood 0.0.24 and 0.0.25: the counts are the same, except that the untrained model with the guide solves 86 (85 on 0.0.22). That row shows 86.
 
 ## Tokens per solved task
 
@@ -42,24 +48,37 @@ All tokens over all 129 tries (prompt and reply, thinking included), divided by 
 | Model | Guide in prompt | Solved | Tokens per solved task |
 |---|---|---|---|
 | Inkling 2 Small, untrained, answers at once | no | 9 of 129 | 9,389 |
-| Inkling 2 Small, untrained, hosted API, thinks first | yes | 85 of 129 | 31,889 |
+| Inkling 2 Small, untrained, hosted API, thinks first | yes | 86 of 129 | 31,519 |
+| Bloodling (trained, round 4, pass 2) | no | 105 of 129 | 727 |
 | Bloodling (trained, round 3, pass 2) | no | 101 of 129 | 743 |
 | Bloodling (trained, round 2, pass 2) | no | 97 of 129 | 781 |
 | DeepSeek V4.1 Flash, untrained, hosted API, thinks first | yes | 75 of 129 | 46,199 |
 
-On the 122 tasks: Bloodling round 3 766, untrained with the guide 32,074 (42 times as many), untrained without it 8,982 (12 times as many).
+On the 122 tasks: Bloodling round 4 748, untrained with the guide 31,678 (42 times as many), untrained without it 8,982 (12 times as many).
 
 ## Whole programs: public problems
 
-The first 100 Ag-LiveCodeBench-X problems (read input, print the answer), one try each. The untrained run that answers at once has 88 of them scored.
+The first 100 Ag-LiveCodeBench-X problems (read input, print the answer), one try each. The untrained run that answers at once with the guide has 88 of them scored. "Hosted" is a different setup from the rest.
 
-| Model | How it answers | Language | Guide in prompt | Solved | Compiled | Mean reply tokens | Answers |
-|---|---|---|---|---|---|---|---|
-| Bloodling, round 2 | answers at once | Blood | no | 0 of 100 | 0 | 619 | [bloodling-blood](results/public/bloodling-blood.jsonl) |
-| Bloodling, round 2 | answers at once | Blood | yes | 4 of 100 | 13 | 592 | [bloodling-blood-guide](results/public/bloodling-blood-guide.jsonl) |
-| Bloodling, round 2 | answers at once | Python | no | 63 of 100 | 100 | 519 | [bloodling-python](results/public/bloodling-python.jsonl) |
-| untrained Inkling 2 Small | thinks first | Blood | yes | 46 of 100 | 50 | 6,436 | [inkling-2-small-untrained-guide-think](results/public/inkling-2-small-untrained-guide-think.jsonl) |
-| untrained Inkling 2 Small | answers at once | Blood | yes | 3 of 88 | 6 | 1,385 | [inkling-2-small-untrained-guide-direct](results/public/inkling-2-small-untrained-guide-direct.jsonl) |
+Same setup, guide in the prompt, thinking first at effort 0.2, Blood 0.0.25: the untrained model solves 45, Bloodling after round 4 solves 65 (28 gained, 8 lost, exact sign test p = 0.0012). Replies stop at 12,000 tokens. At effort 0.9 round 3 solves 72 and round 4 68; the untrained model ran into that cap on 35 of its first 48 answers and the run was stopped, with 10 of the 48 solved.
+
+| Model | How it answers | Language | Guide in prompt | Solved | Compiled | Mean reply tokens | Blood | Answers |
+|---|---|---|---|---|---|---|---|---|
+| Bloodling, round 4 | answers at once | Blood | no | 20 of 100 | 39 | 725 | 0.0.24 | [bloodling-r4-blood](results/public/bloodling-r4-blood.jsonl) |
+| Bloodling, round 4 | answers at once | Python | no | 60 of 100 | 99 | 758 | 0.0.24 | [bloodling-r4-python](results/public/bloodling-r4-python.jsonl) |
+| Bloodling, round 3 | answers at once | Blood | no | 10 of 100 | 23 | 659 | 0.0.22 | [bloodling-r3-blood](results/public/bloodling-r3-blood.jsonl) |
+| Bloodling, round 3 | answers at once | Python | no | 57 of 100 | 100 | 515 | 0.0.22 | [bloodling-r3-python](results/public/bloodling-r3-python.jsonl) |
+| Bloodling, round 4 | thinks first, effort 0.2 | Blood | yes | 65 of 100 | 79 | 4,173 | 0.0.25 | [bloodling-r4-guide-think-e02](results/public/bloodling-r4-guide-think-e02.jsonl) |
+| untrained Inkling 2 Small | thinks first, effort 0.2 | Blood | yes | 45 of 100 | 47 | 6,638 | 0.0.25 | [inkling-2-small-untrained-guide-think-e02](results/public/inkling-2-small-untrained-guide-think-e02.jsonl) |
+| Bloodling, round 3 | thinks first, effort 0.9 | Blood | yes | 72 of 100 | 83 | 5,212 | 0.0.24 | [bloodling-r3-guide-think-e09](results/public/bloodling-r3-guide-think-e09.jsonl) |
+| Bloodling, round 4 | thinks first, effort 0.9 | Blood | yes | 68 of 100 | 80 | 5,651 | 0.0.24 | [bloodling-r4-guide-think-e09](results/public/bloodling-r4-guide-think-e09.jsonl) |
+| untrained Inkling 2 Small | thinks first, effort 0.9, stopped early | Blood | yes | 10 of 48 | 10 | 11,153 | 0.0.24 | [inkling-2-small-untrained-guide-think-e09](results/public/inkling-2-small-untrained-guide-think-e09.jsonl) |
+| Bloodling, round 2 | answers at once | Blood | no | 0 of 100 | 0 | 619 | 0.0.22 | [bloodling-blood](results/public/bloodling-blood.jsonl) |
+| Bloodling, round 2 | answers at once | Blood | yes | 4 of 100 | 13 | 592 | 0.0.22 | [bloodling-blood-guide](results/public/bloodling-blood-guide.jsonl) |
+| Bloodling, round 2 | answers at once | Python | no | 63 of 100 | 100 | 519 | 0.0.22 | [bloodling-python](results/public/bloodling-python.jsonl) |
+| untrained Inkling 2 Small | hosted API, thinks first | Blood | yes | 46 of 100 | 50 | 6,436 | 0.0.22 | [inkling-2-small-untrained-guide-think](results/public/inkling-2-small-untrained-guide-think.jsonl) |
+| untrained Inkling 2 Small | answers at once | Blood | no | 0 of 100 | 0 | 1,402 | 0.0.22 | [inkling-2-small-untrained-direct](results/public/inkling-2-small-untrained-direct.jsonl) |
+| untrained Inkling 2 Small | answers at once | Blood | yes | 3 of 88 | 6 | 1,385 | 0.0.22 | [inkling-2-small-untrained-guide-direct](results/public/inkling-2-small-untrained-guide-direct.jsonl) |
 
 ## Whole programs: dev tools
 
@@ -67,6 +86,8 @@ Four small command-line tools, three attempts each, up to 10 tries an attempt. S
 
 | Model | How it answers | Guide in prompt | Solved | Attempts |
 |---|---|---|---|---|
+| Bloodling, round 4 | answers at once | no | 0 of 12 | [tools-bloodling-r4](results/public/tools-bloodling-r4.jsonl) |
+| Bloodling, round 4 | answers at once | yes | 1 of 12 | [tools-bloodling-r4-guide](results/public/tools-bloodling-r4-guide.jsonl) |
 | Bloodling, round 2 | answers at once | no | 0 of 12 | [tools-bloodling](results/public/tools-bloodling.jsonl) |
 | Bloodling, round 2 | answers at once | yes | 0 of 12 | [tools-bloodling-guide](results/public/tools-bloodling-guide.jsonl) |
 | untrained Inkling 2 Small | hosted API, thinking set to none, long replies | yes | 8 of 12 | [tools-inkling-2-small-untrained-guide](results/public/tools-inkling-2-small-untrained-guide.jsonl) |

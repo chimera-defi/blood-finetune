@@ -1,39 +1,39 @@
 # Bloodling
 
-**An open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 101 of 129 test tasks solved, one try each.** Without 7 tasks found [too close to training material](METHOD.md), it is 9 to 94 of 122.
+**An open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 105 of 129 test tasks solved, one try each.** Without 7 tasks found [too close to training material](METHOD.md), it is 9 to 98 of 122.
 
 [Scores](#scores) · [Tokens](#tokens) · [One real task](#one-real-task) · [Where it wins](#where-it-wins-and-where-it-doesnt) · [How](#how-it-was-made) · [Next](#whats-next) · [Try it](#try-it-and-tell-us-what-you-need) · [Details](#details)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/hero-dark.svg">
-  <img src="img/hero-light.svg" alt="Bloodling, a small drop-shaped character. Tasks solved out of 129: 9 before training, 101 after." width="100%">
+  <img src="img/hero-light.svg" alt="Bloodling, a small drop-shaped character. Tasks solved out of 129: 9 before training, 105 after." width="100%">
 </picture>
 
-Bloodling is [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), an open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), fine-tuned on Blood code. Preview, 27 December 2026: it writes single functions, not whole programs yet. "Small" is part of the name: the model has 594 billion parameters, 17 billion of them active at a time, so it runs on several data-center GPUs, not on a laptop.
+Bloodling is [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), an open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), fine-tuned on Blood code. Preview, 28 December 2026, round 4: it is strongest on single functions; whole programs are still weak. "Small" is part of the name: the model has 594 billion parameters, 17 billion of them active at a time, so it runs on several data-center GPUs, not on a laptop.
 
 ## Scores
 
-With a 47,000-character [language guide](GUIDE.md) in every prompt, the untrained model solves 85. After round 3, Bloodling solves 101 without it. After round 2 it solved 97 without it and 107 with it; round 3 has not been scored with the guide.
+With a 47,000-character [language guide](GUIDE.md) in every prompt, the untrained model solves 86. After round 4, Bloodling solves 105 without it. After round 2 it solved 97 without it and 107 with it; rounds 3 and 4 have not been scored with the guide on these tasks.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/scores-dark.svg">
-  <img src="img/scores-light.svg" alt="Bar chart of tasks solved out of 129, one try each. Bloodling round 2 with the guide: 107. Bloodling round 3, no guide: 101. GLM 5.3 Flash, trained in round 2, no guide: 91. Inkling 2 Small, untrained, with the guide: 85. DeepSeek V4.1 Flash, untrained, with the guide: 75. GLM 5.3 Flash, untrained, with the guide: 28. Inkling 2 Small, untrained, no guide: 9." width="100%">
+  <img src="img/scores-light.svg" alt="Bar chart of tasks solved out of 129, one try each. Bloodling round 2 with the guide: 107. Bloodling round 4, no guide: 105. GLM 5.3 Flash, trained in round 2, no guide: 91. Inkling 2 Small, untrained, with the guide: 86. DeepSeek V4.1 Flash, untrained, with the guide: 75. GLM 5.3 Flash, untrained, with the guide: 28. Inkling 2 Small, untrained, no guide: 9." width="100%">
 </picture>
 
 Each dot is one task. It counts only if the answer compiles and passes every hidden test.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/grid-dark.svg">
-  <img src="img/grid-light.svg" alt="Three grids of 129 dots, one dot per task, filled when solved. Before training: 9. Untrained with the guide: 85. Bloodling, no guide: 101." width="100%">
+  <img src="img/grid-light.svg" alt="Three grids of 129 dots, one dot per task, filled when solved. Before training: 9. Untrained with the guide: 86. Bloodling, no guide: 105." width="100%">
 </picture>
 
 ## Tokens
 
-With no guide to read, each answer takes 97% fewer tokens, prompt and reply together. Per solved task, failed tries included, that is 743 tokens, against 31,889 for the untrained model with the guide, which thinks before it answers: 43 times fewer.
+With no guide to read, each answer takes 97% fewer tokens, prompt and reply together. Per solved task, failed tries included, that is 727 tokens, against 31,519 for the untrained model with the guide, which thinks before it answers: 43 times fewer.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/tokens-dark.svg">
-  <img src="img/tokens-light.svg" alt="Tokens per answer, prompt plus reply, drawn to scale. Untrained with the guide: 21,012. Bloodling: 582." width="100%">
+  <img src="img/tokens-light.svg" alt="Tokens per answer, prompt plus reply, drawn to scale. Untrained with the guide: 21,012. Bloodling: 592." width="100%">
 </picture>
 
 ## One real task
@@ -77,13 +77,13 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/kinds-dark.svg">
-  <img src="img/kinds-light.svg" alt="Tasks solved by kind, Bloodling against the untrained model with the guide. 92 general algorithm tasks: 70 against 57. 37 tasks on Blood features: 31 against 28, level." width="100%">
+  <img src="img/kinds-light.svg" alt="Tasks solved by kind, Bloodling against the untrained model with the guide. 92 general algorithm tasks: 73 against 58. 37 tasks on Blood features: 32 against 28, level." width="100%">
 </picture>
 
-- Against the untrained model with the guide, round 3 Bloodling won 27 tasks and lost 11 (sign test, p = 0.01).
-- With the guide in both prompts, round 2 Bloodling won 29 tasks and lost 7 against the untrained model.
-- From round 2 to round 3, 97 to 101 is within run-to-run noise: 14 tasks gained, 10 lost.
-- These are single functions, not whole programs. On the public problems the untrained model, [thinking first](SCORES.md#whole-programs-public-problems), is still better.
+- Against the untrained model with the guide, round 4 Bloodling won 30 tasks and lost 11 (sign test, p = 0.004).
+- With the guide in both prompts, round 2 Bloodling won 28 tasks and lost 7 against the untrained model.
+- From round 3 to round 4, 101 to 105 is within run-to-run noise: 11 tasks gained, 7 lost.
+- These are single functions. Whole programs are weaker: answering at once without the guide, round 4 solves 20 of 100 public problems in Blood (60 in Python), against 0 in Blood before training. With the guide and thinking first it solves 65, against 45 for the untrained model [in the same setup](SCORES.md#whole-programs-public-problems).
 - DeepSeek V4.1 Flash wrote the tasks and the training answers. Outside tasks may be harder.
 - We have not tested the largest commercial models.
 
@@ -94,15 +94,15 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
   <img src="img/how-light.svg" alt="How Bloodling was trained: set 302 small tasks with tests, let the Blood compiler and tests mark the answers, train on the passes plus public code, test on 129 new tasks, then go again." width="100%">
 </picture>
 
-It learned from 302 small tasks with checked answers, 96 fix-the-error examples and 600 functions from public Blood code. Round 3 added 150 solved whole programs and 50 repaired ones, and trained with 300 other public functions. The test tasks were never trained on as written; [METHOD.md](METHOD.md) lists 7 that are close to training material.
+Rounds 1 and 2 taught it 302 small tasks with checked answers, 96 fix-the-error examples and 600 functions from public Blood code. Round 3 added 150 solved whole programs and 50 repaired ones; round 4 had 324 and 84. Each of those two also trained with 300 other public functions. The test tasks were never trained on as written; [METHOD.md](METHOD.md) lists 7 that are close to training material.
 
 ## What's next
 
-Whole programs. Round 3 trained on solved programs and repairs; its whole-program scores are not in yet. Reinforcement learning on whole programs has not run yet. We hope it helps; we have no result to show.
+Whole programs. On the first 100 public problems, answering at once, Blood solves went from 10 after round 3 to 20 after round 4. Reinforcement learning on whole programs: the first run started on 28 December 2026 and has not been scored. We hope it helps; we have no result to show.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
-  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs and repairs are trained and being scored, then reinforcement learning on whole programs (not run yet), existing Blood packages, fast code and fewer tokens." width="100%">
+  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (first run started, not scored yet), existing Blood packages, fast code and fewer tokens." width="100%">
 </picture>
 
 ## Try it, and tell us what you need
@@ -122,11 +122,12 @@ How does Blood compare with another new language? [Blood and CleverLang, side by
 
 | Model | Guide in prompt | Solved, one try |
 |---|---|---|
-| **Bloodling (Inkling 2 Small, trained), round 3** | no | **101 of 129 (78%)** |
+| **Bloodling (Inkling 2 Small, trained), round 4** | no | **105 of 129 (81%)** |
+| **Bloodling, round 3** | no | **101 of 129 (78%)** |
 | **Bloodling, round 2** | yes | **107 of 129 (83%)** |
 | **Bloodling, round 2** | no | **97 of 129 (75%)** |
 | GLM 5.3 Flash, trained, round 2 | no | 91 (71%) |
-| Inkling 2 Small, untrained | yes | 85 (66%) |
+| Inkling 2 Small, untrained | yes | 86 (67%) |
 | Inkling 2 Small, untrained, answers at once | yes | 37 (29%) |
 | DeepSeek V4.1 Flash, untrained | yes | 75 (58%) |
 | GLM 5.3, untrained | yes | 42 (33%) |
@@ -140,7 +141,7 @@ How does Blood compare with another new language? [Blood and CleverLang, side by
 | Tokens per answer | Prompt | Reply | Total |
 |---|---|---|---|
 | Untrained, with the guide | 18,928 | 2,085 | 21,012 |
-| Bloodling, round 3 | 272 | 310 | 582 |
+| Bloodling, round 4 | 272 | 320 | 592 |
 
 With the guide in its prompt, round 2 Bloodling reads the guide for every answer and replies with 301 tokens on average.
 
@@ -149,9 +150,9 @@ With the guide in its prompt, round 2 Bloodling reads the guide for every answer
 <details>
 <summary><b>How the training went</b></summary>
 
-- **Method:** LoRA adapters, which are small add-ons to a model's weights. We trained two open models this way, in two rounds, then gave Inkling a third.
-- **Test:** Blood 0.0.22 compiles each answer and runs the hidden tests.
-- **What seems to matter:** more checked tasks. Round 1 had 18 and Inkling peaked at 68 solved. Round 2 had 302 and reached 97 to 100. Round 3 reached 101 to 104.
+- **Method:** LoRA adapters, which are small add-ons to a model's weights. We trained two open models this way, in two rounds, then gave Inkling a third and a fourth.
+- **Test:** Blood compiles each answer and runs the hidden tests: 0.0.22 for rounds 1 to 3, 0.0.24 for round 4. [SCORES.md](SCORES.md) names the version for every row.
+- **What seems to matter:** more checked tasks. Round 1 had 18 and Inkling peaked at 68 solved. Round 2 had 302 and reached 97 to 100. Round 3 reached 101 to 104 and round 4, with more programs, 105 to 107.
 - Round 2 also added the fixes, new functions and more training, so the tasks don't get all the credit.
 - A third pass over the small round 1 set helped neither model.
 - DeepSeek V4.1 Flash wrote the answers with the guide in its prompt and several tries at each task.
@@ -163,10 +164,10 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 <details>
 <summary><b>Limits, in full</b></summary>
 
-- The trained scores are from the last training pass, not the best one. A pass earlier, Inkling had 104 in round 3 and 100 in round 2; both differences are within the noise.
+- The trained scores are from the last training pass, not the best one. A pass earlier, Inkling had 107 in round 4, 104 in round 3 and 100 in round 2; all three differences are within the noise.
 - The training and test tasks came from the same generator. Topics were kept apart, but outside tasks may be harder.
-- One of the 600 public functions of rounds 1 and 2, `lower_bound`, shares its name with a test task. That could affect one result.
-- GLM's round 2 score of 91 against untrained Inkling's 85 is a tie.
+- One of the public functions of rounds 1 and 2, `lower_bound`, shares its name with a test task. That could affect one result.
+- GLM's round 2 score of 91 against untrained Inkling's 86 is a tie.
 - The untrained models that think first, run in our own training setup without the guide, were stopped at 12,000 tokens. That cut off 10 of Inkling's 129 answers, leaving them with no code, and 23 of GLM 5.3 Flash's. In the hosted runs on our 129 tasks, answers cut off at 12,000 were asked again with a higher limit. On the public problems, the hosted untrained Inkling kept that limit: it cut off 17 of 100 answers, 16 with no code.
 
 </details>
@@ -174,11 +175,11 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 <details>
 <summary><b>The next round</b></summary>
 
-- **Whole programs are not solved yet.** Four small command-line tools, three attempts each, up to 10 tries an attempt: round 2 Bloodling solved 0 of 12, with or without the guide.
-- **100 public problems** that read input and print an answer: round 2 Bloodling solved 0 without the guide, 4 with it ([answers](SCORES.md#whole-programs-public-problems)).
-- **The untrained model does better here.** With the guide it solved 8 of 12 tool attempts and 46 of 100 problems, against round 2 Bloodling's 0 and 4. The setups differ: on the problems the untrained model thought first and used far more tokens (about 6,400 per problem against 590); on the tools it ran on the hosted API with thinking set to none, and its replies were long. Bloodling answers at once. We think that is the main reason and are testing it next. Untrained and answering at once, it solved 3 of 88 scored.
-- **Round 3** added 150 solved whole programs and 50 repairs, on Inkling only. Its whole-program scores are not in yet.
-- **Reinforcement learning on whole programs** comes after. So far only a two-step trial of the machinery has run.
+- **Whole programs are not solved yet.** Four small command-line tools, three attempts each, up to 10 tries an attempt: round 4 Bloodling solved 1 of 12 with the guide and 0 without; round 2 solved 0.
+- **100 public problems** that read input and print an answer: answering at once without the guide, round 2 Bloodling solved 0, round 3 10 and round 4 20 ([answers](SCORES.md#whole-programs-public-problems)).
+- **With the guide and thinking first**, round 4 solves 65 of the 100 and the untrained model 45 in the same setup. The older hosted untrained run, a different setup, solved 46.
+- **On the dev tools the untrained model does better:** 8 of 12 attempts on the hosted API with thinking set to none and long replies; Bloodling answers at once.
+- **Reinforcement learning on whole programs** comes after. The first run started on 28 December 2026 and has not been scored.
 - **Four goals:** right on the first try, fast programs, existing packages instead of rewritten code, and few tokens per working result. [EVAL.md](EVAL.md) says how we score them.
 
 </details>
@@ -202,7 +203,7 @@ To check any score again:
 python3 code/rescore.py results/FILE.jsonl
 ```
 
-It needs Linux, bubblewrap and Blood 0.0.22 in `~/.blood/bin`, or its path in `BLOOD_BIN`.
+It needs Linux, bubblewrap and the Blood version SCORES.md names for the row, in `~/.blood/bin`, or its path in `BLOOD_BIN`.
 
 </details>
 

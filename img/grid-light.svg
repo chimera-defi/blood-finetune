@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-label="129 tasks: 9 solved before, 85 with the guide, 101 by Bloodling" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-label="129 tasks: 9 solved before, 86 with the guide, 105 by Bloodling" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <text x="0" y="50" font-size="58" font-weight="800" fill="#1f2328" text-anchor="start">9</text>
 <text x="0" y="84" font-size="26" font-weight="700" fill="#1f2328" text-anchor="start">Before</text>
 <text x="0" y="113" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">no guide</text>
@@ -103,11 +103,11 @@
 <circle cx="209" cy="302" r="7.5" fill="#e6e9ed"/>
 <circle cx="9" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="29" cy="322" r="7.5" fill="#e6e9ed"/>
-<circle cx="49" cy="322" r="7.5" fill="#6e7f94"/>
+<circle cx="49" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="69" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="89" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="109" cy="322" r="7.5" fill="#e6e9ed"/>
-<circle cx="129" cy="322" r="7.5" fill="#e6e9ed"/>
+<circle cx="129" cy="322" r="7.5" fill="#6e7f94"/>
 <circle cx="149" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="169" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="189" cy="322" r="7.5" fill="#e6e9ed"/>
@@ -131,7 +131,7 @@
 <circle cx="109" cy="362" r="7.5" fill="#e6e9ed"/>
 <circle cx="129" cy="362" r="7.5" fill="#e6e9ed"/>
 <circle cx="149" cy="362" r="7.5" fill="#e6e9ed"/>
-<text x="250" y="50" font-size="58" font-weight="800" fill="#1f2328" text-anchor="start">85</text>
+<text x="250" y="50" font-size="58" font-weight="800" fill="#1f2328" text-anchor="start">86</text>
 <text x="250" y="84" font-size="26" font-weight="700" fill="#1f2328" text-anchor="start">With the guide</text>
 <text x="250" y="113" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">untrained</text>
 <circle cx="259" cy="142" r="7.5" fill="#6e7f94"/>
@@ -208,7 +208,7 @@
 <circle cx="359" cy="262" r="7.5" fill="#6e7f94"/>
 <circle cx="379" cy="262" r="7.5" fill="#6e7f94"/>
 <circle cx="399" cy="262" r="7.5" fill="#6e7f94"/>
-<circle cx="419" cy="262" r="7.5" fill="#e6e9ed"/>
+<circle cx="419" cy="262" r="7.5" fill="#6e7f94"/>
 <circle cx="439" cy="262" r="7.5" fill="#e6e9ed"/>
 <circle cx="459" cy="262" r="7.5" fill="#e6e9ed"/>
 <circle cx="259" cy="282" r="7.5" fill="#e6e9ed"/>
@@ -235,10 +235,10 @@
 <circle cx="459" cy="302" r="7.5" fill="#e6e9ed"/>
 <circle cx="259" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="279" cy="322" r="7.5" fill="#e6e9ed"/>
-<circle cx="299" cy="322" r="7.5" fill="#6e7f94"/>
-<circle cx="319" cy="322" r="7.5" fill="#6e7f94"/>
-<circle cx="339" cy="322" r="7.5" fill="#6e7f94"/>
-<circle cx="359" cy="322" r="7.5" fill="#6e7f94"/>
+<circle cx="299" cy="322" r="7.5" fill="#e6e9ed"/>
+<circle cx="319" cy="322" r="7.5" fill="#e6e9ed"/>
+<circle cx="339" cy="322" r="7.5" fill="#e6e9ed"/>
+<circle cx="359" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="379" cy="322" r="7.5" fill="#6e7f94"/>
 <circle cx="399" cy="322" r="7.5" fill="#6e7f94"/>
 <circle cx="419" cy="322" r="7.5" fill="#6e7f94"/>
@@ -246,10 +246,10 @@
 <circle cx="459" cy="322" r="7.5" fill="#6e7f94"/>
 <circle cx="259" cy="342" r="7.5" fill="#6e7f94"/>
 <circle cx="279" cy="342" r="7.5" fill="#6e7f94"/>
-<circle cx="299" cy="342" r="7.5" fill="#e6e9ed"/>
-<circle cx="319" cy="342" r="7.5" fill="#e6e9ed"/>
-<circle cx="339" cy="342" r="7.5" fill="#e6e9ed"/>
-<circle cx="359" cy="342" r="7.5" fill="#e6e9ed"/>
+<circle cx="299" cy="342" r="7.5" fill="#6e7f94"/>
+<circle cx="319" cy="342" r="7.5" fill="#6e7f94"/>
+<circle cx="339" cy="342" r="7.5" fill="#6e7f94"/>
+<circle cx="359" cy="342" r="7.5" fill="#6e7f94"/>
 <circle cx="379" cy="342" r="7.5" fill="#e6e9ed"/>
 <circle cx="399" cy="342" r="7.5" fill="#e6e9ed"/>
 <circle cx="419" cy="342" r="7.5" fill="#e6e9ed"/>
@@ -263,7 +263,7 @@
 <circle cx="359" cy="362" r="7.5" fill="#e6e9ed"/>
 <circle cx="379" cy="362" r="7.5" fill="#e6e9ed"/>
 <circle cx="399" cy="362" r="7.5" fill="#e6e9ed"/>
-<text x="500" y="50" font-size="58" font-weight="800" fill="#cf222e" text-anchor="start">101</text>
+<text x="500" y="50" font-size="58" font-weight="800" fill="#cf222e" text-anchor="start">105</text>
 <text x="500" y="84" font-size="26" font-weight="700" fill="#1f2328" text-anchor="start">Bloodling</text>
 <text x="500" y="113" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">no guide</text>
 <circle cx="509" cy="142" r="7.5" fill="#cf222e"/>
@@ -367,10 +367,10 @@
 <circle cx="709" cy="302" r="7.5" fill="#cf222e"/>
 <circle cx="509" cy="322" r="7.5" fill="#cf222e"/>
 <circle cx="529" cy="322" r="7.5" fill="#cf222e"/>
-<circle cx="549" cy="322" r="7.5" fill="#e6e9ed"/>
-<circle cx="569" cy="322" r="7.5" fill="#e6e9ed"/>
-<circle cx="589" cy="322" r="7.5" fill="#e6e9ed"/>
-<circle cx="609" cy="322" r="7.5" fill="#e6e9ed"/>
+<circle cx="549" cy="322" r="7.5" fill="#cf222e"/>
+<circle cx="569" cy="322" r="7.5" fill="#cf222e"/>
+<circle cx="589" cy="322" r="7.5" fill="#cf222e"/>
+<circle cx="609" cy="322" r="7.5" fill="#cf222e"/>
 <circle cx="629" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="649" cy="322" r="7.5" fill="#e6e9ed"/>
 <circle cx="669" cy="322" r="7.5" fill="#e6e9ed"/>
