@@ -58,7 +58,7 @@ On the 122 tasks: Bloodling round 4 748, untrained with the guide 31,678 (42 tim
 
 ## Whole programs: public problems
 
-The first 100 Ag-LiveCodeBench-X problems (read input, print the answer), one try each. The untrained run that answers at once has 88 of them scored. "Hosted" is a different setup from the rest.
+The first 100 Ag-LiveCodeBench-X problems (read input, print the answer), one try each. The untrained run that answers at once with the guide has 88 of them scored. "Hosted" is a different setup from the rest.
 
 Same setup, guide in the prompt, thinking first at effort 0.2, Blood 0.0.25: the untrained model solves 45, Bloodling after round 4 solves 65 (28 gained, 8 lost, exact sign test p = 0.0012). Replies stop at 12,000 tokens. At effort 0.9 round 3 solves 72 and round 4 68; the untrained model ran into that cap on 35 of its first 48 answers and the run was stopped, with 10 of the 48 solved.
 
@@ -77,6 +77,7 @@ Same setup, guide in the prompt, thinking first at effort 0.2, Blood 0.0.25: the
 | Bloodling, round 2 | answers at once | Blood | yes | 4 of 100 | 13 | 592 | 0.0.22 | [bloodling-blood-guide](results/public/bloodling-blood-guide.jsonl) |
 | Bloodling, round 2 | answers at once | Python | no | 63 of 100 | 100 | 519 | 0.0.22 | [bloodling-python](results/public/bloodling-python.jsonl) |
 | untrained Inkling 2 Small | hosted API, thinks first | Blood | yes | 46 of 100 | 50 | 6,436 | 0.0.22 | [inkling-2-small-untrained-guide-think](results/public/inkling-2-small-untrained-guide-think.jsonl) |
+| untrained Inkling 2 Small | answers at once | Blood | no | 0 of 100 | 0 | 1,402 | 0.0.22 | [inkling-2-small-untrained-direct](results/public/inkling-2-small-untrained-direct.jsonl) |
 | untrained Inkling 2 Small | answers at once | Blood | yes | 3 of 88 | 6 | 1,385 | 0.0.22 | [inkling-2-small-untrained-guide-direct](results/public/inkling-2-small-untrained-guide-direct.jsonl) |
 
 ## Whole programs: dev tools
