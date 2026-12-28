@@ -1,6 +1,6 @@
 # Bloodling
 
-**An open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 101 of 129 test tasks solved, one try each.**
+**An open model that learned to write [Blood](https://github.com/anomalyco/blood), a programming language so new that AI models hardly know it. It went from 9 to 101 of 129 test tasks solved, one try each.** Without 7 tasks found [too close to training material](METHOD.md), it is 9 to 94 of 122.
 
 [Scores](#scores) · [Tokens](#tokens) · [One real task](#one-real-task) · [Where it wins](#where-it-wins-and-where-it-doesnt) · [How](#how-it-was-made) · [Next](#whats-next) · [Try it](#try-it-and-tell-us-what-you-need) · [Details](#details)
 
@@ -94,7 +94,7 @@ Bloodling's lead comes from general algorithm tasks. On Blood's own features, th
   <img src="img/how-light.svg" alt="How Bloodling was trained: set 302 small tasks with tests, let the Blood compiler and tests mark the answers, train on the passes plus public code, test on 129 new tasks, then go again." width="100%">
 </picture>
 
-It learned from 302 small tasks with checked answers, 96 fix-the-error examples and 600 functions from public Blood code. Round 3 added 150 solved whole programs and 50 repaired ones, and trained with 300 other public functions. The test tasks were never trained on.
+It learned from 302 small tasks with checked answers, 96 fix-the-error examples and 600 functions from public Blood code. Round 3 added 150 solved whole programs and 50 repaired ones, and trained with 300 other public functions. The test tasks were never trained on as written; [METHOD.md](METHOD.md) lists 7 that are close to training material.
 
 ## What's next
 
