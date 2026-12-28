@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" role="img" aria-label="Tokens per answer: 21,012 with the guide, 582 for Bloodling" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" role="img" aria-label="Tokens per answer: 21,012 with the guide, 592 for Bloodling" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <text x="0" y="30" font-size="26" font-weight="700" fill="#1f2328" text-anchor="start">Untrained, with the guide</text>
 <text x="720" y="32" font-size="40" font-weight="800" fill="#1f2328" text-anchor="end">21,012</text>
 <rect x="0.0" y="48.0" width="720.0" height="74.0" rx="8" fill="#6e7f94" />
 <rect x="648.6" y="48.0" width="71.4" height="74.0" rx="8" fill="#a9b5c4" />
 <text x="20" y="94" font-size="26" font-weight="600" fill="#f6f8fa" text-anchor="start">the guide, read again for every answer</text>
 <text x="0" y="184" font-size="26" font-weight="700" fill="#1f2328" text-anchor="start">Bloodling, no guide</text>
-<rect x="0.0" y="202.0" width="19.9" height="74.0" rx="4" fill="#cf222e" />
-<text x="37.942889777270125" y="254" font-size="44" font-weight="800" fill="#cf222e" text-anchor="start">582</text>
-<text x="147.94288977727012" y="251" font-size="28" font-weight="600" fill="#1f2328" text-anchor="start">97% fewer tokens</text>
+<rect x="0.0" y="202.0" width="20.3" height="74.0" rx="4" fill="#cf222e" />
+<text x="38.28555111364934" y="254" font-size="44" font-weight="800" fill="#cf222e" text-anchor="start">592</text>
+<text x="148.28555111364935" y="251" font-size="28" font-weight="600" fill="#1f2328" text-anchor="start">97% fewer tokens</text>
 </svg>

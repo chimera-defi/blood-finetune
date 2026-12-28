@@ -18,7 +18,7 @@
 <circle cx="38" cy="256" r="22" fill="#ff5a5f"/>
 <text x="38" y="265" font-size="26" font-weight="800" fill="#22060a" text-anchor="middle">4</text>
 <text x="20" y="312" font-size="28" font-weight="700" fill="#f0f6fc" text-anchor="start">Test on new tasks</text>
-<text x="20" y="343" font-size="24" font-weight="400" fill="#a4adb8" text-anchor="start">129 it never saw</text>
+<text x="20" y="343" font-size="24" font-weight="400" fill="#a4adb8" text-anchor="start">129 held out</text>
 <path d="M344 83 H374 M364 73 L375 83 L364 93" fill="none" stroke="#ff5a5f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M552 164 V204 M542 194 L552 205 L562 194" fill="none" stroke="#ff5a5f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M376 287 H346 M356 277 L345 287 L356 297" fill="none" stroke="#ff5a5f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
