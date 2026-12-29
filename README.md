@@ -4,6 +4,8 @@
 
 [Scores](#scores) · [Tokens](#tokens) · [One real task](#one-real-task) · [Where it wins](#where-it-wins-and-where-it-doesnt) · [How](#how-it-was-made) · [Next](#whats-next) · [Try it](#try-it-and-tell-us-what-you-need) · [Details](#details)
 
+**How we made it, step by step, with charts and the film:** [chimericlabs.xyz/research/bloodling](https://chimericlabs.xyz/research/bloodling/)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/hero-dark.svg">
   <img src="img/hero-light.svg" alt="Bloodling, a small drop-shaped character. Tasks solved out of 129: 9 before training, 105 after." width="100%">
