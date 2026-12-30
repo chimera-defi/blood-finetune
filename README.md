@@ -104,7 +104,7 @@ Whole programs. On the first 100 public problems, answering at once, Blood solve
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
-  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (85 of 300 public problems, control not run yet), existing Blood packages, fast code and fewer tokens." width="100%">
+  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (85 of 300 public problems, control not scored yet), existing Blood packages, fast code and fewer tokens." width="100%">
 </picture>
 
 ## Try it, and tell us what you need
