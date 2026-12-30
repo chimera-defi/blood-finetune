@@ -3,7 +3,7 @@
 Writes data/eval/MODEL[-guide].jsonl"""
 import concurrent.futures as cf, json, sys, tempfile
 from api import Stop, chat, spent
-from common import DATA, ask, rows, table, tasks
+from common import DATA, ask, compiler, rows, table, tasks
 from judge import Judge, extract
 
 LIMIT = 64000  # tokens for one answer, thinking included
@@ -26,7 +26,7 @@ def main():
         j = Judge(td, 2)
         for x in cf.as_completed([ex.submit(one, t, j) for t in todo]):
             try:
-                f.write(json.dumps(x.result(), ensure_ascii=False) + "\n")
+                f.write(json.dumps({**x.result(), "blood": compiler()}, ensure_ascii=False) + "\n")
                 f.flush()
             except Stop as e:
                 print("STOP", e, flush=True)

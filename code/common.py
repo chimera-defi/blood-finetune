@@ -1,12 +1,21 @@
 """Shared task loading, prompt text and scoring, so every model sees the same words and the same judge."""
-import json, pathlib, re
+import functools, json, os, pathlib, re, subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE / "data"
+BLOOD_VERSION = "0.0.24"  # the compiler behind every score; a new release is a change to this line
+BLOOD = pathlib.Path(os.environ.get("BLOOD_BIN") or pathlib.Path.home() / ".blood" / "toolchains" / f"v{BLOOD_VERSION}" / "blood")
+CALLS = int(os.environ.get("FW_CALLS", "2"))  # model calls at once; 1 when two jobs share the 2-call limit
 ASK = """Write this in Blood, the systems programming language (compiler 0.0.22).
 Reply with one fenced ```blood code block holding the complete module: no namespace line, no tests, no main.
 
 {task}"""
+
+
+@functools.cache
+def compiler():
+    """Version of the compiler in use, for result files."""
+    return subprocess.run([str(BLOOD), "--version"], capture_output=True, text=True).stdout.split()[1]
 
 
 def rows(path):

@@ -3,13 +3,13 @@ passed beyond what a program that ignores its input could pass (the commonest hi
 lookup tables of the visible cases and code that merely builds all score 0. Model code is built and run in
 toolbench's sandbox, never with programs.attempt(), which runs it on the host.
 usage: reward.py check [FILE..]   grade every logged solved answer; exit 1 unless each scores 1 and two do-nothing programs score 0"""
-import collections, json, pathlib, re, shutil, sys, tempfile
+import collections, json, os, pathlib, re, shutil, stat, subprocess, sys, tempfile
 from common import DATA, rows
 from judge import BLOOD, clip, strip_tests
 from toolbench import boxed
 
 PARTIAL = 0.5
-# $1 the case folder, then the command. stdin and stdout sit outside that folder; a file may not pass 1 MB.
+# $1 the working folder, then the command. stdin and stdout sit outside that folder; a file may not pass 1 MB.
 SH = 'ulimit -f 2048; cd "$1" && shift && exec "$@" <../in >../out 2>/dev/null'
 
 
@@ -21,23 +21,38 @@ def score(cases, passed):
     return PARTIAL * max(0, sum(p for _, p in hidden) - floor) / max(1, len(hidden) - floor)
 
 
-def run_case(d, binary, case):
-    """(passed, timed out)."""
-    box = d / "case"
-    box.mkdir()
+def read_out(path):
+    """The bytes of a plain file, else None: a link or pipe the program left there is never followed or waited on."""
     try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError:
+        return None
+    try:
+        return os.read(fd, 1 << 21) if stat.S_ISREG(os.fstat(fd).st_mode) else None
+    finally:
+        os.close(fd)
+
+
+def run_case(d, binary, case):
+    """(passed, timed out). Each case gets a fresh folder, the only one the program can write. It may plant anything
+    there, so after the run nothing in it is followed."""
+    c = pathlib.Path(tempfile.mkdtemp(dir=d))
+    try:
+        box = c / "box"
+        box.mkdir()
+        shutil.copy(binary, c / "app")
         for p, text in case.get("files", {}).items():
             f = box / p
             assert f.resolve().is_relative_to(box.resolve()), p
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(text)
-        (d / "in").write_text(case.get("stdin", ""))
-        (d / "out").unlink(missing_ok=True)
-        rc, _ = boxed(d, ["/bin/sh", "-c", SH, "sh", str(box), str(binary), *case["argv"]], 10)
-        out = (d / "out").read_bytes() if (d / "out").is_file() else b""
-        return rc == case["exit"] and out == case["stdout"].encode(), rc == 124
+        (c / "in").write_text(case.get("stdin", ""))
+        rc, _ = boxed(c, ["/bin/sh", "-c", SH, "sh", str(box), str(c / "app"), *case["argv"]], 10)
+        return rc == case["exit"] and read_out(c / "out") == case["stdout"].encode(), rc == 124
     finally:
-        shutil.rmtree(box, ignore_errors=True)
+        # not shutil: the program can take our permissions away or nest folders past Python's recursion limit
+        subprocess.run(["chmod", "-R", "u+rwX", str(c)], capture_output=True)
+        subprocess.run(["rm", "-rf", str(c)], capture_output=True)
 
 
 def grade(cases, code, root):
@@ -51,8 +66,8 @@ def grade(cases, code, root):
         (d / "package.blood").write_text('Package {\n    name: "app"\n    entry: "app.main"\n    src: "src"\n}\n')
         body = re.sub(r"(?m)^\s*namespace\s+[\w.]+\s*;?\s*$", "", strip_tests(code), count=1)
         (d / "src" / "app.blood").write_text(f"namespace app;\n{body}\n")
-        rc, out = boxed(d, [str(BLOOD), "build", "-o", "app"], 120)
-        if rc or not (d / "app").is_file():
+        rc, out = boxed(d, [str(BLOOD), "build", "--release", "-o", "app"], 120)
+        if rc or (d / "app").is_symlink() or not (d / "app").is_file():
             return {**res, "diag": clip(out)}
         passed, slow = [], 0
         for c in cases:

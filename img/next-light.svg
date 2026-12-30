@@ -9,7 +9,8 @@
 <text x="250" y="205" font-size="25" font-weight="400" fill="#59636e" text-anchor="start">trained, still weak</text>
 <circle cx="120" cy="274" r="19" fill="#f6f8fa" stroke="#cf222e" stroke-width="5"/>
 <text x="250" y="274" font-size="31" font-weight="700" fill="#1f2328" text-anchor="start">Reinforcement learning</text>
-<text x="250" y="305" font-size="25" font-weight="400" fill="#59636e" text-anchor="start">first run started, not scored yet</text>
+<text x="250" y="305" font-size="25" font-weight="400" fill="#59636e" text-anchor="start">85 of 300 public problems, was 47</text>
+<text x="250" y="336" font-size="25" font-weight="400" fill="#59636e" text-anchor="start">control not scored yet</text>
 <circle cx="190" cy="374" r="19" fill="#f6f8fa" stroke="#cf222e" stroke-width="5"/>
 <text x="250" y="384" font-size="31" font-weight="700" fill="#1f2328" text-anchor="start">Use Blood packages</text>
 <circle cx="120" cy="474" r="19" fill="#f6f8fa" stroke="#cf222e" stroke-width="5"/>

@@ -10,7 +10,7 @@ stdout must equal the expected output after rstrip(); 15 s per run (their README
 import base64, gzip, json, pickletools, random, sys, zlib
 import atexit, concurrent.futures as cf, os, pathlib, queue, re, shutil, subprocess, tempfile, threading, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # also works under python -I
-from common import DATA, rows
+from common import DATA, compiler, rows
 from judge import BLOOD, HOME, Judge, clip, extract, strip_tests
 
 LCB = DATA / "refs" / "lcb"
@@ -251,7 +251,7 @@ def evaluate(args):
                 print("STOP", e, flush=True)
                 ex.shutdown(cancel_futures=True)
                 return 1
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            f.write(json.dumps({**r, "blood": compiler()}, ensure_ascii=False) + "\n")
             f.flush()
             print(r["id"], "compiled", r["compiled"], f"{r['n_pass']}/{r['n_tests']}", "build", r["build_s"], "run", r["run_s"], flush=True)
     res = rows(out)

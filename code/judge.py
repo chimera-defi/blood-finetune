@@ -6,8 +6,9 @@ Runs with no network and a read-only host outside the work folder. Work folders 
 """
 import contextlib, os, pathlib, queue, re, shutil, subprocess, sys
 
+from common import BLOOD
+
 HOME = pathlib.Path.home()
-BLOOD = pathlib.Path(os.environ.get("BLOOD_BIN") or HOME / ".blood" / "bin" / "blood")
 NS = "sol"
 TIMEOUT = 40
 MEMORY = 8 << 30  # address space per compiler process

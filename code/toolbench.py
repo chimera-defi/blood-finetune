@@ -8,7 +8,7 @@ usage: toolbench.py HOSTED_MODEL [--tools droprec,..|dev|final] [--n 3] [--turns
        toolbench.py ref        run every tool's Python reference on its own cases
 Writes data/eval/tools-MODEL-LANG[-noguide][-EFFORT].jsonl; attempts already there are skipped."""
 import argparse, concurrent.futures as cf, json, pathlib, re, shutil, subprocess, sys, tempfile, threading, time
-from common import DATA, HERE, rows
+from common import CALLS, DATA, HERE, compiler, rows
 from judge import BLOOD, HOME, MEMORY, clip, extract, strip_tests
 
 TOOLS = HERE / "tools"
@@ -22,6 +22,7 @@ def boxed(d, argv, timeout):
            "--ro-bind", str(BLOOD.parent.parent), str(BLOOD.parent.parent), "--bind", str(d), str(d),
            "--unshare-all", "--die-with-parent", "--new-session", "--clearenv", "--setenv", "HOME", str(d),
            "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "LANG", "C.UTF-8", "--setenv", "HARNESS_LOG", "",
+           "--setenv", "BLOOD_CACHE_DIR", "/tmp/blood-cache",  # 0.0.24 refuses a cache inside the project, and HOME is the project
            "--chdir", str(d), "prlimit", f"--as={MEMORY}", "--core=0", *argv]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=timeout)
@@ -125,7 +126,7 @@ def attempt(chat, tool, lang, n, turns, guide, root):
     return {"tool": tool, "n": n, "lang": lang, "guide": guide, "solved": solved, "first_try": solved and len(log) == 1, "built": built, "hidden": [ok, total], "turns": len(log), "log": log, "usage": use, "s": round(time.time() - t0), "code": best[1]}
 
 
-def bench(chat, out, tools, n, turns=10, lang="blood", guide=True, workers=2):
+def bench(chat, out, tools, n, turns=10, lang="blood", guide=True, workers=CALLS, extra=None):
     """Runs every missing attempt, appends to out, returns {tool: [solved on try 1, solved, attempts]} plus "all"."""
     done = {(r["tool"], r["n"]) for r in rows(out)}
     todo = [(t, i) for i in range(1, n + 1) for t in tools if (t, i) not in done]
@@ -133,7 +134,7 @@ def bench(chat, out, tools, n, turns=10, lang="blood", guide=True, workers=2):
         try:
             for x in cf.as_completed([ex.submit(attempt, chat, t, lang, i, turns, guide, root) for t, i in todo]):
                 r = x.result()
-                f.write(json.dumps(r, ensure_ascii=False) + "\n"), f.flush()
+                f.write(json.dumps({**r, "blood": compiler(), **(extra or {})}, ensure_ascii=False) + "\n"), f.flush()
                 print(r["tool"], r["n"], "solved" if r["solved"] else "failed", "hidden", r["hidden"], "turns", r["turns"], r["usage"], flush=True)
         except BaseException:
             STOP.set()
@@ -141,10 +142,10 @@ def bench(chat, out, tools, n, turns=10, lang="blood", guide=True, workers=2):
             raise
     res = {}
     for r in rows(out):
-        if r["tool"] in tools:
+        if r["tool"] in tools and r["n"] <= n:  # a file from a longer run holds more attempts than this one asked for
             for k in (r["tool"], "all"):
                 a, b, c = res.get(k, (0, 0, 0))
-                res[k] = (a + r["first_try"], b + r["solved"], c + 1)
+                res[k] = (a + r.get("first_try", False), b + r["solved"], c + 1)
     return res
 
 
