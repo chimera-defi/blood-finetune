@@ -96,7 +96,7 @@ Four small command-line tools, three attempts each, up to 10 tries an attempt. S
 
 RL-D is reinforcement learning on whole programs, started from the round 4 supervised model. Reward is 1 only when every hidden test passes; the partial score is logged only, not trained on (`--binary`, [code/rl.py](code/rl.py), [code/reward.py](code/reward.py)). The run stopped at its 36-hour limit after 78 of 120 planned steps. Answers are at once, Blood 0.0.25.
 
-**The control beat RL-D on the main test.** CTRL is round 4 given ordinary supervised training on RL-D's own passing answers (at most 3 per task, 1,456 examples, 78 updates, as many as RL-D's trained steps). On public problems 101-400 it solves 110 of 300 against RL-D's 85. So RL-D's gain over round 4 is not shown to need reinforcement learning. The control trains on answers RL-D found, so it does not show that those answers could be had without RL-D's sampling. One run each; a repeat is pending.
+**The control beat RL-D on the main test.** CTRL is round 4 given ordinary supervised training on RL-D's own passing answers: every passing answer in the groups RL-D trained on, 1,456 in all, replayed with one update per RL-D step in the same order (78 updates). On public problems 101-400 it solves 110 of 300 against RL-D's 85. So RL-D's gain over round 4 is not shown to need reinforcement learning. The control trains on answers RL-D found, so it does not show that those answers could be had without RL-D's sampling. One run each; a repeat is pending.
 
 ### Public problems 101-400
 

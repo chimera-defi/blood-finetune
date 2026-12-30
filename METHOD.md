@@ -21,7 +21,7 @@ The base model of Bloodling is [Inkling 2 Small](https://huggingface.co/thinking
 
 RL-D is reinforcement learning on whole programs, run with [code/rl.py](code/rl.py) and [code/reward.py](code/reward.py), started from the round 4 supervised model. Settings: `--total 120 --programs --groups 4 --samples 8 --max-tokens 4000 --max-seq-len 16384 --lr 3e-5 --concurrency 2 --binary --fresh-opt --seed 1`, with `--holdout` to leave task ids out of training. It stopped at its 36-hour time limit after 78 of the 120 planned steps. It was trained on 253 program tasks; 75 new ones of the same kind were scored with it.
 
-The control, CTRL, is supervised training with [code/sft.py](code/sft.py) from the same round 4 model on RL-D's passing answers (at most 3 per task): 1,456 examples, batch 16, 78 updates, learning rate 3e-5, one pass, with the same task ids held out.
+The control, CTRL, is supervised training with [code/sft.py](code/sft.py) from the same round 4 model on RL-D's passing answers (`--replay`): every passing answer in the groups RL-D trained on, 1,456 in all, one update per RL-D step in the same order (78 updates), learning rate 3e-5, with the same task ids held out.
 
 [rescore.py](code/rescore.py) checks only the 129 held-out functions (it reads `heldout.jsonl`). The public rows carry compiled and passed from the 0.0.25 run and are not rechecked by it.
 
