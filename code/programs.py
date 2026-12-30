@@ -5,8 +5,10 @@ Optional "deps": names of Blood's own packages. They are declared for the answer
 usage: programs.py check FILE..     run every reference on its own cases; exit 1 if anything is wrong
        programs.py try ID FILE.blood   build and run an answer, print what went wrong, log the try to data/programs/tries/NN.jsonl
        programs.py tries FILE..     per task: tries and whether the last one passed; exit 1 if any task is unsolved
-Needs Blood 0.0.22 in ~/.blood/bin, or its path in BLOOD_BIN."""
+Uses the Blood version set in common.py, or the compiler in BLOOD_BIN."""
 import json, os, pathlib, re, subprocess, sys, tempfile
+
+from common import BLOOD
 
 HERE = pathlib.Path(__file__).resolve().parent
 
@@ -31,9 +33,7 @@ def run(cmd, case, timeout=10):
 
 def attempt(t, code):
     """(built, visible passed, hidden passed, what to tell the writer). The words match toolbench.py, so tries can become repair examples."""
-    blood = os.environ.get("BLOOD_BIN") or str(pathlib.Path.home() / ".blood" / "bin" / "blood")
-    if (v := subprocess.run([blood, "--version"], capture_output=True, text=True).stdout.strip()) and "0.0.22" not in v:
-        sys.exit("wrong compiler: " + v)
+    blood = str(BLOOD)
     name = re.sub(r"\W", "_", t["id"].partition("-")[2])
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
@@ -41,7 +41,7 @@ def attempt(t, code):
         deps = t.get("deps", [])
         (d / "package.blood").write_text(f'Package {{\n    name: "{name}"\n    entry: "{name}.main"\n    src: "src"\n}}\n')
         for p in deps:
-            if not re.search(rf"\b{re.escape(p)}\.\w", code):
+            if not re.search(rf"\b{re.escape(p)}\.\w", re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*', " ", code)):  # a mention in a comment or string is not a call
                 return False, 0, 0, f"The program must use the {p} package, which is already declared: run `blood map --sig '{p}.*'` for what it offers."
             r = subprocess.run([blood, "pkg", "add", p], cwd=d, capture_output=True, text=True, timeout=300)
             if r.returncode:
@@ -77,13 +77,12 @@ def got(cmd, case):
 
 
 def log_try(tid, path):
-    nn = tid[:2]
-    t = next(x for x in map(json.loads, (HERE / "data" / "programs" / f"{nn}.jsonl").open()) if x["id"] == tid)
+    src, t = next((f, x) for f in sorted((HERE / "data" / "programs").glob("*.jsonl")) for x in map(json.loads, f.open()) if x["id"] == tid)
     code = pathlib.Path(path).read_text()
     built, vis, hid, say = attempt(t, code)
     nv = sum(c["visible"] for c in t["cases"])
     solved = built and vis == nv and hid == len(t["cases"]) - nv
-    out = HERE / "data" / "programs" / "tries" / f"{nn}.jsonl"
+    out = src.parent / "tries" / src.name
     out.parent.mkdir(exist_ok=True)
     with out.open("a") as f:
         f.write(json.dumps({"id": tid, "solved": solved, "built": built, "visible": vis, "hidden": hid, "say": say, "code": code}, ensure_ascii=False) + "\n")
