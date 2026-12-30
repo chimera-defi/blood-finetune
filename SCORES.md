@@ -91,3 +91,54 @@ Four small command-line tools, three attempts each, up to 10 tries an attempt. S
 | Bloodling, round 2 | answers at once | no | 0 of 12 | [tools-bloodling](results/public/tools-bloodling.jsonl) |
 | Bloodling, round 2 | answers at once | yes | 0 of 12 | [tools-bloodling-guide](results/public/tools-bloodling-guide.jsonl) |
 | untrained Inkling 2 Small | hosted API, thinking set to none, long replies | yes | 8 of 12 | [tools-inkling-2-small-untrained-guide](results/public/tools-inkling-2-small-untrained-guide.jsonl) |
+
+## Reinforcement learning, RL-D
+
+RL-D is reinforcement learning on whole programs, started from the round 4 supervised model. Reward is 1 only when every hidden test passes; the partial score is logged only, not trained on (`--binary`, [code/rl.py](code/rl.py), [code/reward.py](code/reward.py)). The run stopped at its 36-hour limit after 78 of 120 planned steps. Answers are at once, Blood 0.0.25.
+
+**Control not scored yet.** CTRL (round 4 given ordinary supervised training on RL-D's own passing answers, same number of updates) has not been scored, and this is one run; a repeat is also pending. Until CTRL is scored, no gain below can be attributed to reinforcement learning rather than to extra practice on right answers.
+
+### Public problems 101-400
+
+Never scored before and never trained on. One try each, at once, no guide, Blood 0.0.25 for both rows. Paired on the same 300 problems: RL-D gained 52 and lost 14 (exact sign test, p < 0.00001). Control not scored yet (see above).
+
+| Model | Solved | 95% interval | Compiled | Mean reply tokens | Answers |
+|---|---|---|---|---|---|
+| Bloodling, round 4 | 47 of 300 (16%) | 12-20% | 104 | 627 | [bloodling-r4-blood-101-400](results/public/bloodling-r4-blood-101-400.jsonl) |
+| Bloodling, RL-D | 85 of 300 (28%) | 24-34% | 140 | 756 | [bloodling-rld-blood-101-400](results/public/bloodling-rld-blood-101-400.jsonl) |
+
+### Public problems 101-200 with the guide
+
+Same problems, guide in the prompt, answers at once. Paired: RL-D gained 14 and lost 8 (exact sign test, p = 0.29): within noise. Control not scored yet (see above).
+
+| Model | Solved | 95% interval | Compiled | Mean reply tokens | Answers |
+|---|---|---|---|---|---|
+| Bloodling, round 4 | 29 of 100 (29%) | 21-39% | 78 | 612 | [bloodling-r4-blood-guide-101-200](results/public/bloodling-r4-blood-guide-101-200.jsonl) |
+| Bloodling, RL-D | 35 of 100 (35%) | 26-45% | 91 | 670 | [bloodling-rld-blood-guide-101-200](results/public/bloodling-rld-blood-guide-101-200.jsonl) |
+
+### Tasks of the kind RL-D trained on
+
+Program tasks: 253 it trained on, and 75 new tasks of the same kind. These are counts as reported by the run; no answer files are published for them, so they were not recounted here. The 253 were trained on, so this is not a test of new problems. Control not scored yet (see above).
+
+| Tasks | Round 4 | RL-D |
+|---|---|---|
+| 253 trained on | 172 | 190 |
+| 75 new, same kind | 47 | 51 |
+
+### Single functions
+
+The 122 functions kept from the 129 (7 left out, see above). Round 4 is its last pass ([inkling-2-small-r4-pass2](results/inkling-2-small-r4-pass2.jsonl)), Blood 0.0.24 as in the table at the top. Paired on the same 122: RL-D gained 9 and lost 11 (sign test p = 0.82). No gain on functions.
+
+| Model | Blood | Solved of 122 | Answers |
+|---|---|---|---|
+| Bloodling, round 4, pass 2 | 0.0.24 | 98 (80%) | [inkling-2-small-r4-pass2](results/inkling-2-small-r4-pass2.jsonl) |
+| Bloodling, RL-D | 0.0.25 | 96 (79%) | [inkling-2-small-rld-functions122](results/inkling-2-small-rld-functions122.jsonl) |
+
+### Python, public problems 1-100
+
+The same 100 problem ids in both files, one try each, no guide, answers at once. Paired: RL-D gained 8 and lost 5 (p = 0.58). The round 4 file carries no Blood version; its row in the table above says 0.0.24, which is not checked here. Control not scored yet (see above).
+
+| Model | Solved of 100 | Compiled | Mean reply tokens | Answers |
+|---|---|---|---|---|
+| Bloodling, round 4 | 60 | 99 | 758 | [bloodling-r4-python](results/public/bloodling-r4-python.jsonl) |
+| Bloodling, RL-D | 63 | 96 | 1,064 | [bloodling-rld-python](results/public/bloodling-rld-python.jsonl) |
