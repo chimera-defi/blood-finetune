@@ -100,11 +100,11 @@ Rounds 1 and 2 taught it 302 small tasks with checked answers, 96 fix-the-error 
 
 ## What's next
 
-Whole programs. On the first 100 public problems, answering at once, Blood solves went from 10 after round 3 to 20 after round 4. Reinforcement learning on whole programs (RL-D), on public problems 101-400 never used before, answering at once without the guide: 47 of 300 before, 85 after, 52 gained and 14 lost. The gain is not yet shown to come from reinforcement learning: a control, round 4 trained on RL-D's own passing answers, has not been scored, and this is one run. [Details](SCORES.md#reinforcement-learning-rl-d).
+Whole programs. On the first 100 public problems, answering at once, Blood solves went from 10 after round 3 to 20 after round 4. Reinforcement learning on whole programs (RL-D), on public problems 101-400 never used before, answering at once without the guide: 47 of 300 before, 85 after, 52 gained and 14 lost. A control did better still: round 4 given plain supervised training on RL-D's own passing answers solves 110 of 300. So reinforcement learning did not beat plain training here. One run each. [Details](SCORES.md#reinforcement-learning-rl-d).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
-  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (85 of 300 public problems, control not scored yet), existing Blood packages, fast code and fewer tokens." width="100%">
+  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (85 of 300 public problems, plain training on its passing answers 110), existing Blood packages, fast code and fewer tokens." width="100%">
 </picture>
 
 ## Try it, and tell us what you need
@@ -181,7 +181,7 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 - **100 public problems** that read input and print an answer: answering at once without the guide, round 2 Bloodling solved 0, round 3 10 and round 4 20 ([answers](SCORES.md#whole-programs-public-problems)).
 - **With the guide and thinking first**, round 4 solves 65 of the 100 and the untrained model 45 in the same setup. The older hosted untrained run, a different setup, solved 46.
 - **On the dev tools the untrained model does better:** 8 of 12 attempts on the hosted API with thinking set to none and long replies; Bloodling answers at once.
-- **Reinforcement learning on whole programs (RL-D)**: public problems 101-400, at once, no guide: 47 of 300 before, 85 after. With the guide on 101-200: 29 to 35 of 100, within noise. On 122 single functions it is 96 against 98, no gain. Control not scored yet: until round 4 trained on RL-D's own passing answers is scored, the gain is not shown to come from reinforcement learning. One run; a repeat is pending. [SCORES](SCORES.md#reinforcement-learning-rl-d).
+- **Reinforcement learning on whole programs (RL-D)**: public problems 101-400, at once, no guide: 47 of 300 before, 85 after. With the guide on 101-200: 29 to 35 of 100, within noise. On 122 single functions it is 96 against 98, no gain. The control, round 4 given plain supervised training on RL-D's own passing answers, solves 110 of 300 on 101-400, so reinforcement learning did not beat plain training there. One run each; a repeat is pending. [SCORES](SCORES.md#reinforcement-learning-rl-d).
 - **Four goals:** right on the first try, fast programs, existing packages instead of rewritten code, and few tokens per working result. [EVAL.md](EVAL.md) says how we score them.
 
 </details>
