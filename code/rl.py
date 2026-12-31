@@ -3,7 +3,7 @@
 async serverless recipe, used by import; this file gives it prompts, the judge and the logs.
 usage: rl.py glm|inkling NAME --init STATE_PATH (result.json "state") [--steps N --groups --samples --lr
        --max-tokens --concurrency --save-every --programs]
-       --think --guide --max-seq-len --total --binary --fresh-opt --seed --holdout
+       --think --guide --max-seq-len --total --binary --fresh-opt --seed --holdout --advantage std|pass
        --steps is per invocation; rerun the same command to resume from the last checkpoint. --total N stops at step N
        counted over all invocations (rl_run.sh needs it). --think: a thinking block is opened for the model, only the text
        part is graded, the thinking tokens are trained too. --binary: train on 1 (all cases pass) or 0, the partial score is
@@ -123,6 +123,11 @@ def advantages(rewards):
     return [(r - mean) / max(std, 0.25) for r in rewards]
 
 
+def pass_advantages(rewards):
+    """--advantage pass: 1 for a passing sample, 0 for a failing one."""
+    return [float(r == 1) for r in rewards]
+
+
 class Trained:
     """Which groups each optimizer step was really trained on: a group is noted when the recipe puts it into a step's
     batch, and written only once that step is finished. A resume drops the lines of steps it will train again."""
@@ -230,6 +235,7 @@ def parse_args(argv=None):
     p.add_argument("--fresh-opt", action="store_true", help="first start: load --init without its optimizer state")
     p.add_argument("--seed", type=int, default=1, help="row order")
     p.add_argument("--holdout", help="file of task ids left out of rows")
+    p.add_argument("--advantage", choices=("std", "pass"), default="std", help="std: normalised reward; pass: 1 for a pass, 0 otherwise, and groups with a pass are kept")
     a = p.parse_args(argv)
     a.holdout_ids = []  # main() reads the file
     if a.effort is not None and not a.think:
@@ -246,10 +252,10 @@ def check_resume(old, a):
     if (old["model"], old["init"], old.get("programs", False)) != (a.model, a.init, a.programs):
         return f"was started with model={old['model']} init={old['init']} programs={old.get('programs', False)}; use another NAME"
     before = {"max_seq_len": 16384, "think": False, "guide": False, "binary": False, "fresh_opt": False, "seed": 1,
-              "holdout_ids": [], "effort": 0.9}  # configs written before these flags
+              "holdout_ids": [], "effort": 0.9, "advantage": "std"}  # configs written before these flags
     changed = [f"--{k.replace('_', '-')} was {old.get(k, before.get(k))}, is {getattr(a, k)}"
                for k in ("max_tokens", "max_seq_len", "samples", "groups", "lr", "think", "guide", "binary", "fresh_opt",
-                         "seed", "holdout_ids", "effort")
+                         "seed", "holdout_ids", "effort", "advantage")
                if old.get(k, before.get(k)) != getattr(a, k)]
     if changed:
         return f"cannot resume with changed settings ({'; '.join(changed)}); use the same ones or another NAME"
@@ -319,8 +325,8 @@ def main():
         append(batch, **kw)
         trained.add(batch.batch_id, kw["source_token"], kw["group"])
 
-    def mixed(group):  # train only on groups with both outcomes, and only as many as --steps needs
-        keep = accepted[0] < target and has_reward_variance(group)
+    def mixed(group):  # train only on groups with both outcomes (--advantage pass: at least one pass), and only as many as --steps needs
+        keep = accepted[0] < target and (any(r == 1 for r in group.rewards) if a.advantage == "pass" else has_reward_variance(group))
         accepted[0] += keep
         return keep
 
@@ -385,7 +391,7 @@ def main():
             judge = Judge(work, 2)
             result = loop.main(
                 config, rollout_fn_factory=lambda s: factory(a, log, judge, pool, s),
-                dynamic_filter_fn=mixed, advantage_fn=advantages, rows=train_rows, progress_fn=progress)
+                dynamic_filter_fn=mixed, advantage_fn=advantages if a.advantage == "std" else pass_advantages, rows=train_rows, progress_fn=progress)
         if STOPPED:  # the loop finished before the signal could cancel it
             sys.exit(STOP_EXIT)
         result = {**result, "blood": compiler(), "effort": a.effort}
