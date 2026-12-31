@@ -145,3 +145,19 @@ The same 100 problem ids in both files, one try each, no guide, answers at once.
 | Bloodling, round 4 | 60 | 99 | 758 | [bloodling-r4-python](results/public/bloodling-r4-python.jsonl) |
 | Bloodling, RL-D | 63 | 96 | 1,064 | [bloodling-rld-python](results/public/bloodling-rld-python.jsonl) |
 | Bloodling, CTRL | 66 | 97 | 1,055 | [bloodling-ctrl-python](results/public/bloodling-ctrl-python.jsonl) |
+
+## Reinforcement learning with thinking, RL-T
+
+RL-T is reinforcement learning on whole programs with thinking, started from the round 4 supervised model: 60 training steps, effort 0.2, guide off, up to 12,000 sampled tokens, 4 groups of 8 per step, reward 1 only when every hidden test passes, thinking tokens trained too, fresh optimizer, seed 1 ([code/rl.py](code/rl.py), [code/reward.py](code/reward.py)). Blood 0.0.25. Scored on public problems 101-400, the same 300 as the RL-D table, one try each, no guide. One run of each; no repeat yet.
+
+| Model | How it answers | Solved | 95% interval | Compiled | Mean reply tokens | Reply tokens per solved | Answers |
+|---|---|---|---|---|---|---|---|
+| Bloodling, RL-T | answers at once | 139 of 300 (46%) | 41-52% | 200 | 1,422 | 3,070 | [bloodling-rlt-blood-101-400](results/public/bloodling-rlt-blood-101-400.jsonl) |
+| Bloodling, RL-T | thinks first, effort 0.2 | 184 of 300 (61%) | 56-67% | 220 | 4,329 | 7,058 | [bloodling-rlt-think-blood-101-400](results/public/bloodling-rlt-think-blood-101-400.jsonl) |
+| Bloodling, round 4 | thinks first, effort 0.2 | 85 of 300 (28%) | 24-34% | 97 | 3,960 | 13,976 | [bloodling-r4-think-blood-101-400](results/public/bloodling-r4-think-blood-101-400.jsonl) |
+
+Paired on the same 300 problems (exact sign test). At once: RL-T against CTRL gained 51 and lost 22 (p = 0.0009); against RL-D, 72 and 18 (p < 0.00001); against round 4, 100 and 8 (p < 0.00001). With thinking: RL-T against round 4 gained 118 and lost 19 (p < 0.00001). RL-T with thinking against RL-T at once gained 65 and lost 20 (p < 0.00001).
+
+Cost: reply tokens per solved problem are 3,070 for RL-T at once, 7,058 for RL-T thinking, and 13,976 for round 4 thinking. 45 of the 300 RL-T thinking answers hit the 12,000-token cap.
+
+Caveats. RL-T has thinking and more training than round 4 together, so the thinking gain is not a test of reinforcement learning alone. The matching supervised run with thinking (CTRL-T) is training now and is not scored. The CTRL in the at-once comparison replays RL-D's passing answers, not RL-T's, so it is not a matched control either. Not scored yet for RL-T: the 129 function tasks, Python, and the guide runs.
