@@ -100,11 +100,11 @@ Rounds 1 and 2 taught it 302 small tasks with checked answers, 96 fix-the-error 
 
 ## What's next
 
-Whole programs. On the first 100 public problems, answering at once, Blood solves went from 10 after round 3 to 20 after round 4. Reinforcement learning on whole programs (RL-D), on public problems 101-400 never used before, answering at once without the guide: 47 of 300 before, 85 after, 52 gained and 14 lost. A control did better still: round 4 given plain supervised training on RL-D's own passing answers solves 110 of 300. So reinforcement learning did not beat plain training here. One run each. [Details](SCORES.md#reinforcement-learning-rl-d).
+Whole programs. On the first 100 public problems, answering at once, Blood solves went from 10 after round 3 to 20 after round 4. Reinforcement learning on whole programs, on public problems 101-400 never used before, without the guide. RL-D answers at once: 47 of 300 before, 85 after. RL-T, which thinks first, solves 139 at once and 184 with thinking, against 85 for round 4 with thinking. Plain supervised training on RL-D's passing answers solves 110 at once, but it is not RL-T's control. The thinking gain is not yet shown to come from reinforcement learning: the matching supervised run with thinking is training now. One run each; no repeat yet. [Details](SCORES.md#reinforcement-learning-rl-d), [RL-T](SCORES.md#reinforcement-learning-with-thinking-rl-t).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/next-dark.svg">
-  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (85 of 300 public problems, plain training on its passing answers 110), existing Blood packages, fast code and fewer tokens." width="100%">
+  <img src="img/next-light.svg" alt="The road ahead: single functions work today, whole programs are trained but still weak, then reinforcement learning on whole programs (at once 139 of 300 public problems, was 47; with thinking 184, was 85), existing Blood packages, fast code and fewer tokens." width="100%">
 </picture>
 
 ## Try it, and tell us what you need
@@ -181,7 +181,8 @@ More in [METHOD.md](METHOD.md) and [DATA.md](DATA.md).
 - **100 public problems** that read input and print an answer: answering at once without the guide, round 2 Bloodling solved 0, round 3 10 and round 4 20 ([answers](SCORES.md#whole-programs-public-problems)).
 - **With the guide and thinking first**, round 4 solves 65 of the 100 and the untrained model 45 in the same setup. The older hosted untrained run, a different setup, solved 46.
 - **On the dev tools the untrained model does better:** 8 of 12 attempts on the hosted API with thinking set to none and long replies; Bloodling answers at once.
-- **Reinforcement learning on whole programs (RL-D)**: public problems 101-400, at once, no guide: 47 of 300 before, 85 after. With the guide on 101-200: 29 to 35 of 100, within noise. On 122 single functions it is 96 against 98, no gain. The control, round 4 given plain supervised training on RL-D's own passing answers, solves 110 of 300 on 101-400, so reinforcement learning did not beat plain training there. One run each; a repeat is pending. [SCORES](SCORES.md#reinforcement-learning-rl-d).
+- **Reinforcement learning on whole programs (RL-D)**: public problems 101-400, at once, no guide: 47 of 300 before, 85 after. With the guide on 101-200: 29 to 35 of 100, within noise. On 122 single functions it is 96 against 98, no gain. The control, round 4 given plain supervised training on RL-D's own passing answers, solves 110 of 300 on 101-400, so RL-D did not beat plain training there. [SCORES](SCORES.md#reinforcement-learning-rl-d).
+- **RL-T, with thinking**: public problems 101-400, no guide: 139 of 300 at once and 184 with thinking, against round 4's 85 with thinking. The thinking gain is not matched against a supervised run with thinking yet. Thinking costs 7,058 reply tokens per solved problem, against 3,070 at once. 45 of 300 thinking answers hit the 12,000-token cap. Not scored yet: the 129 function tasks, Python, the guide runs. [SCORES](SCORES.md#reinforcement-learning-with-thinking-rl-t).
 - **Four goals:** right on the first try, fast programs, existing packages instead of rewritten code, and few tokens per working result. [EVAL.md](EVAL.md) says how we score them.
 
 </details>
