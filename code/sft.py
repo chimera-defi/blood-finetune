@@ -299,6 +299,8 @@ def main():
     p.add_argument("--think-no-guide", action="store_true")  # --think prompts without the manual
     p.add_argument("--replay", action="store_true")  # --think is an RL run's rollouts.jsonl: its passing answers, one update per step
     p.add_argument("--holdout")  # file of task ids never trained on
+    p.add_argument("--beta2", type=float, default=0.999)  # Adam beta2
+    p.add_argument("--eps", type=float, default=1e-8)  # Adam eps
     a = p.parse_args()
     if a.replay and not a.think:
         p.error("--replay needs --think")
@@ -393,7 +395,7 @@ def main():
                     result[key] = score_lcb(run, key, model, out, a.lcb, lang, guide)
                     save()
         save()
-        adam = sdk.AdamParams(learning_rate=a.lr, beta1=0.9, beta2=0.999, eps=1e-8, weight_decay=0.0, grad_clip_norm=1.0)
+        adam = sdk.AdamParams(learning_rate=a.lr, beta1=0.9, beta2=a.beta2, eps=a.eps, weight_decay=0.0, grad_clip_norm=1.0)
         step, rng = 0, random.Random(1)
         for ep in range(a.epochs):
             if not a.replay:  # replay keeps the RL steps: one update each, in order
